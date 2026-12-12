@@ -24,6 +24,7 @@
   }
   function hashOf(code) { return cyrb53("cableperks:" + norm(code)); }
   function on() { return !!(st && st.h && st.until > Date.now()); }
+  function isLife() { return !!(st && st.h && (cfg.forever || []).indexOf(st.h) >= 0); }
   function daysLeft() { return on() ? Math.ceil((st.until - Date.now()) / DAY) : 0; }
   function toast(msg, ms) {
     var t = D.getElementById("toast"); if (!t) return;
@@ -37,7 +38,7 @@
     return fetch("perks.json?" + Math.floor(Date.now() / 6e4), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j) return;
       for (var k in j) cfg[k] = j[k];
-      if (st && st.h && (cfg.codes.indexOf(st.h) < 0 || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
+      if (st && st.h && ((cfg.codes.indexOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
       if (box) render();
     }).catch(function () {});
   }
@@ -46,8 +47,9 @@
     var h = hashOf(code);
     if (!norm(code)) return "Type your code first.";
     if (cfg.revoked.indexOf(h) >= 0) return "That code has been turned off.";
-    if (cfg.codes.indexOf(h) < 0) return "That code didn't work. Check it and try again.";
-    var keep = st && st.h === h && st.until > Date.now() ? st.until : Date.now() + TERM;
+    var life = (cfg.forever || []).indexOf(h) >= 0;
+    if (!life && cfg.codes.indexOf(h) < 0) return "That code didn't work. Check it and try again.";
+    var keep = life ? 8.64e15 : st && st.h === h && st.until > Date.now() ? st.until : Date.now() + TERM;
     st = { h: h, until: keep, at: Date.now() }; write(LS, st);
     try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
     return "";
@@ -125,7 +127,7 @@
       return '<div class="pk-donor"><b>' + esc(nm || xu) + '</b>' + (nm && xu ? '<span>' + esc(xu) + '</span>' : '') + '</div>';
     }).join("") : '<div class="pk-empty">Be the first name on the wall.</div>';
     var status = on()
-      ? '<div class="pk-status on">\u2714 Cable Perks member \u00b7 ' + daysLeft() + ' day' + (daysLeft() === 1 ? "" : "s") + ' left</div>'
+      ? (isLife() ? '<div class="pk-status on">\u2714 Cable Perks Founder \u00b7 Lifetime access</div>' : '<div class="pk-status on">\u2714 Cable Perks member \u00b7 ' + daysLeft() + ' day' + (daysLeft() === 1 ? "" : "s") + ' left</div>')
       : '<div class="pk-status">' + esc(cfg.price) + ' a month unlocks everything below</div>';
     var acts = on()
       ? '<div class="pk-row">' +
