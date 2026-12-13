@@ -980,3 +980,11 @@ html.lite #ovslate.sls-nbc::before,html.lite #ovslate.sls-nbc img{animation:none
 #spbug.on{opacity:.9;transform:none}
 
 #ovslate.sls-soon .sl-t{display:none}
+/* Variety Television off-air: old-school SMPTE color bars + WE'LL BE RIGHT BACK (2026-12-12, Chase) */
+#ovslate.sls-vtvbars{background:
+linear-gradient(90deg,#c0c0c0 0 14.2857%,#c0c000 0 28.5714%,#00c0c0 0 42.857%,#00c000 0 57.143%,#c000c0 0 71.429%,#c00000 0 85.714%,#0000c0 0) top/100% 67% no-repeat,
+linear-gradient(90deg,#0000c0 0 14.2857%,#131313 0 28.5714%,#c000c0 0 42.857%,#131313 0 57.143%,#00c0c0 0 71.429%,#131313 0 85.714%,#c0c0c0 0) 0 67%/100% 8% no-repeat,
+linear-gradient(90deg,#00214c 0 17.857%,#fff 0 35.714%,#32006a 0 53.571%,#131313 0 71.429%,#090909 0 76.19%,#131313 0 80.95%,#1d1d1d 0 85.714%,#131313 0) bottom/100% 25% no-repeat,#000}
+#ovslate.sls-vtvbars img,#ovslate.sls-vtvbars .sl-t,#ovslate.sls-vtvbars .sl-lb{display:none}
+#ovslate.sls-vtvbars .sl-in{background:#000;padding:3.2cqh 6cqw;border:.6cqh solid #fff;box-shadow:0 0 0 .6cqh #000}
+#ovslate.sls-vtvbars .sl-p{font:800 9cqh/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;color:#fff;text-transform:uppercase}
