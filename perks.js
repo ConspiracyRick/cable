@@ -135,6 +135,63 @@
     });
   }
 
+
+  // ---- TV on-screen keyboard + type-on-phone (2026-12-13). Fire TV's WebView won't raise its own keyboard from the remote. ----
+  var KB = null, KROWS = [["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L","-"],["Z","X","C","V","B","N","M",".","/",":"],["abc","Space","\u232b","Clear","\ud83d\udcf1 Phone","Done"]];
+  var TYPAL = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  function kbOpen(inp) {
+    kbStopPhone(); KB = { el: inp, r: 1, c: 0, low: false, es: null };
+    kbDraw();
+  }
+  function kbDraw(extra) {
+    if (!KB || !box) return; var host = box.querySelector(".pk-kb");
+    if (!host) { host = D.createElement("div"); host.className = "pk-kb"; KB.el.closest("label").insertAdjacentElement("afterend", host); }
+    KB.el.classList.add("pk-typing");
+    host.innerHTML = extra || KROWS.map(function (row, r) {
+      return '<div class="pk-kr">' + row.map(function (k, c) {
+        var t = (k.length === 1 && KB.low) ? k.toLowerCase() : (k === "abc" && KB.low ? "ABC" : k);
+        return '<span class="pk-k' + (k.length > 1 ? ' w' : '') + (r === KB.r && c === KB.c ? ' on' : '') + '" data-r="' + r + '" data-c="' + c + '">' + esc(t) + '</span>';
+      }).join("") + '</div>';
+    }).join("");
+    [].forEach.call(host.querySelectorAll(".pk-k"), function (s) { s.onclick = function () { KB.r = +s.dataset.r; KB.c = +s.dataset.c; kbPress(); }; });
+    try { host.scrollIntoView({ block: "nearest" }); } catch (e) {}
+  }
+  function kbClose() {
+    kbStopPhone(); if (!KB) return; var h = box && box.querySelector(".pk-kb"); if (h) h.parentNode.removeChild(h);
+    KB.el.classList.remove("pk-typing"); KB = null; focus();
+  }
+  function kbPress() {
+    var k = KROWS[KB.r][KB.c], el = KB.el;
+    if (k === "Done") { fi = items().indexOf(el) + 1; return kbClose(); }
+    if (k === "abc") { KB.low = !KB.low; return kbDraw(); }
+    if (k === "\ud83d\udcf1 Phone") return kbPhone();
+    if (k === "\u232b") el.value = el.value.slice(0, -1);
+    else if (k === "Clear") el.value = "";
+    else if (k === "Space") el.value += " ";
+    else el.value += KB.low ? k.toLowerCase() : k;
+  }
+  function kbMove(dr, dc) {
+    if (dr) { KB.r = (KB.r + dr + KROWS.length) % KROWS.length; KB.c = Math.min(KB.c, KROWS[KB.r].length - 1); }
+    if (dc) KB.c = (KB.c + dc + KROWS[KB.r].length) % KROWS[KB.r].length;
+    kbDraw();
+  }
+  function kbStopPhone() { if (KB && KB.es) { try { KB.es.close(); } catch (e) {} KB.es = null; } if (KB) KB.phone = false; }
+  function kbPhone() {
+    if (!W.EventSource) { toast("This TV can't do phone typing. Use the keyboard."); return; }
+    var r = new Uint8Array(6), code = "", i; (W.crypto || W.msCrypto).getRandomValues(r);
+    for (i = 0; i < 6; i++) code += TYPAL.charAt(r[i] % TYPAL.length);
+    var topic = "cbl-typ-" + cyrb53("cabletype:" + code), url = location.origin + "/cable/link/type.html#" + code;
+    KB.phone = true;
+    qrLib(function () {
+      if (!KB) return; var q = W.qrcode(0, "M"); q.addData(url); q.make();
+      kbDraw('<div class="pk-ph"><div class="pk-qr sm">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) + '</div><div><p><b>Scan with your phone</b>, or go to <b>' + esc(location.host) + '/cable/link/type.html</b> and enter</p><div class="pk-code">' + code + '</div><p>Type it on your phone and tap Send. Press Back to use the keyboard.</p></div></div>');
+      var es = new EventSource("https://ntfy.sh/" + topic + "/sse"); KB.es = es;
+      es.onmessage = function (ev) {
+        try { var m = JSON.parse(JSON.parse(ev.data).message); if (!KB || m.t !== "txt") return; KB.el.value = String(m.v || "").slice(0, 300); toast("\u2714 Got it from your phone."); fi = items().indexOf(KB.el) + 1; kbClose(); } catch (e) {}
+      };
+    });
+  }
+
   // ---- UI ----
   function backBtn() { return '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="home">\u25c0 Back</button></div>'; }
   var PERKS = [
@@ -259,6 +316,7 @@
 
   function render(html) {
     if (!box) return;
+    if (KB) { kbStopPhone(); KB = null; }
     box.querySelector(".pk-box").innerHTML = html || viewHTML(view);
     box.querySelector(".pk-box").className = "pk-box v-" + view;
     fi = 0; focus();
@@ -327,6 +385,7 @@
       box.innerHTML = '<div class="pk-box"></div>';
       box.addEventListener("click", function (ev) {
         if (ev.target === box) return close();
+        var ti = ev.target.closest(".pk-in"); if (ti && isTV()) { ev.preventDefault(); fi = items().indexOf(ti); focus(); kbOpen(ti); return; }
         var b = ev.target.closest("[data-pk]"); if (!b) return;
         ev.preventDefault(); fi = items().indexOf(b); act(b.dataset.pk, b);
       });
@@ -335,7 +394,7 @@
     }
     view = v || "home"; render();
   }
-  function close() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+  function close() { if (KB) { kbStopPhone(); KB = null; } if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
   function nag(what) {
     toast((what || "That") + " is a Cable Perks feature.", 3000);
     open(on() ? "home" : "join");
@@ -344,6 +403,19 @@
 
   W.addEventListener("keydown", function (ev) {
     if (!box) return;
+    if (KB) {
+      var kk = ev.key, kcc = ev.keyCode;
+      var bk = kk === "Escape" || kk === "GoBack" || kk === "BrowserBack" || kcc === 4 || kcc === 461 || kcc === 10009 || kcc === 27;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      if (bk) { if (KB.phone) { kbStopPhone(); kbDraw(); } else kbClose(); return; }
+      if (KB.phone) return;
+      if (kk === "ArrowUp") kbMove(-1, 0); else if (kk === "ArrowDown") kbMove(1, 0);
+      else if (kk === "ArrowLeft") kbMove(0, -1); else if (kk === "ArrowRight") kbMove(0, 1);
+      else if (kk === "Enter" || kcc === 13 || kcc === 23) kbPress();
+      else if (kk === "Backspace") { KB.el.value = KB.el.value.slice(0, -1); }
+      else if (kk && kk.length === 1) { KB.el.value += kk; }
+      return;
+    }
     var k = ev.key, kc = ev.keyCode, a = items(), cur = a[fi], typing = cur && /INPUT|TEXTAREA/.test(cur.tagName) && D.activeElement === cur;
     var back = k === "Escape" || k === "GoBack" || k === "BrowserBack" || kc === 4 || kc === 461 || kc === 10009 || kc === 27 || (k === "Backspace" && !typing);
     if (typing && !/^(ArrowUp|ArrowDown|Enter|Escape)$/.test(k) && !back) { ev.stopImmediatePropagation(); return; }
@@ -354,7 +426,7 @@
     else if (k === "ArrowUp" || k === "ArrowLeft") { fi = (fi - 1 + a.length) % a.length; focus(); }
     else if (k === "Enter" || k === " " || kc === 13 || kc === 23) {
       if (!cur) return;
-      if (/INPUT|TEXTAREA/.test(cur.tagName)) { if (typing) { fi++; focus(); } else cur.focus(); return; }
+      if (/INPUT|TEXTAREA/.test(cur.tagName)) { if (typing) { fi++; focus(); } else if (isTV()) kbOpen(cur); else cur.focus(); return; }
       act(cur.dataset.pk, cur);
     }
   }, true);

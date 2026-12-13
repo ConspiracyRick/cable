@@ -36,3 +36,14 @@
 .mv-grid.n6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
 .mv-grid.n6 .mvt{aspect-ratio:auto}
 @media (max-width:760px){#cable-perks .pk-cols{grid-template-columns:1fr}#cable-perks .pk-list{grid-template-columns:1fr}#cable-perks .pk-box{padding:1.1rem}}
+
+/* TV on-screen keyboard (2026-12-13) */
+#cable-perks .pk-kb{margin:.4rem 0 .8rem;padding:.7rem;border-radius:var(--r,10px);background:var(--s1,#1a1f2b);border:1px solid var(--ln2,rgba(255,255,255,.3))}
+#cable-perks .pk-kr{display:flex;gap:.35rem;margin:.35rem 0;justify-content:center}
+#cable-perks .pk-k{flex:1;max-width:4.2rem;min-width:2.4rem;text-align:center;padding:.6em 0;border-radius:8px;background:var(--s2,#232a38);font:700 1.15rem/1 var(--ui,inherit);cursor:pointer;user-select:none}
+#cable-perks .pk-k.w{max-width:9rem;font-size:.95rem}
+#cable-perks .pk-k.on{background:var(--gold,#ffd400);color:#111;transform:scale(1.08)}
+#cable-perks .pk-in.pk-typing{outline:3px solid var(--gold,#ffd400)}
+#cable-perks .pk-ph{display:flex;gap:1.2rem;align-items:center}
+#cable-perks .pk-qr.sm{width:180px;height:180px;margin:0;flex:none}
+#cable-perks .pk-code{display:inline-block;font:700 2.2rem/1 ui-monospace,Menlo,monospace;letter-spacing:.15em;background:#000;color:#7dff4a;padding:.2em .45em;border-radius:.2em;margin:.2rem 0 .6rem}
