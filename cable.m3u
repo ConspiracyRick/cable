@@ -239,8 +239,8 @@ https://aka-live1050.delivery.roku.com/561f1bfe-04c8-4109-978e-b5f17483d2f5/t2-o
 https://wurljansonmedia.global.transmit.live/hls/67910ced0b2848c81efe74d1/playlist.m3u8?wurl_channel=1162&wurl_name=TodaysHomeowner&coppa=0&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=
 #EXTINF:-1 tvg-id="beksports" tvg-chno="164" channel-number="164" tvg-name="BEK Sports West" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/beksports.png" group-title="Sports",BEK Sports West
 https://cdn3.wowza.com/5/ZWQ1K2NYTmpFbGsr/BEK-WOWZA-1/smil:BEKPRIMEW.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="telemundocc" tvg-chno="165" channel-number="165" tvg-name="Telemundo (Corpus Christi)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/telemundocc.png" group-title="Spanish",Telemundo (Corpus Christi)
-https://content.uplynk.com/channel/b6a96ed39d694ae1b738faa98cf7dd3f.m3u8
+#EXTINF:-1 tvg-id="tlmddeportes" tvg-chno="165" channel-number="165" tvg-name="Telemundo Deportes Ahora" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tlmddeportes.png" group-title="Sports",Telemundo Deportes Ahora
+https://d4whmvwm0rdvi.cloudfront.net/10007/99951459/hls/master.m3u8?ads.xumo_channelId=99951459
 #EXTINF:-1 tvg-id="earthday365" tvg-chno="166" channel-number="166" tvg-name="EarthDay 365" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/earthday365.png" group-title="Documentary",EarthDay 365
 https://aka-live1050.delivery.roku.com/5fdbb387-8826-46a0-b77c-5e17a37aa54d/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="afroland" tvg-chno="167" channel-number="167" tvg-name="AfroLandTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/afroland.png" group-title="Entertainment",AfroLandTV
@@ -591,6 +591,10 @@ https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-6ae281bf2db2
 https://jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8
 #EXTINF:-1 tvg-id="amasian" tvg-chno="369" channel-number="369" tvg-name="Amasian TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amasian.png" group-title="Anime",Amasian TV
 https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-6838eb6a38304666c89d4e3d.m3u8?X-Plex-Token=QaHnz31NryYUZ6zNJXRm
+#EXTINF:-1 tvg-id="noticiastlmd" tvg-chno="377" channel-number="377" tvg-name="Noticias Telemundo Ahora" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/noticiastlmd.png" group-title="News",Noticias Telemundo Ahora
+https://d4whmvwm0rdvi.cloudfront.net/10007/99951321/hls/master.m3u8?ads.xumo_channelId=99951321
+#EXTINF:-1 tvg-id="tlmdaldia" tvg-chno="378" channel-number="378" tvg-name="Telemundo Al Día" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tlmdaldia.png" group-title="Entertainment",Telemundo Al Día
+https://d4whmvwm0rdvi.cloudfront.net/10007/99991747/hls/playlist.m3u8?ads.xumo_channelId=99991747
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="ksaz" tvg-chno="1001" channel-number="1001" tvg-name="FOX 10 Phoenix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" group-title="News",FOX 10 Phoenix
