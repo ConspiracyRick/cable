@@ -1269,3 +1269,48 @@ html[data-theme="custom"] #tv{background:radial-gradient(120% 80% at 80% -10%,va
 #cust-theme .ct-hex{width:7.5em;font:600 1rem/1 monospace;padding:.6em .7em;border-radius:.6em;border:1px solid var(--ln2);background:var(--s1);color:var(--tx)}
 #cust-theme .ct-row{display:flex;flex-wrap:wrap;gap:.6em;margin-top:1em}
 #cust-theme .focus{outline:3px solid var(--tx);outline-offset:3px}
+
+/* ==========================================================================
+   ERA 12: CABLE CITY VI (Leonida sunset, comic-panel frames) - Cable Perks
+   ========================================================================== */
+html[data-theme="citysix"]{
+  --bg:#1b1033;--bg2:#22163f;--s1:#2a1b4d;--s2:#33215c;--s3:#3e2a6e;--s4:#4c3485;
+  --ln:rgba(255,160,220,.18);--ln2:rgba(255,160,220,.42);
+  --tx:#fff;--tx2:#efe2ff;--tx3:#b9a6d9;
+  --red:#ff3d8b;--red2:#ff5fa0;--gold:#ffa94d;--ice:#7fe3e0;--ok:#5fe0b0;
+  --r:6px;--r2:8px;
+  --disp:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Trebuchet MS",system-ui,sans-serif;--ui:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Trebuchet MS",system-ui,sans-serif;
+}
+html[data-theme="citysix"].wf{--disp:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Trebuchet MS",system-ui,sans-serif;--ui:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Trebuchet MS",system-ui,sans-serif}
+html[data-theme="citysix"] #tv{background:
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20300%22%3E%3Cg%20fill%3D%22%23160b2a%22%3E%3Cpath%20d%3D%22M96%20300c4-70%2010-140%202-205l8-1c10%2066%204%20136-2%20206z%22/%3E%3Cpath%20d%3D%22M102%2092c-30-30-70-30-96-10%2034-6%2060%202%2094%2016zM104%2092c26-34%2066-40%2094-24-34%200-60%2010-90%2030zM100%2096c-40-6-70%2014-84%2044%2024-22%2052-32%2082-38zM106%2096c38-8%2070%208%2086%2036-26-20-54-28-84-30zM102%2090c-6-36-30-60-58-70%2022%2020%2038%2044%2052%2074zM106%2090c10-34%2036-56%2064-62-24%2018-42%2040-58%2066z%22/%3E%3C/g%3E%3C/svg%3E") left -40px bottom -30px/min(34vw,420px) auto no-repeat,
+  url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20300%22%3E%3Cg%20fill%3D%22%23160b2a%22%3E%3Cpath%20d%3D%22M96%20300c4-70%2010-140%202-205l8-1c10%2066%204%20136-2%20206z%22/%3E%3Cpath%20d%3D%22M102%2092c-30-30-70-30-96-10%2034-6%2060%202%2094%2016zM104%2092c26-34%2066-40%2094-24-34%200-60%2010-90%2030zM100%2096c-40-6-70%2014-84%2044%2024-22%2052-32%2082-38zM106%2096c38-8%2070%208%2086%2036-26-20-54-28-84-30zM102%2090c-6-36-30-60-58-70%2022%2020%2038%2044%2052%2074zM106%2090c10-34%2036-56%2064-62-24%2018-42%2040-58%2066z%22/%3E%3C/g%3E%3C/svg%3E") right -60px bottom -50px/min(28vw,340px) auto no-repeat,
+  linear-gradient(180deg,rgba(22,11,42,.72) 0%,rgba(22,11,42,.55) 55%,rgba(22,11,42,.35) 100%),
+  linear-gradient(180deg,#2a1650 0%,#6a2f8f 42%,#d9468f 72%,#f6a25b 100%)}
+html[data-theme="citysix"] #nav{background:linear-gradient(180deg,rgba(18,9,36,.96),rgba(18,9,36,.78));border:0;border-bottom:3px solid #120a24;border-radius:0;box-shadow:0 3px 0 0 rgba(255,61,139,.55)}
+html[data-theme="citysix"] .banner,html[data-theme="citysix"] #banner,html[data-theme="citysix"] #vodbar,html[data-theme="citysix"] #mini,html[data-theme="citysix"] #numentry,html[data-theme="citysix"] #toast,html[data-theme="citysix"] #remote button,html[data-theme="citysix"] .g-ch,html[data-theme="citysix"] .g-cell,html[data-theme="citysix"] .li,html[data-theme="citysix"] .btn,html[data-theme="citysix"] .fbtn,html[data-theme="citysix"] .chip,html[data-theme="citysix"] .bbtn,html[data-theme="citysix"] .g-tj button,html[data-theme="citysix"] #cable-ticker{background:#1d1236;border:3px solid #120a24;box-shadow:0 0 0 1px rgba(255,160,220,.18);color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+html[data-theme="citysix"] .g-cell,html[data-theme="citysix"] .g-ch,html[data-theme="citysix"] .li,html[data-theme="citysix"] .banner,html[data-theme="citysix"] #vodbar,html[data-theme="citysix"] #mini,html[data-theme="citysix"] #remote button{border-radius:6px}
+html[data-theme="citysix"] .btn,html[data-theme="citysix"] .fbtn,html[data-theme="citysix"] .chip,html[data-theme="citysix"] .bbtn,html[data-theme="citysix"] .g-tj button,html[data-theme="citysix"] #toast{border-radius:8px;font-weight:800}
+html[data-theme="citysix"] .nv{background:transparent;border:0;color:#efe2ff;font-weight:800;text-transform:lowercase;letter-spacing:.01em}
+html[data-theme="citysix"] .nv.on{background:transparent!important;color:#fff!important;border:0!important;box-shadow:inset 0 -4px 0 #ff3d8b!important;text-shadow:2px 2px 0 #3a1a6e}
+html[data-theme="citysix"] .g-head{background:#160c2c;border:0;border-bottom:3px solid #120a24;color:#efe2ff}
+html[data-theme="citysix"] .g-cell.mv{background:#2b1850}
+html[data-theme="citysix"] .chip.on,html[data-theme="citysix"] .btn.pri,html[data-theme="citysix"] .fbtn.pri,html[data-theme="citysix"] .nv.focus,html[data-theme="citysix"] .btn.focus,html[data-theme="citysix"] .fbtn.focus,html[data-theme="citysix"] .chip.focus,html[data-theme="citysix"] .li.focus,html[data-theme="citysix"] .g-cell.sel,html[data-theme="citysix"] #remote button.focus{background:linear-gradient(120deg,#5b2ca0 0%,#c2338f 55%,#f7a35c 100%)!important;color:#fff!important;border:3px solid #fff!important;
+  box-shadow:0 0 0 3px #2a1257,0 10px 26px rgba(194,51,143,.5)!important;text-shadow:2px 2px 0 rgba(42,18,87,.85)!important}
+html[data-theme="citysix"] .nv.focus{border-radius:8px}
+html[data-theme="citysix"] .g-cell.sel small,html[data-theme="citysix"] .li.focus .v,html[data-theme="citysix"] .li.focus .t{color:#fff3e6!important}
+html[data-theme="citysix"] .pill.live,html[data-theme="citysix"] .bn-live{background:#ff3d8b;color:#fff;border-radius:6px;font-weight:900}
+html[data-theme="citysix"] .hh-bar i,html[data-theme="citysix"] .bn-bar i,html[data-theme="citysix"] .card .prog i,html[data-theme="citysix"] .mg-r .pb i{background:linear-gradient(120deg,#5b2ca0 0%,#c2338f 55%,#f7a35c 100%);box-shadow:none}
+html[data-theme="citysix"] .g-now{background:#ffa94d;box-shadow:0 0 8px #ff3d8b}
+html[data-theme="citysix"] .g-times .nowpin{background:linear-gradient(120deg,#5b2ca0 0%,#c2338f 55%,#f7a35c 100%);color:#fff;border-radius:6px;font-weight:900}
+html[data-theme="citysix"] .card .art{border-radius:6px;border:3px solid #120a24;box-shadow:0 0 0 1px rgba(255,160,220,.2)}
+html[data-theme="citysix"] .card.focus .art,html[data-theme="citysix"] .card:focus-visible .art{box-shadow:0 0 0 3px #fff,0 0 0 6px #c2338f,0 14px 30px rgba(247,163,92,.45)!important}
+html[data-theme="citysix"] #tv[data-mode="home"] .screen,html[data-theme="citysix"] #tv[data-mode="guide"] .screen,html[data-theme="citysix"] #tv[data-mode="od"] .screen{border-radius:6px;border:4px solid #120a24;box-shadow:0 0 0 2px #ff3d8b,0 12px 40px rgba(0,0,0,.6)}
+html[data-theme="citysix"] .bn-num,html[data-theme="citysix"] .g-ch .num{color:#fff;font-weight:900;text-shadow:2px 2px 0 #3a1a6e}
+html[data-theme="citysix"] #cable-ticker{background:#160c2c;border-top:3px solid #ff3d8b}
+html[data-theme="citysix"] #cable-ticker .tk-brand{background:linear-gradient(120deg,#5b2ca0 0%,#c2338f 55%,#f7a35c 100%);color:#fff;border-radius:6px;font-weight:900;text-transform:lowercase}
+.tp-pv.m-citysix{background:linear-gradient(180deg,rgba(22,11,42,.55),rgba(22,11,42,.3)),linear-gradient(180deg,#2a1650 0%,#6a2f8f 42%,#d9468f 72%,#f6a25b 100%);border:3px solid #120a24!important;border-radius:6px!important;font-family:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Trebuchet MS",system-ui,sans-serif;color:#fff}
+.tp-pv.m-citysix .tp-pv-top b{color:#fff;text-shadow:2px 2px 0 #3a1a6e;text-transform:lowercase}
+.tp-pv.m-citysix .tp-pv-grid i{background:#1d1236;color:#fff;border:2px solid #120a24;border-radius:5px}
+.tp-pv.m-citysix .tp-pv-grid i.hi{background:linear-gradient(120deg,#5b2ca0 0%,#c2338f 55%,#f7a35c 100%);color:#fff;border:2px solid #fff}
+.tp-pv.m-citysix .tp-pv-grid i.ch{justify-content:center}

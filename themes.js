@@ -94,6 +94,13 @@
       desc: "A '90s Christmas: twinkling colored string lights, swinging ornaments, shiny red-and-green wrapping paper and gold foil focus."
     },
     {
+      id: "citysix", member: 1,
+      label: "Cable City VI",
+      era: "2026 \u00b7 Leonida",
+      color: "#2a1650",
+      desc: "Vice-style sunset: purple-to-pink-to-orange skies, palm silhouettes, comic-panel frames and chunky white rounded type."
+    },
+    {
       id: "custom", member: 1,
       label: "Make Your Own",
       era: "You \u00b7 Custom",
@@ -115,6 +122,7 @@
     "cableflix": "cableflix", "flix": "cableflix", "netflix": "cableflix",
     "cableubi": "cableubi", "ubi": "cableubi", "tubi": "cableubi",
     "holidays": "holidays", "christmas": "holidays", "xmas": "holidays", "homefortheholidays": "holidays",
+    "citysix": "citysix", "cablecityvi": "citysix", "cablecity6": "citysix", "gta6": "citysix", "gtavi": "citysix",
     "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 
