@@ -724,7 +724,7 @@ https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
 #EXTINF:-1 tvg-id="yahoofinance" tvg-chno="1116" channel-number="1116" tvg-name="Yahoo Finance" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yahoofinance.png" group-title="News",Yahoo Finance
 https://yahoo-samsung.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="weatherchannel" tvg-chno="1117" channel-number="1117" tvg-name="The Weather Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/weatherchannel.png" group-title="Weather",The Weather Channel
-https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8
+https://chasebdillard-ai.github.io/cable/twc.m3u8
 #EXTINF:-1 tvg-id="foxweather" tvg-chno="1118" channel-number="1118" tvg-name="FOX Weather" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/foxweather.png" group-title="News",FOX Weather
 https://aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="radionpr" tvg-chno="2000" channel-number="2000" tvg-name="NPR News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionpr.png" group-title="Radio",NPR News
