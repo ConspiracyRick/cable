@@ -3,10 +3,14 @@
    - epg.json: stale-while-revalidate (instant guide + silent background refresh)
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-plus-v33";
+var V = "cable-plus-v34";
+/* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
+   so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
+   Old ?v= copies of the same file are pruned when a new one is stored. */
+var S = "cable-static-1";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
-  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("cable-") === 0 && k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("cable-") === 0 && k !== V && k !== S; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
 });
 function netFirst(req, ms) {
   return caches.open(V).then(function (c) {
@@ -17,14 +21,16 @@ function netFirst(req, ms) {
     });
   });
 }
-function swr(req, e) {
-  return caches.open(V).then(function (c) {
+function swr(req, e, cn) {
+  return caches.open(cn || V).then(function (c) {
     return c.match(req, { ignoreSearch: true }).then(function (hit) {
-      var net = fetch(req).then(function (r) {
+      var net = (hit && cn === S && Date.now() - (Date.parse(hit.headers.get("date") || "") || 0) < 864e5) ? null : fetch(req).then(function (r) {
         if (r && r.ok) c.put(req, r.clone());
         return r;
       }).catch(function () { return hit || Response.error(); });
       if (hit) {
+        var age = Date.now() - (Date.parse(hit.headers.get("date") || "") || 0);
+        if (cn === S && age < 864e5) return hit; /* logos/images: re-check at most once a day */
         if (e && e.waitUntil) e.waitUntil(net);
         return hit;
       }
@@ -33,7 +39,20 @@ function swr(req, e) {
   });
 }
 function cacheFirst(req) {
-  return caches.open(V).then(function (c) { return c.match(req).then(function (hit) { return hit || fetch(req).then(function (r) { if (r && r.ok) c.put(req, r.clone()); return r; }); }); });
+  return caches.open(S).then(function (c) {
+    return c.match(req).then(function (hit) {
+      return hit || fetch(req).then(function (r) {
+        if (r && r.ok) {
+          var cl = r.clone(), u = new URL(req.url);
+          if (/[?&]v=/.test(u.search)) {
+            c.keys().then(function (ks) { ks.forEach(function (k) { var ku = new URL(k.url); if (ku.pathname === u.pathname && ku.search !== u.search) c.delete(k); }); }).catch(function () {});
+          }
+          c.put(req, cl).catch(function () {});
+        }
+        return r;
+      });
+    });
+  });
 }
 self.addEventListener("fetch", function (e) {
   var r = e.request; if (r.method !== "GET") return;
@@ -43,5 +62,6 @@ self.addEventListener("fetch", function (e) {
   if (/^(remote|link|roku|roku-app|webos|tizen|pi|cast|appletv)\//.test(rel) || /\.(apk|zip|ipk|wgt|sh)$/.test(rel)) return;
   if (r.mode === "navigate" || rel === "" || rel === "index.html") return e.respondWith(netFirst(r, 8000));
   if (/^epg\.json/.test(rel)) return e.respondWith(swr(r, e));
-  if (/[?&]v=[0-9a-f]{6,}/.test(u.search) || /^(logos|fonts|splash|mem|promo)\//.test(rel) || /\.(png|webp|svg|woff2|jpg)$/.test(rel)) return e.respondWith(cacheFirst(r));
+  if (/[?&]v=[0-9a-f]{6,}/.test(u.search)) return e.respondWith(cacheFirst(r));
+  if (/^(logos|fonts|splash|mem|promo)\//.test(rel) || /\.(png|webp|svg|woff2|jpg)$/.test(rel)) return e.respondWith(swr(r, e, S));
 });
