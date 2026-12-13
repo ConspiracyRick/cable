@@ -988,3 +988,4 @@ linear-gradient(90deg,#00214c 0 17.857%,#fff 0 35.714%,#32006a 0 53.571%,#131313
 #ovslate.sls-vtvbars img,#ovslate.sls-vtvbars .sl-t,#ovslate.sls-vtvbars .sl-lb{display:none}
 #ovslate.sls-vtvbars .sl-in{background:#000;padding:3.2cqh 6cqw;border:.6cqh solid #fff;box-shadow:0 0 0 .6cqh #000}
 #ovslate.sls-vtvbars .sl-p{font:800 9cqh/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+#bug.tl{justify-content:flex-start;align-items:flex-start}
