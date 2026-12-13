@@ -143,6 +143,7 @@
     ["\u23ee", "Start Over", "Restart a show that's already on"],
     ["\u2b50", "3 of your own 24/7 channels", "Built from your playlists or streams"],
     ["\ud83d\udd22", "Pick Your Lineup", "Your own channel numbers and guide order"],
+    ["\ud83c\udfa8", "Make Your Own theme", "Pick your colors and font"],
     ["\ud83c\udf9f", "Members-First Premieres", "New specials early, before everyone else"],
     ["\ud83d\uddf3", "Vote", "Pick the next ideas and channels"],
     ["\ud83c\udfac", "Request a program", "Ask for something to air this month"],
@@ -165,6 +166,7 @@
       ? '<div class="pk-row">' +
           '<button type="button" class="pk-b pk-f pri" data-pk="mych">\u2b50 My Channels</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="lineup">\ud83d\udd22 My Lineup</button>' +
+          '<button type="button" class="pk-b pk-f" data-pk="mytheme">\ud83c\udfa8 My Theme</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="vote">\ud83d\uddf3 Vote</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="req">\ud83c\udfac Request</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="sup">\ud83d\ude80 Support</button>' +
@@ -277,6 +279,7 @@
   function act(a, el) {
     switch (a) {
       case "close": return close();
+      case "mytheme": close(); if (W.CABLE_THEME && W.CABLE_THEME.customize) setTimeout(W.CABLE_THEME.customize, 50); return;
       case "slot": SLOT = Math.max(0, Math.min(2, +(el && el.dataset.s) || 0)); return go("slot");
       case "setline":
         var f = val("from").replace(/\D/g, ""), t = val("to").replace(/\D/g, "");

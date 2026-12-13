@@ -92,6 +92,13 @@
       era: "1990s · Christmas",
       color: "#14603a",
       desc: "A '90s Christmas: twinkling colored string lights, swinging ornaments, shiny red-and-green wrapping paper and gold foil focus."
+    },
+    {
+      id: "custom", member: 1,
+      label: "Make Your Own",
+      era: "You \u00b7 Custom",
+      color: "#202a44",
+      desc: "Pick your own background, accent and text colors, plus the font. Choose it, then press OK to set it up."
     }
   ];
 
@@ -107,7 +114,8 @@
     "productred": "productred", "red": "productred", "xr": "productred", "iphonexr": "productred", "iredxr": "productred", "ired": "productred",
     "cableflix": "cableflix", "flix": "cableflix", "netflix": "cableflix",
     "cableubi": "cableubi", "ubi": "cableubi", "tubi": "cableubi",
-    "holidays": "holidays", "christmas": "holidays", "xmas": "holidays", "homefortheholidays": "holidays"
+    "holidays": "holidays", "christmas": "holidays", "xmas": "holidays", "homefortheholidays": "holidays",
+    "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 
   function normalize(v) {
@@ -130,6 +138,7 @@
     if (save !== false && !perksOK(t)) { if (W.CABLE_PERKS) W.CABLE_PERKS.nag(t.label + " theme"); t = findTheme("modern"); var cur0 = currentId(); if (cur0 && cur0 !== t.id && perksOK(findTheme(cur0))) t = findTheme(cur0); }
     if (t.id === "modern") D.documentElement.removeAttribute("data-theme");
     else D.documentElement.setAttribute("data-theme", t.id);
+    paintCustom(t.id === "custom");
 
     var meta = D.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", t.color);
@@ -142,6 +151,73 @@
     var rowVal = D.querySelector('[data-set="theme"] .set-v');
     if (rowVal) rowVal.textContent = t.label;
     return t;
+  }
+
+  // ---- Make Your Own theme (Cable Perks) ----
+  var LS_CUST = "cable_theme_custom";
+  var C_BG = [["Midnight", "#07090f"], ["Navy", "#0b1a3a"], ["Forest", "#0c2a1c"], ["Plum", "#24102e"], ["Wine", "#2e0c14"], ["Charcoal", "#1c1c1e"], ["Espresso", "#2a1a10"], ["Teal", "#08282c"], ["Slate", "#2a3140"], ["Snow", "#f2f3f7"]];
+  var C_AC = [["Red", "#e8173f"], ["Orange", "#ff7a1a"], ["Gold", "#f5b841"], ["Lime", "#7ddc3d"], ["Green", "#1fbf6a"], ["Aqua", "#1fc8d8"], ["Blue", "#2f7bff"], ["Purple", "#9b5cff"], ["Pink", "#ff4fa3"], ["White", "#ffffff"]];
+  var C_TX = [["White", "#f3f5fa"], ["Cream", "#f6ecd2"], ["Ice", "#d8ecff"], ["Mint", "#d6ffe9"], ["Gold", "#ffd76a"], ["Black", "#111318"]];
+  var FONTS = [["Standard", '"Segoe UI",system-ui,-apple-system,Roboto,sans-serif'], ["Classic", 'Georgia,"Times New Roman",serif'],
+    ["Rounded", '"Arial Rounded MT Bold",ui-rounded,"Varela Round",Nunito,system-ui,sans-serif'], ["Typewriter", '"Courier New",Courier,monospace'],
+    ["Bold", 'Impact,"Arial Black","Roboto Condensed",sans-serif'], ["Fun", '"Comic Sans MS","Chalkboard SE","Comic Neue",cursive,sans-serif']];
+  function cust() { var c = null; try { c = JSON.parse(localStorage.getItem(LS_CUST) || "null"); } catch (e) {} c = c || {};
+    return { bg: c.bg || "#0b1a3a", ac: c.ac || "#f5b841", tx: c.tx || "#f3f5fa", font: c.font >= 0 && c.font < FONTS.length ? +c.font : 0 }; }
+  function hexOk(h) { return /^#[0-9a-f]{6}$/i.test(h); }
+  function mix(a, b, w) { var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), o = "#";
+    [16, 8, 0].forEach(function (s) { var v = Math.round(((A >> s) & 255) * (1 - w) + ((B >> s) & 255) * w); o += (v < 16 ? "0" : "") + v.toString(16); }); return o; }
+  var CVARS = ["--bg", "--bg2", "--s1", "--s2", "--s3", "--s4", "--ln", "--ln2", "--tx", "--tx2", "--tx3", "--red", "--red2", "--gold", "--ice", "--disp", "--ui"];
+  function paintCustom(on, c) {
+    var st = D.documentElement.style;
+    if (!on) { CVARS.forEach(function (k) { st.removeProperty(k); }); return; }
+    c = c || cust(); var f = FONTS[c.font][1];
+    var v = { "--bg": c.bg, "--bg2": mix(c.bg, c.tx, .03), "--s1": mix(c.bg, c.tx, .05), "--s2": mix(c.bg, c.tx, .09), "--s3": mix(c.bg, c.tx, .14), "--s4": mix(c.bg, c.tx, .2),
+      "--ln": mix(c.bg, c.tx, .1), "--ln2": mix(c.bg, c.tx, .2), "--tx": c.tx, "--tx2": mix(c.tx, c.bg, .3), "--tx3": mix(c.tx, c.bg, .5),
+      "--red": c.ac, "--red2": mix(c.ac, "#ffffff", .15), "--gold": c.ac, "--ice": mix(c.ac, c.tx, .4), "--disp": f, "--ui": f };
+    for (var k in v) st.setProperty(k, v[k]);
+    var meta = D.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", c.bg);
+  }
+  var cmod = null, cfi = 0, cdraft = null;
+  function custHTML() {
+    var c = cdraft;
+    function row(title, list, key) {
+      return '<div class="ct-r"><b>' + title + '</b><div class="ct-sw">' + list.map(function (x, i) {
+        var sel = key === "font" ? c.font === i : c[key].toLowerCase() === x[1];
+        return key === "font"
+          ? '<button type="button" class="ct-f ct-font' + (sel ? ' on' : '') + '" data-k="font" data-v="' + i + '" style="font-family:' + x[1].replace(/"/g, "&quot;") + '">' + x[0] + '</button>'
+          : '<button type="button" class="ct-f ct-dot' + (sel ? ' on' : '') + '" data-k="' + key + '" data-v="' + x[1] + '" title="' + x[0] + '" aria-label="' + x[0] + '" style="background:' + x[1] + '"></button>';
+      }).join("") + '</div></div>';
+    }
+    return '<div class="ct-box"><h2>Make Your Own Theme</h2><p>Changes show live behind this box.</p>' +
+      row("Background", C_BG, "bg") + row("Accent", C_AC, "ac") + row("Text", C_TX, "tx") + row("Font", FONTS, "font") +
+      '<div class="ct-r"><b>Exact colors (optional)</b><div class="ct-sw">' +
+      ['bg', 'ac', 'tx'].map(function (k) { return '<input class="ct-f ct-hex" data-hex="' + k + '" value="' + c[k] + '" maxlength="7" autocomplete="off" autocapitalize="off" aria-label="' + k + ' hex">'; }).join("") +
+      '</div></div><div class="ct-row"><button type="button" class="ct-f ct-b pri" data-act="save">Save theme</button><button type="button" class="ct-f ct-b" data-act="reset">Reset</button><button type="button" class="ct-f ct-b" data-act="cancel">Cancel</button></div></div>';
+  }
+  function cItems() { return cmod ? [].slice.call(cmod.querySelectorAll(".ct-f")) : []; }
+  function cFocus() { var a = cItems(); if (!a.length) return; cfi = (cfi + a.length) % a.length;
+    a.forEach(function (el, i) { el.classList.toggle("focus", i === cfi); }); try { a[cfi].focus({ preventScroll: false }); a[cfi].scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  function cRender() { var keep = cfi; cmod.innerHTML = custHTML(); cfi = keep; cFocus(); paintCustom(true, cdraft); }
+  function openCustom() {
+    if (!(W.CABLE_PERKS && W.CABLE_PERKS.on())) { if (W.CABLE_PERKS) W.CABLE_PERKS.nag("Make Your Own theme"); return; }
+    if (modal) closePicker(true);
+    D.documentElement.setAttribute("data-theme", "custom");
+    cdraft = cust(); cmod = D.createElement("div"); cmod.id = "cust-theme"; cmod.setAttribute("role", "dialog"); D.body.appendChild(cmod);
+    cfi = 0; cRender();
+    cmod.addEventListener("click", function (ev) { var b = ev.target.closest(".ct-f"); if (!b || b.tagName === "INPUT") return; cfi = cItems().indexOf(b); cAct(b); });
+    cmod.addEventListener("input", function (ev) { var k = ev.target.dataset && ev.target.dataset.hex, v = ev.target.value.trim();
+      if (k && hexOk(v)) { cdraft[k] = v.toLowerCase(); paintCustom(true, cdraft); } });
+  }
+  function cAct(b) {
+    if (b.dataset.k) { cdraft[b.dataset.k] = b.dataset.k === "font" ? +b.dataset.v : b.dataset.v; return cRender(); }
+    var a = b.dataset.act;
+    if (a === "reset") { try { localStorage.removeItem(LS_CUST); } catch (e) {} cdraft = cust(); return cRender(); }
+    if (a === "save") { try { localStorage.setItem(LS_CUST, JSON.stringify(cdraft)); } catch (e) {} closeCustom(true); applyTheme("custom", true); toast("Your theme is saved.", 2400); return; }
+    if (a === "cancel") closeCustom(false);
+  }
+  function closeCustom(saved) {
+    if (!cmod) return; cmod.parentNode && cmod.parentNode.removeChild(cmod); cmod = null;
+    if (!saved) applyTheme(currentId(), false);
   }
 
   function toast(msg, ms) {
@@ -241,6 +317,7 @@
     var chosen = THEMES[focusIdx] || THEMES[0];
     applyTheme(chosen.id, true);
     closePicker(true);
+    if (chosen.id === "custom" && perksOK(chosen)) return openCustom();
     toast("Theme: " + chosen.label + " (" + chosen.era + ")", 2600);
   }
 
@@ -267,6 +344,17 @@
 
   // Capture keys when Theme Picker is open (works with TV remotes, keyboards & Xbox controller)
   W.addEventListener("keydown", function (ev) {
+    if (cmod) {
+      var ck = ev.key, ckc = ev.keyCode, ae = D.activeElement, typing = ae && ae.tagName === "INPUT";
+      var back = ck === "Escape" || ck === "GoBack" || ck === "BrowserBack" || ckc === 4 || ckc === 461 || ckc === 10009 || ckc === 27 || (ck === "Backspace" && !typing);
+      if (typing && !/^(ArrowUp|ArrowDown|Enter)$/.test(ck) && !back) { ev.stopImmediatePropagation(); return; }
+      ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      if (ck === "ArrowRight" || ck === "ArrowDown") { cfi++; cFocus(); }
+      else if (ck === "ArrowLeft" || ck === "ArrowUp") { cfi--; cFocus(); }
+      else if (ck === "Enter" || ck === " " || ckc === 13 || ckc === 23) { var it = cItems()[cfi]; if (it && it.tagName !== "INPUT") cAct(it); }
+      else if (back) closeCustom(false);
+      return;
+    }
     if (modal) {
       var k = ev.key, kc = ev.keyCode;
       ev.preventDefault();
@@ -296,6 +384,7 @@
     var cb = W.__cableBack;
     if (cb && !cb.__thm) {
       W.__cableBack = function () {
+        if (cmod) { closeCustom(false); return "handled"; }
         if (modal) { closePicker(false); return "handled"; }
         return cb.apply(this, arguments);
       };
@@ -319,6 +408,7 @@
     cycle: cycleTheme,
     open: openPicker,
     close: function () { closePicker(false); },
-    isOpen: function () { return !!modal; }
+    customize: openCustom,
+    isOpen: function () { return !!modal || !!cmod; }
   };
 })(window, document);

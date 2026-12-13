@@ -1254,3 +1254,18 @@ html[data-theme="holidays"] #cable-ticker .tk-brand{background:linear-gradient(1
 .tp-pv.m-holidays .tp-pv-top b{color:#f4c84a}
 .tp-pv.m-holidays .tp-pv-grid i{background:#123d25;color:#fffaf0;border:1px solid rgba(244,200,74,.4);border-radius:6px}
 .tp-pv.m-holidays .tp-pv-grid i.hi{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%),repeating-linear-gradient(45deg,rgba(255,215,90,.22) 0 2px,transparent 2px 14px),linear-gradient(180deg,#c8102e,#8e0a1f);color:#fff}
+
+/* ---- Make Your Own theme (Cable Perks) ---- */
+html[data-theme="custom"] #tv{background:radial-gradient(120% 80% at 80% -10%,var(--s3) 0,transparent 55%),var(--bg)}
+#cust-theme{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.25);padding:2vh 2vw}
+#cust-theme .ct-box{width:min(980px,96vw);max-height:78vh;overflow:auto;background:var(--bg2);color:var(--tx);border:1px solid var(--ln2);border-radius:var(--r2,16px);padding:1.2rem 1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.6);font-family:var(--ui)}
+#cust-theme h2{margin:0 0 .2em;font:700 1.5rem/1.2 var(--disp)}#cust-theme p{margin:0 0 .8em;color:var(--tx2)}
+#cust-theme .ct-r{margin:.7em 0}#cust-theme .ct-r>b{display:block;margin-bottom:.4em;font-size:.95rem;color:var(--tx2)}
+#cust-theme .ct-sw{display:flex;flex-wrap:wrap;gap:.55em}
+#cust-theme .ct-dot{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--ln2);cursor:pointer;padding:0}
+#cust-theme .ct-dot.on{box-shadow:0 0 0 3px var(--bg2),0 0 0 6px var(--tx)}
+#cust-theme .ct-font,#cust-theme .ct-b{font-size:1.05rem;padding:.6em 1.1em;border-radius:999px;border:1px solid var(--ln2);background:var(--s2);color:var(--tx);cursor:pointer}
+#cust-theme .ct-font.on,#cust-theme .ct-b.pri{background:var(--red);color:var(--bg);border-color:transparent}
+#cust-theme .ct-hex{width:7.5em;font:600 1rem/1 monospace;padding:.6em .7em;border-radius:.6em;border:1px solid var(--ln2);background:var(--s1);color:var(--tx)}
+#cust-theme .ct-row{display:flex;flex-wrap:wrap;gap:.6em;margin-top:1em}
+#cust-theme .focus{outline:3px solid var(--tx);outline-offset:3px}
