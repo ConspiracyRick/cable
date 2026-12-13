@@ -108,6 +108,13 @@
       desc: "Classic 2000 console menu: black with drifting blue fog, a spinning ring of glowing blue orbs, and soft glowing blue selections."
     },
     {
+      id: "gbc", member: 1,
+      label: "Cable Boy COLOR",
+      era: "1998 \u00b7 Handheld",
+      color: "#6a55ad",
+      desc: "See-through purple plastic with the circuit board showing, a dark screen bezel, bold italic type and red, blue, green, gold and teal highlights."
+    },
+    {
       id: "custom", member: 1,
       label: "Make Your Own",
       era: "You \u00b7 Custom",
@@ -131,6 +138,7 @@
     "holidays": "holidays", "christmas": "holidays", "xmas": "holidays", "homefortheholidays": "holidays",
     "citysix": "citysix", "cablecityvi": "citysix", "cablecity6": "citysix", "gta6": "citysix", "gtavi": "citysix",
     "ps2": "ps2", "cablestation2": "ps2", "cablestation": "ps2", "playstation2": "ps2",
+    "gbc": "gbc", "cableboycolor": "gbc", "cableboy": "gbc", "gameboycolor": "gbc",
     "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 

@@ -138,7 +138,7 @@
   // ---- UI ----
   function backBtn() { return '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="home">\u25c0 Back</button></div>'; }
   var PERKS = [
-    ["\ud83c\udfa8", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI and CableStation 2"],
+    ["\ud83c\udfa8", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI, CableStation 2 and Cable Boy COLOR"],
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
     ["\u2b50", "3 of your own 24/7 channels", "Built from your playlists or streams"],
