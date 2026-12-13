@@ -101,6 +101,13 @@
       desc: "Vice-style sunset: purple-to-pink-to-orange skies, palm silhouettes, comic-panel frames and chunky white rounded type."
     },
     {
+      id: "ps2", member: 1,
+      label: "CableStation 2",
+      era: "2000 \u00b7 Console",
+      color: "#000000",
+      desc: "Classic 2000 console menu: black with drifting blue fog, a spinning ring of glowing blue orbs, and soft glowing blue selections."
+    },
+    {
       id: "custom", member: 1,
       label: "Make Your Own",
       era: "You \u00b7 Custom",
@@ -123,6 +130,7 @@
     "cableubi": "cableubi", "ubi": "cableubi", "tubi": "cableubi",
     "holidays": "holidays", "christmas": "holidays", "xmas": "holidays", "homefortheholidays": "holidays",
     "citysix": "citysix", "cablecityvi": "citysix", "cablecity6": "citysix", "gta6": "citysix", "gtavi": "citysix",
+    "ps2": "ps2", "cablestation2": "ps2", "cablestation": "ps2", "playstation2": "ps2",
     "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 

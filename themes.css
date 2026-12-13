@@ -1314,3 +1314,52 @@ html[data-theme="citysix"] #cable-ticker .tk-brand{background:linear-gradient(12
 .tp-pv.m-citysix .tp-pv-grid i{background:#1d1236;color:#fff;border:2px solid #120a24;border-radius:5px}
 .tp-pv.m-citysix .tp-pv-grid i.hi{background:linear-gradient(120deg,#5b2ca0 0%,#c2338f 55%,#f7a35c 100%);color:#fff;border:2px solid #fff}
 .tp-pv.m-citysix .tp-pv-grid i.ch{justify-content:center}
+
+/* ==========================================================================
+   ERA 13: CABLESTATION 2 (2000 game console menu) - Cable Perks
+   ========================================================================== */
+@keyframes ps2-spin{to{transform:rotate(360deg)}}
+@keyframes ps2-fog{0%{transform:translate3d(-4%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.12)}}
+@keyframes ps2-breathe{0%,100%{box-shadow:0 0 0 1px #6fc8ff,0 0 10px rgba(80,170,255,.45)}50%{box-shadow:0 0 0 1px #9fdcff,0 0 22px rgba(80,170,255,.85)}}
+html[data-theme="ps2"]{
+  --bg:#000;--bg2:#05081a;--s1:#070d24;--s2:#0b1534;--s3:#102048;--s4:#16295c;
+  --ln:rgba(90,150,255,.18);--ln2:rgba(110,180,255,.42);
+  --tx:#e6ecf5;--tx2:#9aa3b5;--tx3:#626b80;
+  --red:#3a8cff;--red2:#6fc8ff;--gold:#6fc8ff;--ice:#6fc8ff;--ok:#38d97a;
+  --r:4px;--r2:6px;
+  --disp:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Helvetica Neue",system-ui,sans-serif;--ui:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Helvetica Neue",system-ui,sans-serif;
+}
+html[data-theme="ps2"].wf{--disp:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Helvetica Neue",system-ui,sans-serif;--ui:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Helvetica Neue",system-ui,sans-serif}
+html[data-theme="ps2"] #tv{background:#000}
+html[data-theme="ps2"] #tv::before{content:"";position:absolute;inset:-15%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 34% at 42% 38%,rgba(40,70,200,.42),transparent 70%),radial-gradient(30% 30% at 62% 60%,rgba(20,40,150,.35),transparent 70%),radial-gradient(22% 20% at 30% 70%,rgba(60,90,220,.18),transparent 70%);
+  animation:ps2-fog 22s ease-in-out infinite alternate}
+html[data-theme="ps2"] #tv::after{content:"";position:absolute;left:2.5vw;bottom:5vh;width:16vmin;height:16vmin;z-index:-1;pointer-events:none;opacity:.6;
+  background:radial-gradient(circle at 87.6% 63.7%,#eaf6ff 0,#7cc8ff 3%,rgba(60,150,255,.35) 6%,transparent 9%),radial-gradient(circle at 66.9% 86.3%,#eaf6ff 0,#7cc8ff 3%,rgba(60,150,255,.35) 6%,transparent 9%),radial-gradient(circle at 13.7% 66.9%,#eaf6ff 0,#7cc8ff 3%,rgba(60,150,255,.35) 6%,transparent 9%),radial-gradient(circle at 12.4% 36.3%,#eaf6ff 0,#7cc8ff 3%,rgba(60,150,255,.35) 6%,transparent 9%),radial-gradient(circle at 33.1% 13.7%,#eaf6ff 0,#7cc8ff 3%,rgba(60,150,255,.35) 6%,transparent 9%),radial-gradient(circle at 86.3% 33.1%,#eaf6ff 0,#7cc8ff 3%,rgba(60,150,255,.35) 6%,transparent 9%),radial-gradient(circle,transparent 37%,rgba(70,140,255,.18) 39%,transparent 42%);animation:ps2-spin 7s linear infinite}
+html[data-theme="ps2"] #nav{background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.6));border:0;border-bottom:1px solid rgba(110,180,255,.25);border-radius:0;box-shadow:none}
+html[data-theme="ps2"] .banner,html[data-theme="ps2"] #banner,html[data-theme="ps2"] #vodbar,html[data-theme="ps2"] #mini,html[data-theme="ps2"] #numentry,html[data-theme="ps2"] #toast,html[data-theme="ps2"] #remote button,html[data-theme="ps2"] .g-ch,html[data-theme="ps2"] .g-cell,html[data-theme="ps2"] .li,html[data-theme="ps2"] .btn,html[data-theme="ps2"] .fbtn,html[data-theme="ps2"] .chip,html[data-theme="ps2"] .bbtn,html[data-theme="ps2"] .g-tj button,html[data-theme="ps2"] #cable-ticker{background:rgba(8,16,44,.62);border:1px solid rgba(110,180,255,.22);box-shadow:none;color:var(--tx2);-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+html[data-theme="ps2"] .g-cell,html[data-theme="ps2"] .g-ch,html[data-theme="ps2"] .li,html[data-theme="ps2"] .banner,html[data-theme="ps2"] #vodbar,html[data-theme="ps2"] #mini,html[data-theme="ps2"] #remote button,html[data-theme="ps2"] .btn,html[data-theme="ps2"] .fbtn,html[data-theme="ps2"] .chip,html[data-theme="ps2"] .bbtn,html[data-theme="ps2"] .g-tj button,html[data-theme="ps2"] #toast{border-radius:4px}
+html[data-theme="ps2"] .nv{background:transparent;border:0;color:#9aa3b5}
+html[data-theme="ps2"] .nv.on{background:transparent!important;color:#6fc8ff!important;border:0!important;box-shadow:none!important;text-shadow:0 0 10px rgba(80,170,255,.8)}
+html[data-theme="ps2"] .g-head{background:#02040c;border:0;border-bottom:1px solid rgba(110,180,255,.25);color:#9aa3b5}
+html[data-theme="ps2"] .g-cell.mv{background:rgba(16,32,80,.7)}
+html[data-theme="ps2"] .chip.on,html[data-theme="ps2"] .btn.pri,html[data-theme="ps2"] .fbtn.pri{background:rgba(30,80,200,.35)!important;color:#bfe6ff!important;border:1px solid #6fc8ff!important}
+html[data-theme="ps2"] .nv.focus,html[data-theme="ps2"] .btn.focus,html[data-theme="ps2"] .fbtn.focus,html[data-theme="ps2"] .chip.focus,html[data-theme="ps2"] .li.focus,html[data-theme="ps2"] .g-cell.sel,html[data-theme="ps2"] #remote button.focus{background:rgba(30,80,200,.3)!important;color:#6fc8ff!important;border:1px solid #6fc8ff!important;
+  text-shadow:0 0 8px rgba(80,170,255,.9)!important;animation:ps2-breathe 2.4s ease-in-out infinite}
+html[data-theme="ps2"] .g-cell.sel small,html[data-theme="ps2"] .li.focus .v,html[data-theme="ps2"] .li.focus .t{color:#bfe6ff!important}
+html[data-theme="ps2"] .pill.live,html[data-theme="ps2"] .bn-live{background:#1f5fd6;color:#fff;border-radius:3px}
+html[data-theme="ps2"] .hh-bar i,html[data-theme="ps2"] .bn-bar i,html[data-theme="ps2"] .card .prog i,html[data-theme="ps2"] .mg-r .pb i{background:linear-gradient(90deg,#1f5fd6,#6fc8ff);box-shadow:0 0 6px rgba(80,170,255,.7)}
+html[data-theme="ps2"] .g-now{background:#6fc8ff;box-shadow:0 0 8px #3a8cff}
+html[data-theme="ps2"] .g-times .nowpin{background:#1f5fd6;color:#fff;border-radius:3px}
+html[data-theme="ps2"] .card .art{border-radius:4px;border:1px solid rgba(110,180,255,.25);box-shadow:none}
+html[data-theme="ps2"] .card.focus .art,html[data-theme="ps2"] .card:focus-visible .art{box-shadow:0 0 0 2px #6fc8ff,0 0 20px rgba(80,170,255,.7)!important}
+html[data-theme="ps2"] #tv[data-mode="home"] .screen,html[data-theme="ps2"] #tv[data-mode="guide"] .screen,html[data-theme="ps2"] #tv[data-mode="od"] .screen{border-radius:4px;box-shadow:0 0 0 1px rgba(110,180,255,.35),0 0 30px rgba(40,90,220,.35)}
+html[data-theme="ps2"] .bn-num,html[data-theme="ps2"] .g-ch .num{color:#6fc8ff}
+html[data-theme="ps2"] #cable-ticker{background:#02040c;border-top:1px solid rgba(110,180,255,.3)}
+html[data-theme="ps2"] #cable-ticker .tk-brand{background:transparent;color:#6fc8ff;border:1px solid #6fc8ff;border-radius:3px}
+@media (prefers-reduced-motion:reduce){html[data-theme="ps2"] #tv::before,html[data-theme="ps2"] #tv::after,html[data-theme="ps2"] .nv.focus,html[data-theme="ps2"] .btn.focus,html[data-theme="ps2"] .fbtn.focus,html[data-theme="ps2"] .chip.focus,html[data-theme="ps2"] .li.focus,html[data-theme="ps2"] .g-cell.sel,html[data-theme="ps2"] #remote button.focus{animation:none!important}}
+.tp-pv.m-ps2{background:radial-gradient(60% 55% at 45% 40%,rgba(40,70,200,.45),transparent 70%),#000;border:1px solid rgba(110,180,255,.35)!important;border-radius:4px!important;font-family:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Varela Round",Nunito,"Helvetica Neue",system-ui,sans-serif;color:#9aa3b5}
+.tp-pv.m-ps2 .tp-pv-top b{color:#6fc8ff;text-shadow:0 0 8px rgba(80,170,255,.8)}
+.tp-pv.m-ps2 .tp-pv-grid i{background:rgba(8,16,44,.7);color:#9aa3b5;border:1px solid rgba(110,180,255,.22);border-radius:3px}
+.tp-pv.m-ps2 .tp-pv-grid i.hi{background:rgba(30,80,200,.35);color:#6fc8ff;border:1px solid #6fc8ff}
+.tp-pv.m-ps2 .tp-pv-grid i.ch{justify-content:center}
