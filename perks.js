@@ -7,7 +7,7 @@
 (function (W, D) {
   "use strict";
   if (W.CABLE_PERKS) return;
-  var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_LINE = "cable_perks_lineup", LIST = null, SLOT = 0, LS_VOTE = "cable_perks_votes", DAY = 864e5, TERM = 31 * DAY;
+  var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_LINE = "cable_perks_lineup", LIST = null, SLOT = 0, LS_VOTE = "cable_perks_votes", LS_NAME = "cable_perks_name", DAY = 864e5, TERM = 31 * DAY;
   var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$10", cashtag: "$cableOfficial", venmo: "@OfficialCable" };
   var st = read(LS) || {}, box = null, fi = 0, view = "home";
 
@@ -206,6 +206,7 @@
     ["\ud83c\udfac", "Request a program", "Ask for something to air this month"],
     ["\ud83d\ude80", "Front-of-the-line support", ""],
     ["\ud83d\udc55", "Free Cable Perks Exclusive T-Shirt", ""],
+    ["\ud83d\udc4b", "Welcome screen", "Cable greets you by name every time it opens"],
     ["\ud83d\ude4c", "Your name on the Donors tab", "Name and/or X username"]
   ];
   function homeHTML() {
@@ -224,6 +225,7 @@
           '<button type="button" class="pk-b pk-f pri" data-pk="mych">\u2b50 My Channels</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="lineup">\ud83d\udd22 My Lineup</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="mytheme">\ud83c\udfa8 My Theme</button>' +
+          '<button type="button" class="pk-b pk-f" data-pk="welcome">\ud83d\udc4b Welcome</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="vote">\ud83d\uddf3 Vote</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="req">\ud83c\udfac Request</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="sup">\ud83d\ude80 Support</button>' +
@@ -295,7 +297,7 @@
   }
   function viewHTML(v) {
     var o = owns()[SLOT] || {};
-    var memberOnly = { lineup: 1, slot: 1, mych: 1, vote: 1, req: 1, sup: 1, shirt: 1, wall: 1 };
+    var memberOnly = { welcome: 1, lineup: 1, slot: 1, mych: 1, vote: 1, req: 1, sup: 1, shirt: 1, wall: 1 };
     if (memberOnly[v] && !on()) return lockedHTML("Cable Perks");
     switch (v) {
       case "join": return joinHTML();
@@ -305,6 +307,7 @@
       case "slot": return formHTML("My Channel " + (SLOT + 1), "Paste a YouTube playlist link, a YouTube channel link (youtube.com/channel/UC\u2026), or an .m3u8 stream. It plays 24/7 on channel " + (9999 - SLOT) + ".",
         [["name", "Channel name", "", "My Channel", o.name || ""], ["src", "Playlist, channel or stream link", "", "https://www.youtube.com/playlist?list=\u2026", o.src || ""]], "saveown", "Save channel") +
         (o.src ? '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="delown">Remove this channel</button></div>' : "");
+      case "welcome": return formHTML("Your welcome screen", "Each time Cable opens, it says hi to you by name.", [["nm", "Your name", "", "First name or nickname", read(LS_NAME) || ""]], "savename", "Save name");
       case "vote": return voteHTML();
       case "req": return formHTML("Request a program", "Tell us what you want to see on Cable this month.", [["show", "Program", "", "Show, movie, event or match"], ["when", "When you'd like it (optional)", "", "Any night this month"]], "sendreq", "Send request");
       case "sup": return formHTML("Front-of-the-line support", "Members go to the top of the list.", [["issue", "What's going on?", "area", "Channel number, device, and what you see"]], "sendsup", "Send");
@@ -352,10 +355,13 @@
         return setTimeout(function () { location.reload(); }, 1200);
       case "unline": var Lu = lineup(); delete Lu[el.dataset.id]; write(LS_LINE, Lu); toast("Undone."); return setTimeout(function () { location.reload(); }, 900);
       case "resetline": write(LS_LINE, null); toast("Back to the normal lineup."); return setTimeout(function () { location.reload(); }, 900);
-      case "lineup": case "home": case "join": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
+      case "welcome": case "lineup": case "home": case "join": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
       case "proof": return send("Proof of donation", "Hi! I donated " + cfg.price + " to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable Perks. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
-      case "dounlock": var e = unlock(val("code")); if (e) return msg(e); toast("\u2714 Cable Perks unlocked. Thank you!", 3500); return go("home");
+      case "dounlock": var e = unlock(val("code")); if (e) return msg(e); toast("\u2714 Cable Perks unlocked. Thank you!", 3500); return go(read(LS_NAME) ? "home" : "welcome");
+      case "savename":
+        var wn = val("nm").replace(/\s+/g, " ").slice(0, 24); write(LS_NAME, wn || null);
+        toast(wn ? "\ud83d\udc4b Saved. See you next time, " + wn + "!" : "Name cleared.", 3000); close(); if (wn) setTimeout(function () { welcome(true); }, 300); return;
       case "saveown":
         var src = val("src"), nm = val("name") || "My Channel";
         if (!parseSrc(src)) return msg("That link won't work. Use a YouTube playlist, a youtube.com/channel/UC\u2026 link, or an https .m3u8 stream.");
@@ -437,8 +443,31 @@
     var C = W.CABLE;
     if (C && C.backTop && !C.backTop.__pk) { var bt = C.backTop; C.backTop = function () { if (box) { if (view === "home") close(); else go("home"); return "handled"; } return bt.apply(this, arguments); }; C.backTop.__pk = 1; }
   }
+  // ---- Member welcome screen (shown once each time Cable opens) ----
+  function welcome(force) {
+    if (!on()) return;
+    try { if (!force && sessionStorage.getItem("cable_welcomed")) return; sessionStorage.setItem("cable_welcomed", "1"); } catch (e) {}
+    var nm = read(LS_NAME) || "", ov = D.createElement("div"), tv = isTV();
+    var sub = isLife() ? "Cable Perks Founder \u00b7 Lifetime" : "Cable Perks Member \u00b7 " + daysLeft() + " day" + (daysLeft() === 1 ? "" : "s") + " left";
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Welcome");
+    ov.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,#1d2a55 0%,#0a0f22 55%,#03050c 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:0;transition:opacity .5s ease;cursor:pointer";
+    ov.innerHTML = '<img src="cable-logo.png" alt="Cable" style="width:' + (tv ? "22vw" : "min(52vw,300px)") + ';height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));transform:scale(.92);transition:transform 1.4s ease">' +
+      '<div style="font-size:' + (tv ? "3vw" : "min(6vw,30px)") + ';font-weight:400;opacity:.85;margin-top:1vh">Welcome back,</div>' +
+      '<div style="font-size:' + (tv ? "6.5vw" : "min(12vw,64px)") + ';font-weight:800;letter-spacing:.01em;line-height:1.05;padding:0 6vw;text-shadow:0 0 28px rgba(110,170,255,.55)">' + esc(nm || "Member") + '</div>' +
+      '<div style="margin-top:1.4vh;font-size:' + (tv ? "1.6vw" : "min(3.6vw,16px)") + ';font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4af5a">' + esc(sub) + '</div>';
+    var done = false;
+    function bye() { if (done) return; done = true; D.removeEventListener("keydown", key, true); ov.style.opacity = "0"; setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 550); }
+    function key(ev) { ev.preventDefault(); ev.stopImmediatePropagation(); bye(); }
+    ov.addEventListener("click", bye);
+    D.addEventListener("keydown", key, true);
+    (D.body || D.documentElement).appendChild(ov);
+    requestAnimationFrame(function () { ov.style.opacity = "1"; var im = ov.querySelector("img"); if (im) im.style.transform = "scale(1)"; });
+    setTimeout(bye, 3400);
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { welcome(); }); else welcome();
+
   setInterval(hookBack, 700);
   loadCfg();
 
-  W.CABLE_PERKS = { on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf };
+  W.CABLE_PERKS = { welcome: welcome, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf };
 })(window, document);
