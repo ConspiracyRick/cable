@@ -2,7 +2,9 @@
  "price": "$10",
  "cashtag": "$cableOfficial",
  "venmo": "@OfficialCable",
- "contact": {},
+ "contact": {
+  "email": "OfficialCable@protonmail.com"
+ },
  "codes": [
   "11b466c2f2d8a3",
   "3e8c3ef006dc0",
@@ -31,7 +33,14 @@
   "169e73df311050"
  ],
  "revoked": [],
- "donors": [],
+ "donors": [
+  {
+   "x": "@Jon_Rob88"
+  },
+  {
+   "name": "Robert Siefken"
+  }
+ ],
  "polls": [
   {
    "id": "next-2026-12",

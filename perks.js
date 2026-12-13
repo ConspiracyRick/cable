@@ -7,7 +7,7 @@
 (function (W, D) {
   "use strict";
   if (W.CABLE_PERKS) return;
-  var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_VOTE = "cable_perks_votes", DAY = 864e5, TERM = 31 * DAY;
+  var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_LINE = "cable_perks_lineup", LIST = null, SLOT = 0, LS_VOTE = "cable_perks_votes", DAY = 864e5, TERM = 31 * DAY;
   var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$10", cashtag: "$cableOfficial", venmo: "@OfficialCable" };
   var st = read(LS) || {}, box = null, fi = 0, view = "home";
 
@@ -65,17 +65,47 @@
       return { web: "https://www.youtube.com/embed/videoseries?list=UU" + m[1].slice(2) + "&autoplay=1&loop=1" };
     return null;
   }
-  function own() { return read(LS_OWN); }
-  function addOwn(list) {
+  // My Channels: up to 3 slots (9999, 9998, 9997). Old single-object saves still load as slot 1.
+  function owns() { var o = read(LS_OWN); if (!o) return []; return Array.isArray(o) ? o : [o]; }
+  function own() { return owns()[0] || null; }
+  function lineup() { return read(LS_LINE) || {}; }
+  function addOwn(list, live) {
     try {
-      var o = own(); if (!on() || !o || !list || !list.push) return;
-      var p = parseSrc(o.src); if (!p) return;
-      for (var i = 0; i < list.length; i++) if (list[i].id === "mychannel") return;
-      var nm = String(o.name || "My Channel").slice(0, 28);
-      list.push({ n: 9999, id: "mychannel", name: nm, call: "MINE", tag: "Your own 24/7 channel (Cable Perks)",
-        g: ["My Channel"], sty: ["#fff", "#c8102e", "sans"], hls: p.hls || [], web: p.web || undefined, sched: "" });
+      if (!list || !list.push) return; LIST = list;
+      list.forEach(function (c) { if (c._n0 == null) c._n0 = c.n; });
+      if (!on()) return;
+      owns().forEach(function (o, k) {
+        if (!o || k > 2) return; var p = parseSrc(o.src); if (!p) return;
+        var id = k ? "mychannel" + (k + 1) : "mychannel";
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return;
+        list.push({ n: 9999 - k, _n0: 9999 - k, id: id, name: String(o.name || "My Channel").slice(0, 28), call: "MINE", tag: "Your own 24/7 channel (Cable Perks)",
+          g: ["My Channel"], sty: ["#fff", "#c8102e", "sans"], hls: p.hls || [], web: p.web || undefined, sched: "" });
+      });
+      // Pick Your Lineup: member's own channel numbers, guide sorted by them
+      var L = lineup(), any = false;
+      list.forEach(function (c) { if (L[c.id] != null) { c.n = +L[c.id]; any = true; } });
+      if (any) { list.forEach(function (c, i) { c._i = i; }); list.sort(function (a, b) { return a.n - b.n || a._i - b._i; }); }
+      mf(live);
     } catch (e) {}
   }
+  // Members-First Premieres: an ov with "mfp" (unix time) plays early for members, ending before the public airing
+  function mf(live) {
+    try {
+      if (!on() || !live || !live.ov || !live.ov.length || live.ov.some(function (x) { return x.mf; })) return;
+      {
+        var early = [];
+        live.ov.forEach(function (o) {
+          if (!o.mfp || o.mfp >= o.start) return;
+          var c = {}; for (var k in o) c[k] = o[k];
+          c.start = o.mfp; c.end = Math.min(o.mfp + (o.end - o.start), o.start); c.mf = 1;
+          c.title = "MEMBERS-FIRST: " + o.title; delete c.countdown_from; delete c.mfp;
+          delete o.countdown_from; early.push(c);
+        });
+        if (early.length) live.ov = early.concat(live.ov);
+      }
+    } catch (e) {}
+  }
+  function findN(n) { var r = null; (LIST || []).forEach(function (c) { if (!r && +c.n === +n) r = c; }); return r; }
 
   // ---- messages to Chase (votes, requests, support, shirt, donor wall) ----
   function contactUrl(subject, body) {
@@ -90,7 +120,7 @@
     var u = contactUrl("[Cable Perks] " + subject, full);
     if (!u) { toast("Messages to Cable open soon."); return; }
     if (isTV()) return showQR(u, subject);
-    try { W.open(u, "_blank"); } catch (e) { location.href = u; }
+    if (/^mailto:/.test(u)) location.href = u; else { try { W.open(u, "_blank"); } catch (e) { location.href = u; } }
     if (done) toast(done);
   }
   function qrLib(cb) {
@@ -111,7 +141,9 @@
     ["\ud83c\udfa8", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi and Home for the Holidays"],
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
-    ["\u2b50", "Your own 24/7 channel", "One channel, built from your playlist"],
+    ["\u2b50", "3 of your own 24/7 channels", "Built from your playlists or streams"],
+    ["\ud83d\udd22", "Pick Your Lineup", "Your own channel numbers and guide order"],
+    ["\ud83c\udf9f", "Members-First Premieres", "New specials early, before everyone else"],
     ["\ud83d\uddf3", "Vote", "Pick the next ideas and channels"],
     ["\ud83c\udfac", "Request a program", "Ask for something to air this month"],
     ["\ud83d\ude80", "Front-of-the-line support", ""],
@@ -131,7 +163,8 @@
       : '<div class="pk-status">' + esc(cfg.price) + ' a month unlocks everything below</div>';
     var acts = on()
       ? '<div class="pk-row">' +
-          '<button type="button" class="pk-b pk-f pri" data-pk="mych">\u2b50 My Channel</button>' +
+          '<button type="button" class="pk-b pk-f pri" data-pk="mych">\u2b50 My Channels</button>' +
+          '<button type="button" class="pk-b pk-f" data-pk="lineup">\ud83d\udd22 My Lineup</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="vote">\ud83d\uddf3 Vote</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="req">\ud83c\udfac Request</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="sup">\ud83d\ude80 Support</button>' +
@@ -179,21 +212,40 @@
       }).join("") + '</div></div>';
     }).join("") + backBtn();
   }
+  function mychHTML() {
+    var a = owns();
+    return '<h2>My Channels</h2><p>Up to three 24/7 channels of your own, on 9999, 9998 and 9997.</p><div class="pk-row" style="flex-direction:column">' +
+      [0, 1, 2].map(function (k) { var o = a[k];
+        return '<button type="button" class="pk-b pk-f' + (k ? '' : ' pri') + '" data-pk="slot" data-s="' + k + '">' + (9999 - k) + ' \u00b7 ' + (o && o.src ? esc(o.name || "My Channel") : "Empty \u2013 set it up") + '</button>';
+      }).join("") + '</div>' + backBtn();
+  }
+  function lineupHTML() {
+    var L = lineup(), ids = Object.keys(L);
+    var rows = ids.map(function (id) {
+      var c = null; (LIST || []).forEach(function (x) { if (x.id === id) c = x; });
+      return c ? '<button type="button" class="pk-b pk-f" data-pk="unline" data-id="' + esc(id) + '">' + esc(c.name) + ': ' + c._n0 + ' \u2192 ' + L[id] + ' \u00b7 Undo</button>' : "";
+    }).join("");
+    return formHTML("Pick Your Lineup", "Give any channel your own number. The guide reorders to match. If the new number is taken, the two channels swap.",
+      [["from", "Channel number now", "", "e.g. 79"], ["to", "New number", "", "e.g. 2"]], "setline", "Save number") +
+      (rows ? '<div class="pk-row" style="flex-direction:column">' + rows + '<button type="button" class="pk-b pk-f" data-pk="resetline">Reset to the normal lineup</button></div>' : "");
+  }
   function lockedHTML(what) {
     return '<h2>' + esc(what) + '</h2><p>This is part of Cable Perks.</p>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 How to join</button></div>' + backBtn();
   }
   function viewHTML(v) {
-    var o = own() || {};
-    var memberOnly = { mych: 1, vote: 1, req: 1, sup: 1, shirt: 1, wall: 1 };
+    var o = owns()[SLOT] || {};
+    var memberOnly = { lineup: 1, slot: 1, mych: 1, vote: 1, req: 1, sup: 1, shirt: 1, wall: 1 };
     if (memberOnly[v] && !on()) return lockedHTML("Cable Perks");
     switch (v) {
       case "join": return joinHTML();
       case "unlock": return formHTML("Enter your Cable Perks code", "", [["code", "Code", "", "CP-XXXX-XXXX"]], "dounlock", "Unlock");
-      case "mych": return formHTML("My Channel", "Paste a YouTube playlist link, a YouTube channel link (youtube.com/channel/UC\u2026), or an .m3u8 stream. It plays 24/7 on channel 9999.",
+      case "mych": return mychHTML();
+      case "lineup": return lineupHTML();
+      case "slot": return formHTML("My Channel " + (SLOT + 1), "Paste a YouTube playlist link, a YouTube channel link (youtube.com/channel/UC\u2026), or an .m3u8 stream. It plays 24/7 on channel " + (9999 - SLOT) + ".",
         [["name", "Channel name", "", "My Channel", o.name || ""], ["src", "Playlist, channel or stream link", "", "https://www.youtube.com/playlist?list=\u2026", o.src || ""]], "saveown", "Save channel") +
-        (o.src ? '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="delown">Remove my channel</button></div>' : "");
+        (o.src ? '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="delown">Remove this channel</button></div>' : "");
       case "vote": return voteHTML();
       case "req": return formHTML("Request a program", "Tell us what you want to see on Cable this month.", [["show", "Program", "", "Show, movie, event or match"], ["when", "When you'd like it (optional)", "", "Any night this month"]], "sendreq", "Send request");
       case "sup": return formHTML("Front-of-the-line support", "Members go to the top of the list.", [["issue", "What's going on?", "area", "Channel number, device, and what you see"]], "sendsup", "Send");
@@ -225,16 +277,32 @@
   function act(a, el) {
     switch (a) {
       case "close": return close();
-      case "home": case "join": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
+      case "slot": SLOT = Math.max(0, Math.min(2, +(el && el.dataset.s) || 0)); return go("slot");
+      case "setline":
+        var f = val("from").replace(/\D/g, ""), t = val("to").replace(/\D/g, "");
+        if (!f || !t) return msg("Type both numbers.");
+        var c1 = findN(f); if (!c1) return msg("There's no channel " + f + ".");
+        if (+t < 1 || +t > 99999) return msg("Pick a number from 1 to 99999.");
+        var Ln = lineup(), c2 = findN(t);
+        Ln[c1.id] = +t; if (c2 && c2 !== c1) Ln[c2.id] = +f;
+        [c1, c2].forEach(function (c) { if (c && Ln[c.id] === c._n0) delete Ln[c.id]; });
+        write(LS_LINE, Ln);
+        toast(c1.name + " is now channel " + t + (c2 && c2 !== c1 ? "; " + c2.name + " moved to " + f : "") + ".", 3000);
+        return setTimeout(function () { location.reload(); }, 1200);
+      case "unline": var Lu = lineup(); delete Lu[el.dataset.id]; write(LS_LINE, Lu); toast("Undone."); return setTimeout(function () { location.reload(); }, 900);
+      case "resetline": write(LS_LINE, null); toast("Back to the normal lineup."); return setTimeout(function () { location.reload(); }, 900);
+      case "lineup": case "home": case "join": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
       case "proof": return send("Proof of donation", "Hi! I donated " + cfg.price + " to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable Perks. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
       case "dounlock": var e = unlock(val("code")); if (e) return msg(e); toast("\u2714 Cable Perks unlocked. Thank you!", 3500); return go("home");
       case "saveown":
         var src = val("src"), nm = val("name") || "My Channel";
         if (!parseSrc(src)) return msg("That link won't work. Use a YouTube playlist, a youtube.com/channel/UC\u2026 link, or an https .m3u8 stream.");
-        write(LS_OWN, { name: nm.slice(0, 28), src: src, at: Date.now() });
-        toast("Saved. Channel 9999 is loading\u2026", 2500); return setTimeout(function () { location.reload(); }, 900);
-      case "delown": write(LS_OWN, null); toast("Your channel was removed."); return setTimeout(function () { location.reload(); }, 900);
+        var all = owns(); all[SLOT] = { name: nm.slice(0, 28), src: src, at: Date.now() };
+        for (var z = 0; z < 3; z++) if (!all[z]) all[z] = null;
+        write(LS_OWN, all.slice(0, 3));
+        toast("Saved. Channel " + (9999 - SLOT) + " is loading\u2026", 2500); return setTimeout(function () { location.reload(); }, 900);
+      case "delown": var al = owns(); al[SLOT] = null; write(LS_OWN, al.some(Boolean) ? al : null); toast("Your channel was removed."); return setTimeout(function () { location.reload(); }, 900);
       case "pick":
         var q = cfg.polls[+el.dataset.q], o = q && q.opts[+el.dataset.o]; if (!q) return;
         var mine = read(LS_VOTE) || {}; mine[q.id] = o; write(LS_VOTE, mine);
@@ -297,5 +365,5 @@
   setInterval(hookBack, 700);
   loadCfg();
 
-  W.CABLE_PERKS = { on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, own: own, daysLeft: daysLeft, _hash: hashOf };
+  W.CABLE_PERKS = { on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf };
 })(window, document);
