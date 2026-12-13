@@ -1416,3 +1416,109 @@ html[data-theme="gbc"] #cable-ticker .tk-brand{background:#2d2f8f;color:#fff;bor
 .tp-pv.m-gbc .tp-pv-grid i{background:rgba(170,140,230,.35);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px}
 .tp-pv.m-gbc .tp-pv-grid i.hi{background:#2d2f8f;color:#fff;border:2px solid #dbab06}
 .tp-pv.m-gbc .tp-pv-grid i.ch{justify-content:center}
+
+/* ==========================================================================
+   ERA 15: CABLE AND THE SORCERER'S THEME (wizarding school) - Cable Perks
+   ========================================================================== */
+@keyframes hp-bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-1.4vmin,0)}}
+@keyframes hp-bob2{0%,100%{transform:translate3d(0,-1vmin,0)}50%{transform:translate3d(0,.6vmin,0)}}
+@keyframes hp-flick{0%,100%{opacity:1}20%{opacity:.86}45%{opacity:.97}70%{opacity:.82}85%{opacity:.95}}
+@keyframes hp-spark{0%{background-position:0 0,0 0;opacity:.35}50%{opacity:1}100%{background-position:0 -18vh,0 0;opacity:.35}}
+@keyframes hp-glow{0%,100%{box-shadow:0 0 0 2px #f2c14e,0 0 14px rgba(242,193,78,.55)}50%{box-shadow:0 0 0 2px #fff1b8,0 0 26px rgba(242,193,78,.95)}}
+html[data-theme="hogwarts"]{
+  --bg:#060b1e;--bg2:#0a1330;--s1:#0d1838;--s2:#122046;--s3:#182a57;--s4:#203668;
+  --ln:rgba(242,193,78,.2);--ln2:rgba(242,193,78,.5);
+  --tx:#f7ecd0;--tx2:#d9c9a0;--tx3:#9a8c6c;
+  --red:#7f0909;--red2:#a3141a;--gold:#f2c14e;--ice:#bcd6ff;--ok:#2a8a4a;
+  --r:6px;--r2:10px;
+  --disp:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif;--ui:Georgia,"Palatino Linotype","Book Antiqua",serif;
+}
+html[data-theme="hogwarts"].wf{--disp:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif;--ui:Georgia,"Palatino Linotype","Book Antiqua",serif}
+html[data-theme="hogwarts"] #tv{background:
+  radial-gradient(60% 40% at 15% 85%,rgba(120,160,220,.22),transparent 70%),
+  radial-gradient(55% 35% at 85% 75%,rgba(110,150,210,.2),transparent 70%),
+  radial-gradient(70% 45% at 50% 105%,rgba(160,190,235,.18),transparent 70%),
+  radial-gradient(90% 70% at 50% 0%,#14285a 0,transparent 70%),
+  linear-gradient(180deg,#081232 0%,#060b1e 60%,#04070f 100%)}
+html[data-theme="hogwarts"] #tv::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(33.4% - 2.8vmin + 0.38vmin) calc(11.7% - 3.9vmin)/5.6vmin 5.6vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(33.4% - 0.54vmin + 0.38vmin) calc(11.7% - 1.7vmin)/1.08vmin 1.83vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 33.4% 11.7%/0.75vmin 3.87vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(9.8% - 2.4vmin + 0.33vmin) calc(31.3% - 3.4vmin)/4.9vmin 4.9vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(9.8% - 0.47vmin + 0.33vmin) calc(31.3% - 1.5vmin)/0.93vmin 1.59vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 9.8% 31.3%/0.65vmin 3.36vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(8.5% - 2.0vmin + 0.27vmin) calc(29.9% - 2.8vmin)/4.0vmin 4.0vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(8.5% - 0.38vmin + 0.27vmin) calc(29.9% - 1.2vmin)/0.77vmin 1.31vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 8.5% 29.9%/0.54vmin 2.77vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(43.8% - 2.1vmin + 0.28vmin) calc(7.6% - 2.9vmin)/4.1vmin 4.1vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(43.8% - 0.40vmin + 0.28vmin) calc(7.6% - 1.3vmin)/0.80vmin 1.35vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 43.8% 7.6%/0.56vmin 2.86vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(42.9% - 2.1vmin + 0.28vmin) calc(46.2% - 2.9vmin)/4.2vmin 4.2vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(42.9% - 0.41vmin + 0.28vmin) calc(46.2% - 1.3vmin)/0.81vmin 1.38vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 42.9% 46.2%/0.57vmin 2.92vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(24.0% - 3.2vmin + 0.43vmin) calc(36.0% - 4.4vmin)/6.4vmin 6.4vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(24.0% - 0.61vmin + 0.43vmin) calc(36.0% - 2.0vmin)/1.22vmin 2.08vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 24.0% 36.0%/0.86vmin 4.41vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(57.2% - 3.2vmin + 0.43vmin) calc(24.2% - 4.5vmin)/6.4vmin 6.4vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(57.2% - 0.62vmin + 0.43vmin) calc(24.2% - 2.0vmin)/1.24vmin 2.10vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 57.2% 24.2%/0.87vmin 4.46vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(7.4% - 2.3vmin + 0.31vmin) calc(47.8% - 3.2vmin)/4.7vmin 4.7vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(7.4% - 0.45vmin + 0.31vmin) calc(47.8% - 1.4vmin)/0.89vmin 1.52vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 7.4% 47.8%/0.63vmin 3.22vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(16.6% - 2.4vmin + 0.32vmin) calc(10.0% - 3.3vmin)/4.7vmin 4.7vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(16.6% - 0.45vmin + 0.32vmin) calc(10.0% - 1.4vmin)/0.90vmin 1.54vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 16.6% 10.0%/0.63vmin 3.26vmin no-repeat;
+  animation:hp-bob 6s ease-in-out infinite,hp-flick 2.3s steps(8) infinite}
+html[data-theme="hogwarts"] #tv::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(79.7% - 2.7vmin + 0.36vmin) calc(12.0% - 3.7vmin)/5.4vmin 5.4vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(79.7% - 0.52vmin + 0.36vmin) calc(12.0% - 1.7vmin)/1.04vmin 1.77vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 79.7% 12.0%/0.73vmin 3.75vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(63.1% - 2.7vmin + 0.36vmin) calc(20.4% - 3.7vmin)/5.3vmin 5.3vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(63.1% - 0.51vmin + 0.36vmin) calc(20.4% - 1.6vmin)/1.02vmin 1.74vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 63.1% 20.4%/0.72vmin 3.69vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(8.9% - 2.2vmin + 0.30vmin) calc(6.6% - 3.1vmin)/4.4vmin 4.4vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(8.9% - 0.43vmin + 0.30vmin) calc(6.6% - 1.4vmin)/0.85vmin 1.45vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 8.9% 6.6%/0.60vmin 3.07vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(67.0% - 2.4vmin + 0.32vmin) calc(22.8% - 3.3vmin)/4.7vmin 4.7vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(67.0% - 0.45vmin + 0.32vmin) calc(22.8% - 1.5vmin)/0.91vmin 1.54vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 67.0% 22.8%/0.63vmin 3.27vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(58.0% - 2.3vmin + 0.31vmin) calc(23.9% - 3.2vmin)/4.7vmin 4.7vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(58.0% - 0.45vmin + 0.31vmin) calc(23.9% - 1.4vmin)/0.90vmin 1.53vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 58.0% 23.9%/0.63vmin 3.24vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(77.7% - 2.3vmin + 0.31vmin) calc(34.8% - 3.1vmin)/4.5vmin 4.5vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(77.7% - 0.44vmin + 0.31vmin) calc(34.8% - 1.4vmin)/0.87vmin 1.48vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 77.7% 34.8%/0.61vmin 3.14vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(57.0% - 3.1vmin + 0.42vmin) calc(27.1% - 4.3vmin)/6.2vmin 6.2vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(57.0% - 0.59vmin + 0.42vmin) calc(27.1% - 1.9vmin)/1.19vmin 2.02vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 57.0% 27.1%/0.83vmin 4.28vmin no-repeat,
+  radial-gradient(ellipse at 50% 55%,rgba(255,200,90,.35) 0,transparent 65%) calc(71.6% - 3.2vmin + 0.43vmin) calc(16.7% - 4.5vmin)/6.4vmin 6.4vmin no-repeat,
+  radial-gradient(ellipse 40% 50% at 50% 62%,#fffbe0 0,#ffd166 35%,#ff9a2e 60%,transparent 72%) calc(71.6% - 0.62vmin + 0.43vmin) calc(16.7% - 2.0vmin)/1.24vmin 2.11vmin no-repeat,
+  linear-gradient(90deg,#c9bb95,#fbf4de 40%,#d8cba8) 71.6% 16.7%/0.87vmin 4.46vmin no-repeat,
+  radial-gradient(2.6px 2.6px at 13.3% 42.6%,#fff6c8,transparent),radial-gradient(2.9px 2.9px at 91.6% 43.0%,#fff6c8,transparent),radial-gradient(2.8px 2.8px at 75.4% 56.6%,#ffe08a,transparent),radial-gradient(2.2px 2.2px at 34.7% 36.5%,#ffe08a,transparent),radial-gradient(1.9px 1.9px at 8.6% 13.4%,#cfe8ff,transparent),radial-gradient(2.6px 2.6px at 65.8% 10.5%,#cfe8ff,transparent),radial-gradient(2.2px 2.2px at 57.5% 66.3%,#cfe8ff,transparent),radial-gradient(1.5px 1.5px at 39.0% 65.2%,#ffe08a,transparent),radial-gradient(2.2px 2.2px at 36.1% 60.0%,#fff6c8,transparent),radial-gradient(1.9px 1.9px at 75.8% 16.6%,#ffe08a,transparent),radial-gradient(1.7px 1.7px at 90.0% 49.7%,#ffe08a,transparent),radial-gradient(2.7px 2.7px at 54.7% 84.5%,#cfe8ff,transparent),radial-gradient(2.0px 2.0px at 28.7% 42.4%,#ffe08a,transparent),radial-gradient(1.8px 1.8px at 93.9% 18.6%,#fff6c8,transparent),radial-gradient(2.7px 2.7px at 65.2% 6.1%,#fff6c8,transparent),radial-gradient(2.1px 2.1px at 27.2% 5.4%,#ffe08a,transparent),radial-gradient(1.7px 1.7px at 60.5% 33.7%,#cfe8ff,transparent),radial-gradient(2.6px 2.6px at 93.2% 63.9%,#ffe08a,transparent),radial-gradient(2.8px 2.8px at 88.4% 75.2%,#cfe8ff,transparent),radial-gradient(1.7px 1.7px at 39.7% 40.9%,#cfe8ff,transparent),radial-gradient(3.0px 3.0px at 40.4% 22.2%,#ffe08a,transparent),radial-gradient(1.6px 1.6px at 17.6% 35.6%,#fff6c8,transparent),radial-gradient(2.9px 2.9px at 56.4% 53.3%,#cfe8ff,transparent),radial-gradient(2.4px 2.4px at 4.4% 83.7%,#fff6c8,transparent),radial-gradient(2.4px 2.4px at 62.9% 91.0%,#ffe08a,transparent),radial-gradient(3.0px 3.0px at 13.8% 81.4%,#ffe08a,transparent);
+  animation:hp-bob2 7.5s ease-in-out infinite,hp-flick 3.1s steps(9) infinite}
+html[data-theme="hogwarts"] #nav{background:linear-gradient(180deg,rgba(6,11,30,.95),rgba(6,11,30,.7));border:0;border-bottom:1px solid rgba(242,193,78,.45);border-radius:0;box-shadow:0 1px 0 rgba(0,0,0,.6),0 6px 18px rgba(0,0,0,.4)}
+html[data-theme="hogwarts"] .banner,html[data-theme="hogwarts"] #banner,html[data-theme="hogwarts"] #vodbar,html[data-theme="hogwarts"] #mini,html[data-theme="hogwarts"] #numentry,html[data-theme="hogwarts"] #toast,html[data-theme="hogwarts"] #remote button,html[data-theme="hogwarts"] .g-ch,html[data-theme="hogwarts"] .g-cell,html[data-theme="hogwarts"] .li,html[data-theme="hogwarts"] .btn,html[data-theme="hogwarts"] .fbtn,html[data-theme="hogwarts"] .chip,html[data-theme="hogwarts"] .bbtn,html[data-theme="hogwarts"] .g-tj button,html[data-theme="hogwarts"] #cable-ticker{background:linear-gradient(180deg,rgba(20,34,74,.78),rgba(8,14,36,.82));border:1px solid rgba(242,193,78,.38);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.45);color:#f7ecd0;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+html[data-theme="hogwarts"] .g-cell,html[data-theme="hogwarts"] .g-ch,html[data-theme="hogwarts"] .li,html[data-theme="hogwarts"] .banner,html[data-theme="hogwarts"] #vodbar,html[data-theme="hogwarts"] #mini,html[data-theme="hogwarts"] #remote button,html[data-theme="hogwarts"] .btn,html[data-theme="hogwarts"] .fbtn,html[data-theme="hogwarts"] .chip,html[data-theme="hogwarts"] .bbtn,html[data-theme="hogwarts"] .g-tj button,html[data-theme="hogwarts"] #toast{border-radius:6px}
+html[data-theme="hogwarts"] .nv{background:transparent;border:0;color:#d9c9a0;font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif;letter-spacing:.03em}
+html[data-theme="hogwarts"] .nv.on{background:transparent!important;border:0!important;box-shadow:inset 0 -2px 0 #f2c14e!important;color:#f2c14e!important;text-shadow:0 0 10px rgba(242,193,78,.6)}
+html[data-theme="hogwarts"] .g-head{background:linear-gradient(180deg,#0d1838,#081232);border:0;border-bottom:1px solid rgba(242,193,78,.45);color:#f2c14e;font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif}
+html[data-theme="hogwarts"] .g-cell.mv{background:linear-gradient(180deg,rgba(127,9,9,.55),rgba(80,6,6,.6))}
+html[data-theme="hogwarts"] .chip.on,html[data-theme="hogwarts"] .btn.pri,html[data-theme="hogwarts"] .fbtn.pri{background:linear-gradient(180deg,#a3141a,#5e0606)!important;color:#fff1b8!important;border:1px solid #f2c14e!important}
+html[data-theme="hogwarts"] .nv.focus,html[data-theme="hogwarts"] .btn.focus,html[data-theme="hogwarts"] .fbtn.focus,html[data-theme="hogwarts"] .chip.focus,html[data-theme="hogwarts"] .li.focus,html[data-theme="hogwarts"] .g-cell.sel,html[data-theme="hogwarts"] #remote button.focus{background:linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%)!important;color:#1b1306!important;border:1px solid #fff1b8!important;text-shadow:0 1px 0 rgba(255,241,184,.6)!important;animation:hp-glow 2.6s ease-in-out infinite}
+html[data-theme="hogwarts"] .g-cell.sel small,html[data-theme="hogwarts"] .li.focus .v,html[data-theme="hogwarts"] .li.focus .t{color:#3a2708!important}
+html[data-theme="hogwarts"] .pill.live,html[data-theme="hogwarts"] .bn-live{background:linear-gradient(180deg,#a3141a,#5e0606);color:#fff1b8;border:1px solid #f2c14e;border-radius:4px;font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif}
+html[data-theme="hogwarts"] .hh-bar i,html[data-theme="hogwarts"] .bn-bar i,html[data-theme="hogwarts"] .card .prog i,html[data-theme="hogwarts"] .mg-r .pb i{background:linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%);box-shadow:0 0 6px rgba(242,193,78,.7)}
+html[data-theme="hogwarts"] .g-now{background:#f2c14e;box-shadow:0 0 10px #f2c14e}
+html[data-theme="hogwarts"] .g-times .nowpin{background:linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%);color:#1b1306;border-radius:4px;font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif}
+html[data-theme="hogwarts"] .card .art{border-radius:6px;box-shadow:0 0 0 1px rgba(242,193,78,.5),0 6px 16px rgba(0,0,0,.55)}
+html[data-theme="hogwarts"] .card.focus .art,html[data-theme="hogwarts"] .card:focus-visible .art{box-shadow:0 0 0 3px #f2c14e,0 0 26px rgba(242,193,78,.8)!important}
+html[data-theme="hogwarts"] #tv[data-mode="home"] .screen,html[data-theme="hogwarts"] #tv[data-mode="guide"] .screen,html[data-theme="hogwarts"] #tv[data-mode="od"] .screen{border-radius:8px;border:3px solid transparent;background:linear-gradient(#000,#000) padding-box,linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%) border-box;box-shadow:0 0 30px rgba(242,193,78,.25),0 12px 34px rgba(0,0,0,.65)}
+html[data-theme="hogwarts"] .bn-num,html[data-theme="hogwarts"] .g-ch .num{color:#f2c14e;font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif}
+html[data-theme="hogwarts"] #cable-ticker{background:linear-gradient(180deg,#0d1838,#060b1e);border-top:1px solid rgba(242,193,78,.5)}
+html[data-theme="hogwarts"] #cable-ticker .tk-brand{background:linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%);color:#1b1306;border-radius:4px;font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif}
+@media (prefers-reduced-motion:reduce){html[data-theme="hogwarts"] #tv::before,html[data-theme="hogwarts"] #tv::after,html[data-theme="hogwarts"] .nv.focus,html[data-theme="hogwarts"] .btn.focus,html[data-theme="hogwarts"] .fbtn.focus,html[data-theme="hogwarts"] .chip.focus,html[data-theme="hogwarts"] .li.focus,html[data-theme="hogwarts"] .g-cell.sel,html[data-theme="hogwarts"] #remote button.focus{animation:none!important}}
+.tp-pv.m-hogwarts{background:radial-gradient(3px 3px at 20% 25%,#ffd166,transparent),radial-gradient(3px 3px at 60% 15%,#ffd166,transparent),radial-gradient(3px 3px at 82% 30%,#ffd166,transparent),radial-gradient(90% 70% at 50% 0%,#14285a 0,transparent 70%),#060b1e;border:1px solid rgba(242,193,78,.6)!important;border-radius:6px!important;font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;color:#f7ecd0}
+.tp-pv.m-hogwarts .tp-pv-top b{font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif;background:linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tp-pv.m-hogwarts .tp-pv-grid i{background:rgba(20,34,74,.8);color:#f7ecd0;border:1px solid rgba(242,193,78,.38);border-radius:4px}
+.tp-pv.m-hogwarts .tp-pv-grid i.hi{background:linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%);color:#1b1306}
+.tp-pv.m-hogwarts .tp-pv-grid i.ch{justify-content:center}

@@ -115,6 +115,13 @@
       desc: "See-through purple plastic with the circuit board showing, a dark screen bezel, bold italic type and red, blue, green, gold and teal highlights."
     },
     {
+      id: "hogwarts", member: 1,
+      label: "Cable and the Sorcerer's Theme",
+      era: "1997 \u00b7 Wizarding",
+      color: "#081232",
+      desc: "Misty midnight castle sky full of floating, flickering candles and drifting magic sparkles, with gold-foil lettering and glowing gold selections."
+    },
+    {
       id: "custom", member: 1,
       label: "Make Your Own",
       era: "You \u00b7 Custom",
@@ -139,6 +146,7 @@
     "citysix": "citysix", "cablecityvi": "citysix", "cablecity6": "citysix", "gta6": "citysix", "gtavi": "citysix",
     "ps2": "ps2", "cablestation2": "ps2", "cablestation": "ps2", "playstation2": "ps2",
     "gbc": "gbc", "cableboycolor": "gbc", "cableboy": "gbc", "gameboycolor": "gbc",
+    "hogwarts": "hogwarts", "cableandthesorcererstheme": "hogwarts", "sorcerer": "hogwarts", "harrypotter": "hogwarts", "wizard": "hogwarts",
     "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 
