@@ -1522,3 +1522,47 @@ html[data-theme="hogwarts"] #cable-ticker .tk-brand{background:linear-gradient(1
 .tp-pv.m-hogwarts .tp-pv-grid i{background:rgba(20,34,74,.8);color:#f7ecd0;border:1px solid rgba(242,193,78,.38);border-radius:4px}
 .tp-pv.m-hogwarts .tp-pv-grid i.hi{background:linear-gradient(180deg,#fff1b8 0%,#f2c14e 35%,#c8922a 70%,#8a5a12 100%);color:#1b1306}
 .tp-pv.m-hogwarts .tp-pv-grid i.ch{justify-content:center}
+
+/* ==========================================================================
+   ERA 16: THIS ISN'T LIKE DISNEY+ AT ALL (modern streaming look) - free
+   Style only: no third-party logos or art.
+   ========================================================================== */
+html[data-theme="dplus"]{
+  --bg:#1a1d29;--bg2:#13151f;--s1:#252833;--s2:#30333e;--s3:#3a3d49;--s4:#474a56;
+  --ln:rgba(249,249,249,.1);--ln2:rgba(249,249,249,.3);
+  --tx:#f9f9f9;--tx2:#cacaca;--tx3:#9a9ba0;
+  --red:#0063e5;--red2:#0483ee;--gold:#f9f9f9;--ice:#0072d2;--ok:#1ce783;
+  --r:8px;--r2:10px;
+  --disp:"Avenir Next",Avenir,Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--ui:"Avenir Next",Avenir,Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+html[data-theme="dplus"].wf{--disp:"Avenir Next",Avenir,Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--ui:"Avenir Next",Avenir,Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+html[data-theme="dplus"] #tv{background:radial-gradient(120% 60% at 50% -10%,rgba(4,131,238,.22),transparent 60%),linear-gradient(180deg,#1a1d29 0%,#13151f 55%,#040714 100%)}
+html[data-theme="dplus"] #nav{background:linear-gradient(180deg,#090b13 0%,rgba(9,11,19,.85) 70%,rgba(9,11,19,0) 100%);border:0;border-radius:0;box-shadow:none}
+html[data-theme="dplus"] .nv{background:transparent;border:0;border-radius:4px;color:#f9f9f9;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.86em}
+html[data-theme="dplus"] .nv.on{background:transparent!important;border:0!important;color:#fff!important;box-shadow:inset 0 -2px 0 rgba(249,249,249,.9)!important}
+html[data-theme="dplus"] .banner,html[data-theme="dplus"] #banner,html[data-theme="dplus"] #vodbar,html[data-theme="dplus"] #mini,html[data-theme="dplus"] #numentry,html[data-theme="dplus"] #toast,html[data-theme="dplus"] #remote button,html[data-theme="dplus"] .g-ch,html[data-theme="dplus"] .g-cell,html[data-theme="dplus"] .li,html[data-theme="dplus"] .btn,html[data-theme="dplus"] .fbtn,html[data-theme="dplus"] .chip,html[data-theme="dplus"] .bbtn,html[data-theme="dplus"] .g-tj button{background:linear-gradient(180deg,#30333e 0%,#20232e 100%);border:2px solid rgba(249,249,249,.1);box-shadow:rgba(0,0,0,.69) 0 26px 30px -10px,rgba(0,0,0,.73) 0 16px 10px -10px;color:#f9f9f9;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none;border-radius:8px;transition:transform .25s cubic-bezier(.25,.46,.45,.94),border-color .25s,box-shadow .25s}
+html[data-theme="dplus"] .g-ch,html[data-theme="dplus"] .g-cell,html[data-theme="dplus"] .li{box-shadow:0 6px 12px -6px rgba(0,0,0,.6)}
+html[data-theme="dplus"] .g-head{background:#13151f;border:0;border-bottom:1px solid rgba(249,249,249,.1);color:#f9f9f9;font-weight:600}
+html[data-theme="dplus"] .g-cell.mv{background:linear-gradient(180deg,#123e7a,#0b2650)}
+html[data-theme="dplus"] .chip.on{background:#f9f9f9!important;color:#040714!important;border-color:transparent!important}
+html[data-theme="dplus"] .btn.pri,html[data-theme="dplus"] .fbtn.pri{background:#f9f9f9!important;color:#040714!important;border:0!important;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border-radius:4px}
+html[data-theme="dplus"] .btn.pri.focus,html[data-theme="dplus"] .fbtn.pri.focus{background:#c6c6c6!important}
+html[data-theme="dplus"] .btn.focus,html[data-theme="dplus"] .fbtn.focus,html[data-theme="dplus"] .chip.focus,html[data-theme="dplus"] .li.focus,html[data-theme="dplus"] .g-cell.sel,html[data-theme="dplus"] #remote button.focus{background:linear-gradient(180deg,#3a3d49 0%,#2a2d38 100%)!important;color:#fff!important;border:3px solid rgba(249,249,249,.85)!important;box-shadow:rgba(0,0,0,.8) 0 40px 58px -16px,rgba(0,0,0,.72) 0 30px 22px -10px!important;transform:scale(1.04);text-shadow:none!important;z-index:2}
+html[data-theme="dplus"] .g-cell.sel small,html[data-theme="dplus"] .li.focus .v,html[data-theme="dplus"] .li.focus .t{color:#e2e2e2!important}
+html[data-theme="dplus"] .nv.focus{box-shadow:inset 0 -2px 0 #fff!important;background:transparent!important}
+html[data-theme="dplus"] .pill.live,html[data-theme="dplus"] .bn-live{background:#0063e5;color:#fff;border-radius:4px;font-weight:700;letter-spacing:.08em}
+html[data-theme="dplus"] .hh-bar i,html[data-theme="dplus"] .bn-bar i,html[data-theme="dplus"] .card .prog i,html[data-theme="dplus"] .mg-r .pb i{background:#0483ee;box-shadow:none}
+html[data-theme="dplus"] .g-now{background:#0483ee;box-shadow:0 0 8px rgba(4,131,238,.8)}
+html[data-theme="dplus"] .g-times .nowpin{background:#0063e5;color:#fff;border-radius:4px;font-weight:700}
+html[data-theme="dplus"] .card .art{border-radius:8px;border:3px solid rgba(249,249,249,.1);box-shadow:rgba(0,0,0,.69) 0 26px 30px -10px,rgba(0,0,0,.73) 0 16px 10px -10px;transition:transform .25s cubic-bezier(.25,.46,.45,.94),border-color .25s,box-shadow .25s}
+html[data-theme="dplus"] .card.focus .art,html[data-theme="dplus"] .card:focus-visible .art{border-color:rgba(249,249,249,.85)!important;transform:scale(1.05);box-shadow:rgba(0,0,0,.8) 0 40px 58px -16px,rgba(0,0,0,.72) 0 30px 22px -10px!important}
+html[data-theme="dplus"] #tv[data-mode="home"] .screen,html[data-theme="dplus"] #tv[data-mode="guide"] .screen,html[data-theme="dplus"] #tv[data-mode="od"] .screen{border-radius:10px;border:3px solid rgba(249,249,249,.1);box-shadow:rgba(0,0,0,.69) 0 26px 30px -10px,rgba(0,0,0,.73) 0 16px 10px -10px}
+html[data-theme="dplus"] .bn-num,html[data-theme="dplus"] .g-ch .num{color:#f9f9f9;font-weight:700}
+html[data-theme="dplus"] #cable-ticker{background:#090b13;border:0;border-top:1px solid rgba(249,249,249,.1);box-shadow:none;color:#f9f9f9;text-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme="dplus"] #cable-ticker .tk-brand{background:#0063e5;color:#fff;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html[data-theme="dplus"] .btn,html[data-theme="dplus"] .li,html[data-theme="dplus"] .g-cell,html[data-theme="dplus"] .card .art{transition:none!important}html[data-theme="dplus"] .focus,html[data-theme="dplus"] .sel,html[data-theme="dplus"] .card.focus .art{transform:none!important}}
+.tp-pv.m-dplus{background:radial-gradient(120% 60% at 50% -10%,rgba(4,131,238,.3),transparent 60%),linear-gradient(180deg,#1a1d29,#040714);border:2px solid rgba(249,249,249,.12)!important;border-radius:8px!important;font-family:"Avenir Next",Avenir,Inter,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;color:#f9f9f9}
+.tp-pv.m-dplus .tp-pv-top b{color:#f9f9f9;letter-spacing:.06em}
+.tp-pv.m-dplus .tp-pv-grid i{background:linear-gradient(180deg,#30333e,#20232e);color:#f9f9f9;border:1px solid rgba(249,249,249,.1);border-radius:5px}
+.tp-pv.m-dplus .tp-pv-grid i.hi{border:2px solid rgba(249,249,249,.85);background:#3a3d49}
+.tp-pv.m-dplus .tp-pv-grid i.ch{justify-content:center}

@@ -59,6 +59,13 @@
       desc: "Classic late-'90s hotel welcome channel look — deep emerald green, brass gold & warm cream."
     },
     {
+      id: "dplus",
+      label: "This Isn\u2019t Like Disney+ At All \ud83d\ude09",
+      era: "2019 \u00b7 Streaming",
+      color: "#1a1d29",
+      desc: "Midnight-blue streaming look: deep navy gradient, soft rounded tiles with big shadows, a bright white outline and gentle zoom on whatever you select, and blue accents."
+    },
+    {
       id: "liquidglass", member: 1,
       label: "Liquid Glass",
       era: "2026 · Glass",
@@ -147,6 +154,7 @@
     "ps2": "ps2", "cablestation2": "ps2", "cablestation": "ps2", "playstation2": "ps2",
     "gbc": "gbc", "cableboycolor": "gbc", "cableboy": "gbc", "gameboycolor": "gbc",
     "hogwarts": "hogwarts", "cableandthesorcererstheme": "hogwarts", "sorcerer": "hogwarts", "harrypotter": "hogwarts", "wizard": "hogwarts",
+    "dplus": "dplus", "thisisntlikedisneyplusatall": "dplus", "thisisntlikedisneyatall": "dplus", "disneyplus": "dplus", "disney": "dplus",
     "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 
