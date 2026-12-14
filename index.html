@@ -54,9 +54,9 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gate.js?v=e1e000ba"></script>
 <script src="donate.js?v=22d9a07f"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="cable-cat" content="catalog.json?v=508c3ea8"><meta name="cable-live" content="live.json?v=656e0304"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
-<link rel="preload" href="live.json?v=656e0304" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="catalog.json?v=508c3ea8" as="fetch" crossorigin="anonymous">
+<meta name="cable-cat" content="catalog.json?v=b9f807fa"><meta name="cable-live" content="live.json?v=a569840f"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
+<link rel="preload" href="live.json?v=a569840f" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=b9f807fa" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="theme-color" content="#0b0e17">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -84,7 +84,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="apple-touch-startup-image" href="splash/launch-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="stylesheet" href="app.css?v=c0c789f5">
+<link rel="stylesheet" href="app.css?v=e9b7486b">
 <link rel="stylesheet" href="themes.css?v=a1a77894">
 <link rel="stylesheet" href="perks.css?v=768758a8">
 <link rel="stylesheet" href="features.css?v=5c96e03f">
@@ -358,7 +358,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="promo-ssm.js?v=b1800ca6" defer></script>
 <script src="aaa-bug.js?v=acf18883" defer></script>
 <script src="wbal-slate.js?v=296ad476" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=138d3f0d").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=a632abe0").catch(function () {}); });</script>
 <script>/* auto-update: Fire TV / TV apps keep the page open for days; check for a new build and reload */
 (function(){function cur(){var m=document.querySelector('meta[name="cable-live"]');return m&&m.content}
 function chk(){try{fetch('./?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="cable-live" content="([^"]+)"/);if(m&&cur()&&m[1]!==cur()){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&navigator.serviceWorker.getRegistration().then(function(g){g&&g.update()})}catch(e){}setTimeout(function(){location.reload()},1500)}}).catch(function(){})}catch(e){}}
