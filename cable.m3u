@@ -603,8 +603,6 @@ https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-gidyighcmcguy.m3u8?ads.servi
 https://dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_channelId=99951563
 #EXTINF:-1 tvg-id="willowsports" tvg-chno="383" channel-number="383" tvg-name="Willow Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/willowsports.png" group-title="Sports",Willow Sports
 https://dbrb49pjoymg4.cloudfront.net/10001/99951406/hls/playlist.m3u8?ads.xumo_channelId=99951406
-#EXTINF:-1 tvg-id="sailormoon" tvg-chno="384" channel-number="384" tvg-name="Sailor Moon" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sailormoon.png" group-title="Anime",Sailor Moon
-https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-3pkctbavruwr2.m3u8?ads.service_id=US2000015Z1
 #EXTINF:-1 tvg-id="pokemon" tvg-chno="386" channel-number="386" tvg-name="Pokémon" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/pokemon.png" group-title="Kids",Pokémon
 https://pb-xs4ais85724vy.akamaized.net/Pokeman.m3u8
 #EXTINF:-1 tvg-id="ionplus" tvg-chno="399" channel-number="399" tvg-name="ION Plus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ionplus.png" group-title="Drama",ION Plus
