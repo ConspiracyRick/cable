@@ -1,6 +1,4 @@
 #EXTM3U url-tvg="https://chasebdillard-ai.github.io/cable/epg.xml" x-tvg-url="https://chasebdillard-ai.github.io/cable/epg.xml"
-#EXTINF:-1 tvg-id="moviesphere" tvg-chno="1" channel-number="1" tvg-name="MovieSphere by Lionsgate" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/moviesphere.png" group-title="Action",MovieSphere by Lionsgate
-https://amg00353-lionsgatestudios-amg00353c2-vizio-us-801.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-moviesphere-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="fubosn" tvg-chno="4" channel-number="4" tvg-name="Fubo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fubosn.png" group-title="Sports",Fubo Sports Network
 https://playout.fubo.tv/plex/3.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ion.png" group-title="Drama",ION
@@ -589,6 +587,8 @@ https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-6ae281bf2db2
 https://jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8
 #EXTINF:-1 tvg-id="amasian" tvg-chno="369" channel-number="369" tvg-name="Amasian TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amasian.png" group-title="Anime",Amasian TV
 https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-6838eb6a38304666c89d4e3d.m3u8?X-Plex-Token=QaHnz31NryYUZ6zNJXRm
+#EXTINF:-1 tvg-id="moviesphere" tvg-chno="372" channel-number="372" tvg-name="MovieSphere by Lionsgate" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/moviesphere.png" group-title="Action",MovieSphere by Lionsgate
+https://amg00353-lionsgatestudios-amg00353c2-vizio-us-801.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-moviesphere-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="noticiastlmd" tvg-chno="377" channel-number="377" tvg-name="Noticias Telemundo Ahora" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/noticiastlmd.png" group-title="News",Noticias Telemundo Ahora
 https://d4whmvwm0rdvi.cloudfront.net/10007/99951321/hls/master.m3u8?ads.xumo_channelId=99951321
 #EXTINF:-1 tvg-id="tlmdaldia" tvg-chno="378" channel-number="378" tvg-name="Telemundo Al Día" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tlmdaldia.png" group-title="Entertainment",Telemundo Al Día
