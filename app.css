@@ -1018,3 +1018,9 @@ html:has(#ovslate.sls-dew:not([hidden])) #bug{z-index:3;opacity:.85}
 #bug[data-id="cbs"]{opacity:.72}
 #bug[data-id="wwf"]{opacity:.85;justify-content:flex-start;align-items:flex-end}
 #bug[data-id="wwf"] img{object-position:left bottom;filter:brightness(.78) drop-shadow(0 0 .15em rgba(0,0,0,.45))}
+.sls-wgna{background:radial-gradient(ellipse at 50% 40%,#2a0f36 0%,#16061d 55%,#0b0310 100%)}
+.sls-wgna img{height:42cqh;max-width:70cqw;margin-bottom:3cqh;filter:drop-shadow(0 0 2.5cqh rgba(63,182,208,.35))}
+.sls-wgna .sl-p{font:700 3.2cqh/1 var(--ui);letter-spacing:.3em;padding-left:.3em;color:#3fb6d0}
+.sls-wgna .sl-t{font:800 15cqh/1 var(--ui);margin:1.6cqh 0 1.8cqh;color:#f2f0f4}
+.sls-wgna .sl-lb{font:600 3.2cqh/1.2 var(--ui);letter-spacing:.16em;color:#d9d3e0;border-top:.25cqh solid rgba(63,182,208,.6);padding-top:1.6cqh}
+.cds-wgna{background:#14061acc;border-left:.5em solid #3fb6d0}
