@@ -29,11 +29,16 @@
 #theme-picker .tp-foot{margin-top:.8rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--tx3,#6f7790)}
 
 /* Mini visual previews inside the Theme Picker */
-.tp-pv.m-modern{background:radial-gradient(120% 90% at 85% 0,#1d1238,#07090f 70%);color:#f3f5fa}
-.tp-pv.m-modern .tp-pv-top b{color:#ff3355}
-.tp-pv.m-modern .tp-pv-grid i{background:#171b27;color:#aab1c3;border:1px solid rgba(255,255,255,.08)}
-.tp-pv.m-modern .tp-pv-grid i.hi{background:#fff;color:#0a0c12}
-.tp-pv.m-modern .tp-pv-grid i.ch{background:transparent;color:#ff3355;border:0;justify-content:center}
+.tp-pv.m-modern{background:radial-gradient(120% 90% at 85% 0,#4a2a18,#141312 70%);color:#f1ece6}
+.tp-pv.m-classic{background:radial-gradient(120% 90% at 85% 0,#1d1238,#07090f 70%);color:#f3f5fa}
+.tp-pv.m-classic .tp-pv-top b{color:#ff3355}
+.tp-pv.m-classic .tp-pv-grid i{background:#171b27;color:#aab1c3;border:1px solid rgba(255,255,255,.08)}
+.tp-pv.m-classic .tp-pv-grid i.hi{background:#fff;color:#0a0c12}
+.tp-pv.m-classic .tp-pv-grid i.ch{background:transparent;color:#ff3355;border:0;justify-content:center}
+.tp-pv.m-modern .tp-pv-top b{color:#e07a3c}
+.tp-pv.m-modern .tp-pv-grid i{background:linear-gradient(180deg,#3a3632,#1e1c1a);color:#d9d0c7;border:1px solid rgba(214,190,170,.16)}
+.tp-pv.m-modern .tp-pv-grid i.hi{background:#2b2724;color:#fff;box-shadow:0 0 0 2px #e08a4c}
+.tp-pv.m-modern .tp-pv-grid i.ch{background:transparent;color:#e07a3c;border:0;justify-content:center}
 
 .tp-pv.m-retro80s{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px),linear-gradient(180deg,#121840,#070914);border-color:#00e5ff!important;border-radius:2px!important;font-family:"Courier New",monospace;color:#ffb000}
 .tp-pv.m-retro80s .tp-pv-top b{color:#3dff6f}
@@ -1591,3 +1596,10 @@ html:not([data-theme]) .brand.big{filter:drop-shadow(0 1rem 2.2rem rgba(200,102,
 html:not([data-theme]) .screen{box-shadow:0 0 0 1px rgba(214,190,170,.18),0 12px 40px rgba(0,0,0,.7)}
 .nv-logo{height:3.1rem!important;margin:-.2rem 0}
 @media (max-width:700px){.nv-logo{height:2.3rem!important}}
+
+/* ===== Modern (Original): Cable's pre-Rusted-Steel look, free (2026-12-14) =====
+   Base app.css styling already is the original design; this restores its logo and Sora/Inter type. */
+html[data-theme="classic"].wf{--disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-synthesis:weight style}
+html[data-theme="classic"] img.nv-logo,html[data-theme="classic"] img.brand{content:url(cable-logo-modern.png)}
+html[data-theme="classic"] .nv-logo{height:2.7rem!important;margin:0}
+@media (max-width:700px){html[data-theme="classic"] .nv-logo{height:1.8rem!important}}

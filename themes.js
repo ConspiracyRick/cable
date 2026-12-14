@@ -17,6 +17,13 @@
       desc: "Cable's main look: weathered steel and rust, warm copper accents and glowing copper focus."
     },
     {
+      id: "classic",
+      label: "Modern (Original)",
+      era: "2026 · Original",
+      color: "#07090f",
+      desc: "Cable's original look: midnight cinema dark UI, crimson LIVE accents, frosted glass, pure white focus and the original logo."
+    },
+    {
       id: "retro80s",
       label: "Retro '80s",
       era: "1986 · CRT Box",
@@ -139,6 +146,7 @@
 
   var ALIASES = {
     "modern": "modern", "default": "modern", "2026": "modern", "rust": "modern", "rusted": "modern", "rustedsteel": "modern", "metal": "modern",
+    "classic": "classic", "original": "classic", "modernoriginal": "classic", "originalmodern": "classic", "midnight": "classic", "oldmodern": "classic",
     "retro80s": "retro80s", "80s": "retro80s", "1980s": "retro80s", "80": "retro80s",
     "retro90s": "retro90s", "90s": "retro90s", "1990s": "retro90s", "90": "retro90s",
     "retro2000s": "retro2000s", "2000s": "retro2000s", "00s": "retro2000s", "2000": "retro2000s",
@@ -321,7 +329,7 @@
     modal.innerHTML =
       '<div class="tp-box">' +
         '<div class="tp-hd">' +
-          '<div><h2>Cable Era Themes</h2><p>12 styles. Themes marked Perks unlock with Cable Perks.</p></div>' +
+          '<div><h2>Cable Era Themes</h2><p>' + THEMES.length + ' styles. Themes marked Perks unlock with Cable Perks.</p></div>' +
           '<button type="button" class="tp-close" data-tp-close="1">Done</button>' +
         '</div>' +
         '<div class="tp-grid">' + cardsHtml + '</div>' +
