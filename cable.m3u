@@ -595,6 +595,16 @@ https://epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-6838eb6a3830
 https://d4whmvwm0rdvi.cloudfront.net/10007/99951321/hls/master.m3u8?ads.xumo_channelId=99951321
 #EXTINF:-1 tvg-id="tlmdaldia" tvg-chno="378" channel-number="378" tvg-name="Telemundo Al Día" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tlmdaldia.png" group-title="Entertainment",Telemundo Al Día
 https://d4whmvwm0rdvi.cloudfront.net/10007/99991747/hls/playlist.m3u8?ads.xumo_channelId=99991747
+#EXTINF:-1 tvg-id="wutang" tvg-chno="379" channel-number="379" tvg-name="The Wu-Tang Collection" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wutang.png" group-title="Music",The Wu-Tang Collection
+https://dbrb49pjoymg4.cloudfront.net/10001/99991745/hls/master.m3u8?ads.xumo_channelId=99991745
+#EXTINF:-1 tvg-id="savedbythebell" tvg-chno="380" channel-number="380" tvg-name="Saved by the Bell" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/savedbythebell.png" group-title="Comedy",Saved by the Bell
+https://dbrb49pjoymg4.cloudfront.net/10001/99951247/hls/master.m3u8?ads.xumo_channelId=99951247
+#EXTINF:-1 tvg-id="talesfromthecrypt" tvg-chno="381" channel-number="381" tvg-name="Tales from the Crypt" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/talesfromthecrypt.png" group-title="Horror",Tales from the Crypt
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-gidyighcmcguy.m3u8?ads.service_id=US39000221B
+#EXTINF:-1 tvg-id="zonatudn" tvg-chno="382" channel-number="382" tvg-name="Zona TUDN" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/zonatudn.png" group-title="Sports",Zona TUDN
+https://dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_channelId=99951563
+#EXTINF:-1 tvg-id="willowsports" tvg-chno="383" channel-number="383" tvg-name="Willow Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/willowsports.png" group-title="Sports",Willow Sports
+https://dbrb49pjoymg4.cloudfront.net/10001/99951406/hls/playlist.m3u8?ads.xumo_channelId=99951406
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="ksaz" tvg-chno="1001" channel-number="1001" tvg-name="FOX 10 Phoenix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" group-title="News",FOX 10 Phoenix
