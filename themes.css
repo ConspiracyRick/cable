@@ -1566,3 +1566,28 @@ html[data-theme="dplus"] #cable-ticker .tk-brand{background:#0063e5;color:#fff;b
 .tp-pv.m-dplus .tp-pv-grid i{background:linear-gradient(180deg,#30333e,#20232e);color:#f9f9f9;border:1px solid rgba(249,249,249,.1);border-radius:5px}
 .tp-pv.m-dplus .tp-pv-grid i.hi{border:2px solid rgba(249,249,249,.85);background:#3a3d49}
 .tp-pv.m-dplus .tp-pv-grid i.ch{justify-content:center}
+
+/* ===== Rusted Steel: main/default theme (2026-12-14) ===== */
+html:not([data-theme]){
+  --bg:#141312;--bg2:#1a1816;--s1:rgba(30,28,26,.86);--s2:#2b2724;--s3:#36302b;--s4:#433a33;
+  --ln:rgba(214,190,170,.14);--ln2:rgba(214,190,170,.34);
+  --tx:#f1ece6;--tx2:#d9d0c7;--tx3:#a69a8f;
+  --red:#c8662e;--red2:#e07a3c;--gold:#d98a4e;--ice:#f1ece6;
+}
+html:not([data-theme]) body{background:#141312}
+html:not([data-theme]) #tv{background:linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(10,9,8,.72) 45%,rgba(8,7,6,.9) 100%),url(rust-bg.jpg) center/cover fixed #141312}
+html:not([data-theme]) #nav{background:linear-gradient(180deg,rgba(10,9,8,.92),rgba(10,9,8,.6) 75%,rgba(10,9,8,0));border:0}
+html:not([data-theme]) .banner,html:not([data-theme]) #banner,html:not([data-theme]) #vodbar,html:not([data-theme]) #mini,html:not([data-theme]) #numentry,html:not([data-theme]) #toast,html:not([data-theme]) .g-head,html:not([data-theme]) .g-ch,html:not([data-theme]) .g-cell,html:not([data-theme]) .li,html:not([data-theme]) .btn,html:not([data-theme]) .fbtn,html:not([data-theme]) .chip,html:not([data-theme]) .bbtn,html:not([data-theme]) #remote button,html:not([data-theme]) #cable-ticker{
+  background:linear-gradient(180deg,rgba(58,54,50,.88),rgba(30,28,26,.9));border:1px solid rgba(214,190,170,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.45)}
+html:not([data-theme]) .btn.pri,html:not([data-theme]) .fbtn.pri{background:linear-gradient(180deg,#d98a4e,#a4501f)!important;color:#fff!important;border-color:#e9a46e!important;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+html:not([data-theme]) .nv.focus,html:not([data-theme]) .btn.focus,html:not([data-theme]) .fbtn.focus,html:not([data-theme]) .chip.focus,html:not([data-theme]) .li.focus,html:not([data-theme]) .g-cell.sel,html:not([data-theme]) #remote button.focus{box-shadow:0 0 0 3px #e08a4c,0 0 18px rgba(224,138,76,.45)!important;border-color:#e08a4c!important}
+html:not([data-theme]) .nv.on{color:#f1ece6!important;box-shadow:inset 0 -3px 0 #d0743a!important}
+html:not([data-theme]) .card.focus .art,html:not([data-theme]) .card:focus-visible .art{box-shadow:0 0 0 3px #e08a4c,0 14px 30px rgba(0,0,0,.8)!important}
+html:not([data-theme]) .pill.live,html:not([data-theme]) .bn-live{background:#b5531f;color:#fff}
+html:not([data-theme]) .hh-bar i,html:not([data-theme]) .bn-bar i,html:not([data-theme]) .card .prog i,html:not([data-theme]) .mg-r .pb i,html:not([data-theme]) .g-now{background:linear-gradient(90deg,#9c4a1c,#e0894c);box-shadow:none}
+html:not([data-theme]) .g-times .nowpin{background:#b5531f;color:#fff}
+html:not([data-theme]) #cable-ticker .tk-brand{background:#b5531f;color:#fff}
+html:not([data-theme]) .brand.big{filter:drop-shadow(0 1rem 2.2rem rgba(200,102,46,.3))}
+html:not([data-theme]) .screen{box-shadow:0 0 0 1px rgba(214,190,170,.18),0 12px 40px rgba(0,0,0,.7)}
+.nv-logo{height:3.1rem!important;margin:-.2rem 0}
+@media (max-width:700px){.nv-logo{height:2.3rem!important}}

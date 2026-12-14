@@ -11,10 +11,10 @@
   var THEMES = [
     {
       id: "modern",
-      label: "Modern",
+      label: "Rusted Steel",
       era: "2026 · Default",
-      color: "#07090f",
-      desc: "Midnight cinema dark UI, crimson LIVE accents, frosted glass, and pure white focus."
+      color: "#141312",
+      desc: "Cable's main look: weathered steel and rust, warm copper accents and glowing copper focus."
     },
     {
       id: "retro80s",
@@ -138,7 +138,7 @@
   ];
 
   var ALIASES = {
-    "modern": "modern", "default": "modern", "2026": "modern",
+    "modern": "modern", "default": "modern", "2026": "modern", "rust": "modern", "rusted": "modern", "rustedsteel": "modern", "metal": "modern",
     "retro80s": "retro80s", "80s": "retro80s", "1980s": "retro80s", "80": "retro80s",
     "retro90s": "retro90s", "90s": "retro90s", "1990s": "retro90s", "90": "retro90s",
     "retro2000s": "retro2000s", "2000s": "retro2000s", "00s": "retro2000s", "2000": "retro2000s",
