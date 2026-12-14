@@ -7,12 +7,12 @@
   function seen(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}}
   function mark(id){var s=seen();s[id]=1;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
   function esc(t){return String(t||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-  var css="#cnf{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:100000;width:min(560px,92vw);display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:20px;background:rgba(20,22,34,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;font:15px/1.3 Inter,system-ui,-apple-system,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);transition:transform .45s cubic-bezier(.2,.9,.25,1.15);cursor:pointer}"
+  var css="#cnf{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:100000;width:min(560px,92vw);display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:20px;background:rgba(20,22,34,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;font:15px/1.3 Lato,system-ui,-apple-system,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);transition:transform .45s cubic-bezier(.2,.9,.25,1.15);cursor:pointer}"
    +"#cnf.on{transform:translate(-50%,0)}#cnf img{width:54px;height:68px;object-fit:cover;border-radius:10px;flex:none}"
    +"#cnf b{display:block;font-size:16px;margin-bottom:2px}#cnf small{display:block;opacity:.6;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}"
    +"#cnfF{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}"
    +"#cnfF img{max-width:92vw;max-height:76vh;border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,.6)}"
-   +"#cnfF div{display:flex;gap:12px}#cnfF button{font:600 17px Inter,system-ui,sans-serif;padding:12px 26px;border-radius:999px;border:0;background:#fff;color:#111;cursor:pointer}"
+   +"#cnfF div{display:flex;gap:12px}#cnfF button{font:600 17px Lato,system-ui,sans-serif;padding:12px 26px;border-radius:999px;border:0;background:#fff;color:#111;cursor:pointer}"
    +"#cnfF button.x{background:rgba(255,255,255,.16);color:#fff}#cnfF button:focus{outline:3px solid #6cf;outline-offset:3px}"
    +"html.tv #cnf{width:640px;font-size:20px}html.tv #cnf b{font-size:22px}";
   function tune(n){

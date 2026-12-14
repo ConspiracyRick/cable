@@ -2,6 +2,8 @@
    Palette: night #07090f / surfaces #10131c #171b27 #20263a, ink #f3f5fa #aab1c3 #6f7790, Cable red #e8173f, live red #ff3355, gold #f5b841, ice #7cc4ff. */
 @font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;src:url(fonts/inter-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Lato;src:url(fonts/lato-100-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Lato;src:url(fonts/lato-100-latin-ext.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Sora;src:url(fonts/sora-latin.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Sora;src:url(fonts/sora-latin-ext.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
 :root{--bg:#07090f;--bg2:#0c0f17;--s1:#10131c;--s2:#171b27;--s3:#20263a;--s4:#2a3149;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.16);
@@ -10,7 +12,8 @@
  --disp:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--ui:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 /* 2026-12-01 speed: Sora + Inter are switched on (html.wf) right after the lineup is ready, so the first launch downloads the lineup first;
    repeat launches (fonts already cached by the service worker) switch them on immediately from the inline script in index.html */
-html.wf{--disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html.wf{--disp:Lato,"Segoe UI",system-ui,sans-serif;--ui:Lato,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-synthesis:none}
+/* 2026-12-14: Chase picked Lato Hairline (100) for all UI text; every weight maps to the hairline file. */
 *{box-sizing:border-box}
 html{font-size:clamp(14px,.62vw + 7.5px,22px);-webkit-text-size-adjust:100%}
 html.tv{font-size:calc(100vw / 88);--sx:5vw;--sy:4.4vh}  /* 10-foot UI: everything scales with the TV; 5 % overscan-safe margins */

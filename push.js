@@ -18,7 +18,7 @@
     if(!("Notification" in window)&&!(ios&&!standalone)) return;
     setTimeout(function(){
       var b=document.createElement("div");
-      b.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:rgba(14,18,34,.96);color:#fff;border:1px solid rgba(212,175,90,.7);border-radius:14px;padding:12px 14px;font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center";
+      b.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;max-width:92vw;background:rgba(14,18,34,.96);color:#fff;border:1px solid rgba(212,175,90,.7);border-radius:14px;padding:12px 14px;font:600 14px/1.35 Lato,system-ui,-apple-system,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center";
       var iosNeedsHome=ios&&!standalone;
       b.innerHTML='<span style="font-size:20px">🔔</span><span style="flex:1">'+(iosNeedsHome?'To get alerts for new channels and shows, tap Share, then “Add to Home Screen,” and open Cable from there.':'Get alerts when we add new channels, updates and shows?')+'</span>'+(iosNeedsHome?'':'<button data-y style="background:#d4af5a;color:#0b0e1a;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Turn on</button>')+'<button data-n style="background:none;color:#aab;border:0;font-size:18px;padding:4px 6px">✕</button>';
       document.body.appendChild(b);

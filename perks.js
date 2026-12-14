@@ -450,7 +450,7 @@
     var nm = read(LS_NAME) || "", ov = D.createElement("div"), tv = isTV();
     var sub = isLife() ? "Cable Perks Founder \u00b7 Lifetime" : "Cable Perks Member \u00b7 " + daysLeft() + " day" + (daysLeft() === 1 ? "" : "s") + " left";
     ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Welcome");
-    ov.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,#1d2a55 0%,#0a0f22 55%,#03050c 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:0;transition:opacity .5s ease;cursor:pointer";
+    ov.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,#1d2a55 0%,#0a0f22 55%,#03050c 100%);font-family:Lato,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:0;transition:opacity .5s ease;cursor:pointer";
     ov.innerHTML = '<img src="cable-logo.png" alt="Cable" style="width:' + (tv ? "22vw" : "min(52vw,300px)") + ';height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));transform:scale(.92);transition:transform 1.4s ease">' +
       '<div style="font-size:' + (tv ? "3vw" : "min(6vw,30px)") + ';font-weight:400;opacity:.85;margin-top:1vh">Welcome back,</div>' +
       '<div style="font-size:' + (tv ? "6.5vw" : "min(12vw,64px)") + ';font-weight:800;letter-spacing:.01em;line-height:1.05;padding:0 6vw;text-shadow:0 0 28px rgba(110,170,255,.55)">' + esc(nm || "Member") + '</div>' +
