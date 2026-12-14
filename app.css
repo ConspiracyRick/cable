@@ -1013,3 +1013,6 @@ html:has(#ovslate.sls-espnc:not([hidden])) #bug{z-index:3;opacity:.85}
 #ovslate.sls-dew .sl-t{font:900 15cqh/1 Impact,"Arial Black",sans-serif;margin:1.4cqh 0 1.6cqh;color:#fff;-webkit-text-stroke:.3cqh #0b5d1e;text-shadow:0 0 2cqh #b6ff00,.6cqh .6cqh 0 #c8102e}
 #ovslate.sls-dew .sl-lb{font:900 3.2cqh/1.2 Impact,"Arial Black",sans-serif;letter-spacing:.14em;color:#ffe600;border-top:.3cqh solid #c8102e;padding-top:1.4cqh}
 html:has(#ovslate.sls-dew:not([hidden])) #bug{z-index:3;opacity:.85}
+
+/* 2026-12-14: CBS eye bug more solid (Chase) */
+#bug[data-id="cbs"]{opacity:.72}
