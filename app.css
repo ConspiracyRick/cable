@@ -1016,3 +1016,5 @@ html:has(#ovslate.sls-dew:not([hidden])) #bug{z-index:3;opacity:.85}
 
 /* 2026-12-14: CBS eye bug more solid (Chase) */
 #bug[data-id="cbs"]{opacity:.72}
+#bug[data-id="wwf"]{opacity:.85;justify-content:flex-start;align-items:flex-end}
+#bug[data-id="wwf"] img{object-position:left bottom;filter:brightness(.78) drop-shadow(0 0 .15em rgba(0,0,0,.45))}
