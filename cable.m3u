@@ -605,6 +605,8 @@ https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-gidyighcmcguy.m3u8?ads.servi
 https://dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_channelId=99951563
 #EXTINF:-1 tvg-id="willowsports" tvg-chno="383" channel-number="383" tvg-name="Willow Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/willowsports.png" group-title="Sports",Willow Sports
 https://dbrb49pjoymg4.cloudfront.net/10001/99951406/hls/playlist.m3u8?ads.xumo_channelId=99951406
+#EXTINF:-1 tvg-id="sailormoon" tvg-chno="384" channel-number="384" tvg-name="Sailor Moon" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sailormoon.png" group-title="Anime",Sailor Moon
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-3pkctbavruwr2.m3u8?ads.service_id=US2000015Z1
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="ksaz" tvg-chno="1001" channel-number="1001" tvg-name="FOX 10 Phoenix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" group-title="News",FOX 10 Phoenix
