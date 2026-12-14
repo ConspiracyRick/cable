@@ -989,3 +989,9 @@ linear-gradient(90deg,#00214c 0 17.857%,#fff 0 35.714%,#32006a 0 53.571%,#131313
 #ovslate.sls-vtvbars .sl-in{background:#000;padding:3.2cqh 6cqw;border:.6cqh solid #fff;box-shadow:0 0 0 .6cqh #000}
 #ovslate.sls-vtvbars .sl-p{font:800 9cqh/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;color:#fff;text-transform:uppercase}
 #bug.tl{justify-content:flex-start;align-items:flex-start}
+#ovslate.sls-fox{background:radial-gradient(ellipse at 50% 40%,#2a72c4 0%,#1a5dac 55%,#0f3f7c 100%)}
+#ovslate.sls-fox img{height:30cqh;max-width:62cqw;margin-bottom:2.5cqh;box-shadow:0 1cqh 4cqh rgba(0,0,0,.35)}
+#ovslate.sls-fox .sl-p{font:700 3.6cqh/1 var(--ui);letter-spacing:.24em;padding-left:.24em;color:#fff}
+#ovslate.sls-fox .sl-t{font:800 15cqh/1 var(--ui);margin:1.4cqh 0 1.6cqh;color:#fff;text-shadow:0 .5cqh 2cqh rgba(0,0,0,.35)}
+#ovslate.sls-fox .sl-lb{font:600 3.4cqh/1.2 var(--ui);letter-spacing:.14em;color:#fff;border-top:.25cqh solid rgba(255,255,255,.6);padding-top:1.4cqh}
+#ovslate.sls-fox .sl-in::after{content:"";display:block;width:56cqw;height:9cqh;margin-top:3cqh;background:url(promo/homealone_logo.png) center/contain no-repeat}
