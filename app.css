@@ -996,3 +996,10 @@ linear-gradient(90deg,#00214c 0 17.857%,#fff 0 35.714%,#32006a 0 53.571%,#131313
 #ovslate.sls-fox .sl-lb{font:600 3.4cqh/1.2 var(--ui);letter-spacing:.14em;color:#fff;border-top:.25cqh solid rgba(255,255,255,.6);padding-top:1.4cqh}
 #ovslate.sls-fox .sl-in::after{content:"";display:block;width:56cqw;height:9cqh;margin-top:3cqh;background:url(promo/homealone_logo.png) center/contain no-repeat}
 html:has(#ovslate.sls-fox:not([hidden])) #bug{z-index:3;opacity:.85}
+#ovslate.sls-espnc{background:#14042e url(promo/espnclassic_launch_bg.jpg) center/cover no-repeat}
+#ovslate.sls-espnc img{height:24cqh;max-width:66cqw;margin-bottom:2cqh;filter:drop-shadow(0 0 1.2cqh rgba(255,60,200,.85)) drop-shadow(0 .6cqh 0 #000)}
+#ovslate.sls-espnc .sl-in{background:rgba(10,0,30,.55);padding:3cqh 5cqw;border:.4cqh solid #ff3fc8;box-shadow:0 0 3cqh rgba(255,63,200,.7),inset 0 0 2cqh rgba(0,240,255,.35)}
+#ovslate.sls-espnc .sl-p{font:800 3.4cqh/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;padding-left:.2em;color:#00f0ff;text-shadow:0 0 1cqh #00f0ff}
+#ovslate.sls-espnc .sl-t{font:900 15cqh/1 "Courier New",monospace;margin:1.4cqh 0 1.6cqh;color:#ffe14d;text-shadow:0 0 1.5cqh #ff7a00,.4cqh .4cqh 0 #c8102e}
+#ovslate.sls-espnc .sl-lb{font:800 3.2cqh/1.2 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;color:#fff;border-top:.25cqh solid #ff3fc8;padding-top:1.4cqh}
+html:has(#ovslate.sls-espnc:not([hidden])) #bug{z-index:3;opacity:.85}
