@@ -995,3 +995,4 @@ linear-gradient(90deg,#00214c 0 17.857%,#fff 0 35.714%,#32006a 0 53.571%,#131313
 #ovslate.sls-fox .sl-t{font:800 15cqh/1 var(--ui);margin:1.4cqh 0 1.6cqh;color:#fff;text-shadow:0 .5cqh 2cqh rgba(0,0,0,.35)}
 #ovslate.sls-fox .sl-lb{font:600 3.4cqh/1.2 var(--ui);letter-spacing:.14em;color:#fff;border-top:.25cqh solid rgba(255,255,255,.6);padding-top:1.4cqh}
 #ovslate.sls-fox .sl-in::after{content:"";display:block;width:56cqw;height:9cqh;margin-top:3cqh;background:url(promo/homealone_logo.png) center/contain no-repeat}
+html:has(#ovslate.sls-fox:not([hidden])) #bug{z-index:3;opacity:.85}
