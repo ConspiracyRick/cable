@@ -19,7 +19,7 @@
   var mem = {}, links = [], ctl = [], tmr = [], st = { cur: -1, mode: "", land: 0, nb: [], warm: {} }, S = { tunes: [], hits: 0, bytes: 0, warmed: 0 };
   var off = /[?&]flip=0/.test(location.search);
   function C() { return W.CABLE; }
-  function setOn() { try { return localStorage.getItem(LS) !== "off"; } catch (e) { return true; } }
+  function setOn() { /* TV / low-power (html.lite): off unless turned on in Settings (Dec 15 2026: Google TV/onn lag) */ try { var v = localStorage.getItem(LS); if (v === "on") return true; if (v === "off") return false; } catch (e) {} return !document.documentElement.classList.contains("lite"); }
   function now() { return (W.__cableNow ? W.__cableNow() : Date.now()) / 1e3; }
   function conn() { return navigator.connection || navigator.mozConnection || navigator.webkitConnection || null; }
   function why() {
@@ -300,7 +300,7 @@
     });
     CX.act("flip", function () {
       var s = !setOn();
-      try { s ? localStorage.removeItem(LS) : localStorage.setItem(LS, "off"); } catch (e) {}
+      try { localStorage.setItem(LS, s ? "on" : "off"); } catch (e) {}
       if (!s) { cancel(); mem = {}; st.cur = -2; }
       CX.toast(s ? "Instant channel flips on: the channels above and below get ready while you watch." : "Instant channel flips off.");
       CX.settingsRe && CX.settingsRe("flip");
