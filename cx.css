@@ -98,3 +98,20 @@
 .pt-kick{background:#5a1d26;border:0;border-radius:50%;width:26px;height:26px;color:#fff}
 .pt-react .cx-b{font-size:1.4rem;padding:.35em .6em}
 @media (max-width:560px){.pt-cols{flex-direction:column}.pt-chat,.pt-ppl{height:130px}.pt-feed{bottom:4.4rem}}
+/* Cable Wrapped */
+.cx-wr .cx-box{width:min(480px,100%);min-height:min(78vh,760px);display:flex;flex-direction:column;background:radial-gradient(ellipse at 30% 10%,#2a3a7a 0%,#0a0f22 55%,#3a0a18 100%);text-align:center;padding-top:2.2rem}
+.wr-bars{display:flex;gap:4px;position:absolute;left:1rem;right:3.6rem;top:1rem}
+.wr-bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+.wr-bars i.on{background:#fff}
+.wr-slide{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.7rem;padding:1rem .4rem;cursor:pointer}
+.wr-k{font-size:.8rem;letter-spacing:.2em;color:#f5b841;font-weight:900}
+.wr-big{font-size:clamp(2.6rem,10vw,4.2rem);font-weight:900;line-height:1.05}
+.wr-h{font-size:1.6rem;font-weight:800}
+.wr-s{color:#cfd5e4;font-size:1.02rem;line-height:1.45;max-width:30em}
+.wr-ol{list-style:none;counter-reset:w;padding:0;margin:.4rem 0;width:100%;text-align:left}
+.wr-ol li{counter-increment:w;display:flex;align-items:center;gap:.7rem;background:rgba(0,0,0,.28);border-radius:12px;padding:.6rem .8rem;margin:.35rem 0}
+.wr-ol li::before{content:counter(w);font-weight:900;font-size:1.4rem;color:#f5b841;width:1.4rem}
+.wr-ol b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr-ol span{color:#aab1c3;font-size:.85rem;white-space:nowrap}
+.wr-img img{max-height:44vh;max-width:100%;border-radius:12px;box-shadow:0 1rem 2rem rgba(0,0,0,.5)}
+.wr-nav{justify-content:center}

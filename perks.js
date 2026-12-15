@@ -1,5 +1,5 @@
 /* Cable Perks Program (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
-   Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
+   Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
    priority support, a free Cable Perks Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
    Codes: only cyrb53 hashes live in perks.json (public repo). scripts/perks_codes.py makes new codes. A code unlocks one device
    for 31 days from when it's entered. Static site = honor-system locking (a determined user could bypass it).
@@ -199,6 +199,7 @@
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\ud83c\udf7f", "On Demand", "Every movie and show in the library, any time"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
+    ["\ud83c\udf81", "Cable Wrapped", "Your own recap: top channels, shows, hours watched, longest binge (fills in as you watch)"],
     ["\ud83c\udf89", "Watch Party", "Start a party with a share code: synced channel, live chat and reactions (friends join free)"],
     ["\u23ea", "Catch Up TV", "Replay anything from the last 24 hours on Cable-programmed channels"],
     ["\u23f8", "Pause & Rewind Live", "Pause, back 30 s, forward 30 s and Back to Live on Cable-programmed channels"],
@@ -231,6 +232,7 @@
           '<button type="button" class="pk-b pk-f" data-pk="lineup">\ud83d\udd22 My Lineup</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="mytheme">\ud83c\udfa8 My Theme</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="welcome">\ud83d\udc4b Welcome</button>' +
+          '<button type="button" class="pk-b pk-f" data-pk="wrapped">\ud83c\udf81 Wrapped</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="vote">\ud83d\uddf3 Vote</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="req">\ud83c\udfac Request</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="sup">\ud83d\ude80 Support</button>' +
@@ -345,6 +347,7 @@
   function act(a, el) {
     switch (a) {
       case "close": return close();
+      case "wrapped": close(); if (W.CABLE_WRAPPED) setTimeout(W.CABLE_WRAPPED.open, 50); return;
       case "mytheme": close(); if (W.CABLE_THEME && W.CABLE_THEME.customize) setTimeout(W.CABLE_THEME.customize, 50); return;
       case "slot": SLOT = Math.max(0, Math.min(2, +(el && el.dataset.s) || 0)); return go("slot");
       case "setline":
