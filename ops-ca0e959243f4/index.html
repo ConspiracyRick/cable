@@ -319,7 +319,15 @@ function devSheet(m,k){var de=errs.filter(function(e){return e.sid===k||m.dv&&e.
 
 /* ---------------- stream check ---------------- */
 var probing=null,p1=null;
-function probeUrl(c){var u=(c.hls||[]).filter(function(x){return /^https?:/.test(x)})[0];return u||null}
+function probeUrls(c){return(c.hls||[]).filter(function(x){return /^https?:/.test(x)})}
+function probeUrl(c){return probeUrls(c)[0]||null}
+function isAudio(u){return !/\.m3u8|\.mp4/i.test(u)}
+/* audio/radio streams never end and often lack CORS; <audio> plays them without CORS, so only check reachability */
+function probeAudio(u){var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){ac&&ac.abort()},8000),t0=Date.now();
+ return fetch(u,{mode:"no-cors",cache:"no-store",signal:ac&&ac.signal,referrerPolicy:"no-referrer"}).then(function(r){clearTimeout(to);try{ac&&ac.abort()}catch(e){}if(r.type!=="opaque"&&!r.ok&&r.status!==429)return{ok:false,why:"HTTP "+r.status};return{ok:true,ms:Date.now()-t0}})
+ .catch(function(e){clearTimeout(to);return{ok:false,why:e&&e.name==="AbortError"?"Timed out (8 s)":"Unreachable (network)"}})}
+/* a channel is only down if every one of its stream links fails */
+function probeCh(c){var us=probeUrls(c),i=0,first=null;function nx(){if(i>=us.length)return Promise.resolve(first||{ok:false,why:"No link"});var u=us[i++];return(isAudio(u)?probeAudio(u):probeOneUrl(u)).then(function(r){if(r.ok){if(i>1)r.why="Backup link working";return r}first=first||r;return nx()})}return nx()}
 function probeOneUrl(u){var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){ac&&ac.abort()},8000),t0=Date.now();
  return fetch(u,{mode:"cors",cache:"no-store",signal:ac&&ac.signal,referrerPolicy:"no-referrer"}).then(function(r){clearTimeout(to);
   if(r.status===429)return{ok:true,why:"Rate limited (429), not counted as down",ms:Date.now()-t0};if(!r.ok)return{ok:false,why:"HTTP "+r.status};
@@ -327,9 +335,9 @@ function probeOneUrl(u){var ac=window.AbortController?new AbortController():null
   return r.text().then(function(t){return /#EXTM3U/.test(t.slice(0,2000))?{ok:true,ms:Date.now()-t0}:{ok:false,why:"Not a playlist"}})})
  .catch(function(e){clearTimeout(to);return{ok:false,why:e&&e.name==="AbortError"?"Timed out (8 s)":"Blocked or unreachable (CORS/network)"}})}
 function probeAll(){if(probing)return;var list=CHL.filter(function(c){return probeUrl(c)});if(!list.length)return;probing={done:0,total:list.length};probe={at:Date.now(),res:{}};dirty=1;render();
- var i=0,LIM=6;function next(){if(i>=list.length)return Promise.resolve();var c=list[i++];return probeOneUrl(probeUrl(c)).then(function(r){r.t=Date.now();probe.res[c.id]=r;probing.done++;dirty=1}).then(next)}
+ var i=0,LIM=6;function next(){if(i>=list.length)return Promise.resolve();var c=list[i++];return probeCh(c).then(function(r){r.t=Date.now();probe.res[c.id]=r;probing.done++;dirty=1}).then(next)}
  var w=[];for(var k=0;k<LIM;k++)w.push(next());Promise.all(w).then(function(){var bad=Object.keys(probe.res).filter(function(c){return !probe.res[c].ok}).length;addFeed("info","Stream check: "+bad+" of "+list.length+" unreachable");probing=null;saveAll();dirty=1;render()})}
-function probeOne(id){var c=CH[id];if(!c||p1)return;p1=id;renderSheet();probeOneUrl(probeUrl(c)).then(function(r){r.t=Date.now();probe.res=probe.res||{};probe.res[id]=r;p1=null;saveAll();dirty=1;render()})}
+function probeOne(id){var c=CH[id];if(!c||p1)return;p1=id;renderSheet();probeCh(c).then(function(r){r.t=Date.now();probe.res=probe.res||{};probe.res[id]=r;p1=null;saveAll();dirty=1;render()})}
 
 check();
 })();
