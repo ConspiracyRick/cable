@@ -29,16 +29,21 @@
 #theme-picker .tp-foot{margin-top:.8rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--tx3,#6f7790)}
 
 /* Mini visual previews inside the Theme Picker */
-.tp-pv.m-modern{background:radial-gradient(120% 90% at 85% 0,#4a2a18,#141312 70%);color:#f1ece6}
+.tp-pv.m-rust{background:radial-gradient(120% 90% at 85% 0,#4a2a18,#141312 70%);color:#f1ece6}
 .tp-pv.m-classic{background:radial-gradient(120% 90% at 85% 0,#1d1238,#07090f 70%);color:#f3f5fa}
 .tp-pv.m-classic .tp-pv-top b{color:#ff3355}
 .tp-pv.m-classic .tp-pv-grid i{background:#171b27;color:#aab1c3;border:1px solid rgba(255,255,255,.08)}
 .tp-pv.m-classic .tp-pv-grid i.hi{background:#fff;color:#0a0c12}
 .tp-pv.m-classic .tp-pv-grid i.ch{background:transparent;color:#ff3355;border:0;justify-content:center}
-.tp-pv.m-modern .tp-pv-top b{color:#e07a3c}
-.tp-pv.m-modern .tp-pv-grid i{background:linear-gradient(180deg,#3a3632,#1e1c1a);color:#d9d0c7;border:1px solid rgba(214,190,170,.16)}
-.tp-pv.m-modern .tp-pv-grid i.hi{background:#2b2724;color:#fff;box-shadow:0 0 0 2px #e08a4c}
-.tp-pv.m-modern .tp-pv-grid i.ch{background:transparent;color:#e07a3c;border:0;justify-content:center}
+.tp-pv.m-rust .tp-pv-top b{color:#e07a3c}
+.tp-pv.m-rust .tp-pv-grid i{background:linear-gradient(180deg,#3a3632,#1e1c1a);color:#d9d0c7;border:1px solid rgba(214,190,170,.16)}
+.tp-pv.m-rust .tp-pv-grid i.hi{background:#2b2724;color:#fff;box-shadow:0 0 0 2px #e08a4c}
+.tp-pv.m-modern{background:radial-gradient(90% 80% at 10% 0,rgba(107,77,255,.45),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(47,123,255,.35),transparent 60%),#050a1f;color:#f4f6fb}
+.tp-pv.m-modern .tp-pv-top b{color:#8fb4ff}
+.tp-pv.m-modern .tp-pv-grid i{background:linear-gradient(180deg,rgba(26,36,86,.9),rgba(12,18,50,.9));color:#c3cbe2;border:1px solid rgba(170,190,255,.16)}
+.tp-pv.m-modern .tp-pv-grid i.hi{background:#1a2660;color:#fff;box-shadow:0 0 0 2px #4f9bff}
+.tp-pv.m-modern .tp-pv-grid i.ch{background:transparent;color:#8fb4ff;border:0;justify-content:center}
+.tp-pv.m-rust .tp-pv-grid i.ch{background:transparent;color:#e07a3c;border:0;justify-content:center}
 
 .tp-pv.m-retro80s{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px),linear-gradient(180deg,#121840,#070914);border-color:#00e5ff!important;border-radius:2px!important;font-family:"Courier New",monospace;color:#ffb000}
 .tp-pv.m-retro80s .tp-pv-top b{color:#3dff6f}
@@ -1572,28 +1577,55 @@ html[data-theme="dplus"] #cable-ticker .tk-brand{background:#0063e5;color:#fff;b
 .tp-pv.m-dplus .tp-pv-grid i.hi{border:2px solid rgba(249,249,249,.85);background:#3a3d49}
 .tp-pv.m-dplus .tp-pv-grid i.ch{justify-content:center}
 
-/* ===== Rusted Steel: main/default theme (2026-12-14) ===== */
+/* ===== Cable Porcelain: main/default theme (2026-12-15), matches the new logo =====
+   Deep navy, porcelain white type, violet-to-electric-blue accents, Nunito (rounded, SIL OFL). */
 html:not([data-theme]){
+  --bg:#050a1f;--bg2:#08102b;--s1:rgba(14,22,58,.82);--s2:#121c48;--s3:#1a2660;--s4:#243276;
+  --ln:rgba(170,190,255,.14);--ln2:rgba(170,190,255,.32);
+  --tx:#f4f6fb;--tx2:#c3cbe2;--tx3:#8590b4;
+  --red:#6b4dff;--red2:#3d8bff;--gold:#8fb4ff;--ice:#7cc4ff;
+}
+html:not([data-theme]).wf{--disp:Nunito,"Segoe UI",system-ui,sans-serif;--ui:Nunito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-synthesis:none}
+html:not([data-theme]) body{background:#050a1f}
+html:not([data-theme]) #tv{background:radial-gradient(70% 60% at 12% 0%,rgba(98,64,230,.30),rgba(98,64,230,0) 60%),radial-gradient(70% 60% at 100% 100%,rgba(30,110,255,.24),rgba(30,110,255,0) 60%),linear-gradient(180deg,#0b1336 0%,#060b24 55%,#040819 100%) fixed #050a1f}
+html:not([data-theme]) #nav{background:linear-gradient(180deg,rgba(5,9,30,.94),rgba(5,9,30,.62) 75%,rgba(5,9,30,0));border:0}
+html:not([data-theme]) .banner,html:not([data-theme]) #banner,html:not([data-theme]) #vodbar,html:not([data-theme]) #mini,html:not([data-theme]) #numentry,html:not([data-theme]) #toast,html:not([data-theme]) .g-head,html:not([data-theme]) .g-ch,html:not([data-theme]) .g-cell,html:not([data-theme]) .li,html:not([data-theme]) .btn,html:not([data-theme]) .fbtn,html:not([data-theme]) .chip,html:not([data-theme]) .bbtn,html:not([data-theme]) #remote button,html:not([data-theme]) #cable-ticker{
+  background:linear-gradient(180deg,rgba(26,36,86,.86),rgba(12,18,50,.9));border:1px solid rgba(170,190,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 6px 18px rgba(0,0,20,.5)}
+html:not([data-theme]) .btn.pri,html:not([data-theme]) .fbtn.pri{background:linear-gradient(135deg,#6b4dff,#2f7bff)!important;color:#fff!important;border-color:#8ea8ff!important;text-shadow:0 1px 1px rgba(0,0,40,.4)}
+html:not([data-theme]) .nv.focus,html:not([data-theme]) .btn.focus,html:not([data-theme]) .fbtn.focus,html:not([data-theme]) .chip.focus,html:not([data-theme]) .li.focus,html:not([data-theme]) .g-cell.sel,html:not([data-theme]) #remote button.focus{box-shadow:0 0 0 3px #4f9bff,0 0 20px rgba(79,155,255,.55)!important;border-color:#4f9bff!important}
+html:not([data-theme]) .nv.on{color:#fff!important;box-shadow:inset 0 -3px 0 #6b8cff!important}
+html:not([data-theme]) .card.focus .art,html:not([data-theme]) .card:focus-visible .art{box-shadow:0 0 0 3px #4f9bff,0 0 24px rgba(79,155,255,.5),0 14px 30px rgba(0,0,20,.8)!important}
+html:not([data-theme]) .pill.live,html:not([data-theme]) .bn-live{background:linear-gradient(135deg,#6b4dff,#2f7bff);color:#fff}
+html:not([data-theme]) .hh-bar i,html:not([data-theme]) .bn-bar i,html:not([data-theme]) .card .prog i,html:not([data-theme]) .mg-r .pb i,html:not([data-theme]) .g-now{background:linear-gradient(90deg,#6b4dff,#3d8bff);box-shadow:0 0 8px rgba(61,139,255,.5)}
+html:not([data-theme]) .g-times .nowpin{background:linear-gradient(135deg,#6b4dff,#2f7bff);color:#fff}
+html:not([data-theme]) #cable-ticker .tk-brand{background:linear-gradient(135deg,#6b4dff,#2f7bff);color:#fff}
+html:not([data-theme]) .brand.big{filter:drop-shadow(0 1rem 2.2rem rgba(90,80,255,.35))}
+html:not([data-theme]) .screen{box-shadow:0 0 0 1px rgba(170,190,255,.2),0 12px 40px rgba(0,0,20,.7)}
+html:not([data-theme]) .nv-logo{height:2.8rem!important;margin:-.1rem 0}
+@media (max-width:700px){html:not([data-theme]) .nv-logo{height:2.1rem!important}}
+/* ===== Rusted Steel: free theme (default until 2026-12-15) ===== */
+html[data-theme="rust"]{
   --bg:#141312;--bg2:#1a1816;--s1:rgba(30,28,26,.86);--s2:#2b2724;--s3:#36302b;--s4:#433a33;
   --ln:rgba(214,190,170,.14);--ln2:rgba(214,190,170,.34);
   --tx:#f1ece6;--tx2:#d9d0c7;--tx3:#a69a8f;
   --red:#c8662e;--red2:#e07a3c;--gold:#d98a4e;--ice:#f1ece6;
 }
-html:not([data-theme]) body{background:#141312}
-html:not([data-theme]) #tv{background:linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(10,9,8,.72) 45%,rgba(8,7,6,.9) 100%),url(rust-bg.jpg) center/cover fixed #141312}
-html:not([data-theme]) #nav{background:linear-gradient(180deg,rgba(10,9,8,.92),rgba(10,9,8,.6) 75%,rgba(10,9,8,0));border:0}
-html:not([data-theme]) .banner,html:not([data-theme]) #banner,html:not([data-theme]) #vodbar,html:not([data-theme]) #mini,html:not([data-theme]) #numentry,html:not([data-theme]) #toast,html:not([data-theme]) .g-head,html:not([data-theme]) .g-ch,html:not([data-theme]) .g-cell,html:not([data-theme]) .li,html:not([data-theme]) .btn,html:not([data-theme]) .fbtn,html:not([data-theme]) .chip,html:not([data-theme]) .bbtn,html:not([data-theme]) #remote button,html:not([data-theme]) #cable-ticker{
+html[data-theme="rust"] body{background:#141312}
+html[data-theme="rust"] #tv{background:linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(10,9,8,.72) 45%,rgba(8,7,6,.9) 100%),url(rust-bg.jpg) center/cover fixed #141312}
+html[data-theme="rust"] #nav{background:linear-gradient(180deg,rgba(10,9,8,.92),rgba(10,9,8,.6) 75%,rgba(10,9,8,0));border:0}
+html[data-theme="rust"] .banner,html[data-theme="rust"] #banner,html[data-theme="rust"] #vodbar,html[data-theme="rust"] #mini,html[data-theme="rust"] #numentry,html[data-theme="rust"] #toast,html[data-theme="rust"] .g-head,html[data-theme="rust"] .g-ch,html[data-theme="rust"] .g-cell,html[data-theme="rust"] .li,html[data-theme="rust"] .btn,html[data-theme="rust"] .fbtn,html[data-theme="rust"] .chip,html[data-theme="rust"] .bbtn,html[data-theme="rust"] #remote button,html[data-theme="rust"] #cable-ticker{
   background:linear-gradient(180deg,rgba(58,54,50,.88),rgba(30,28,26,.9));border:1px solid rgba(214,190,170,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.45)}
-html:not([data-theme]) .btn.pri,html:not([data-theme]) .fbtn.pri{background:linear-gradient(180deg,#d98a4e,#a4501f)!important;color:#fff!important;border-color:#e9a46e!important;text-shadow:0 1px 1px rgba(0,0,0,.5)}
-html:not([data-theme]) .nv.focus,html:not([data-theme]) .btn.focus,html:not([data-theme]) .fbtn.focus,html:not([data-theme]) .chip.focus,html:not([data-theme]) .li.focus,html:not([data-theme]) .g-cell.sel,html:not([data-theme]) #remote button.focus{box-shadow:0 0 0 3px #e08a4c,0 0 18px rgba(224,138,76,.45)!important;border-color:#e08a4c!important}
-html:not([data-theme]) .nv.on{color:#f1ece6!important;box-shadow:inset 0 -3px 0 #d0743a!important}
-html:not([data-theme]) .card.focus .art,html:not([data-theme]) .card:focus-visible .art{box-shadow:0 0 0 3px #e08a4c,0 14px 30px rgba(0,0,0,.8)!important}
-html:not([data-theme]) .pill.live,html:not([data-theme]) .bn-live{background:#b5531f;color:#fff}
-html:not([data-theme]) .hh-bar i,html:not([data-theme]) .bn-bar i,html:not([data-theme]) .card .prog i,html:not([data-theme]) .mg-r .pb i,html:not([data-theme]) .g-now{background:linear-gradient(90deg,#9c4a1c,#e0894c);box-shadow:none}
-html:not([data-theme]) .g-times .nowpin{background:#b5531f;color:#fff}
-html:not([data-theme]) #cable-ticker .tk-brand{background:#b5531f;color:#fff}
-html:not([data-theme]) .brand.big{filter:drop-shadow(0 1rem 2.2rem rgba(200,102,46,.3))}
-html:not([data-theme]) .screen{box-shadow:0 0 0 1px rgba(214,190,170,.18),0 12px 40px rgba(0,0,0,.7)}
+html[data-theme="rust"] .btn.pri,html[data-theme="rust"] .fbtn.pri{background:linear-gradient(180deg,#d98a4e,#a4501f)!important;color:#fff!important;border-color:#e9a46e!important;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+html[data-theme="rust"] .nv.focus,html[data-theme="rust"] .btn.focus,html[data-theme="rust"] .fbtn.focus,html[data-theme="rust"] .chip.focus,html[data-theme="rust"] .li.focus,html[data-theme="rust"] .g-cell.sel,html[data-theme="rust"] #remote button.focus{box-shadow:0 0 0 3px #e08a4c,0 0 18px rgba(224,138,76,.45)!important;border-color:#e08a4c!important}
+html[data-theme="rust"] .nv.on{color:#f1ece6!important;box-shadow:inset 0 -3px 0 #d0743a!important}
+html[data-theme="rust"] .card.focus .art,html[data-theme="rust"] .card:focus-visible .art{box-shadow:0 0 0 3px #e08a4c,0 14px 30px rgba(0,0,0,.8)!important}
+html[data-theme="rust"] .pill.live,html[data-theme="rust"] .bn-live{background:#b5531f;color:#fff}
+html[data-theme="rust"] .hh-bar i,html[data-theme="rust"] .bn-bar i,html[data-theme="rust"] .card .prog i,html[data-theme="rust"] .mg-r .pb i,html[data-theme="rust"] .g-now{background:linear-gradient(90deg,#9c4a1c,#e0894c);box-shadow:none}
+html[data-theme="rust"] .g-times .nowpin{background:#b5531f;color:#fff}
+html[data-theme="rust"] #cable-ticker .tk-brand{background:#b5531f;color:#fff}
+html[data-theme="rust"] .brand.big{filter:drop-shadow(0 1rem 2.2rem rgba(200,102,46,.3))}
+html[data-theme="rust"] .screen{box-shadow:0 0 0 1px rgba(214,190,170,.18),0 12px 40px rgba(0,0,0,.7)}
+html[data-theme="rust"] img.nv-logo,html[data-theme="rust"] img.brand{content:url(cable-logo-rust.png)}
 .nv-logo{height:3.1rem!important;margin:-.2rem 0}
 @media (max-width:700px){.nv-logo{height:2.3rem!important}}
 

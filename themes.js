@@ -11,10 +11,17 @@
   var THEMES = [
     {
       id: "modern",
-      label: "Rusted Steel",
+      label: "Cable Porcelain",
       era: "2026 · Default",
+      color: "#050a1f",
+      desc: "Cable's main look, made to match the new logo: deep navy, porcelain-white type, violet and electric-blue accents."
+    },
+    {
+      id: "rust",
+      label: "Rusted Steel",
+      era: "2026 · Free",
       color: "#141312",
-      desc: "Cable's main look: weathered steel and rust, warm copper accents and glowing copper focus."
+      desc: "Weathered steel and rust, warm copper accents, glowing copper focus and the Rusted Steel logo."
     },
     {
       id: "classic",
@@ -73,7 +80,7 @@
       desc: "Midnight-blue streaming look: deep navy gradient, soft rounded tiles with big shadows, a bright white outline and gentle zoom on whatever you select, and blue accents."
     },
     {
-      id: "liquidglass", member: 1,
+      id: "liquidglass",
       label: "Liquid Glass",
       era: "2026 · Glass",
       color: "#0b0f1c",
@@ -101,7 +108,7 @@
       desc: "Modern Tubi look: deep purple-black, electric purple focus, bright yellow highlights and rounded pills."
     },
     {
-      id: "holidays", member: 1,
+      id: "holidays",
       label: "Home for the Holidays",
       era: "1990s · Christmas",
       color: "#14603a",
@@ -145,7 +152,8 @@
   ];
 
   var ALIASES = {
-    "modern": "modern", "default": "modern", "2026": "modern", "rust": "modern", "rusted": "modern", "rustedsteel": "modern", "metal": "modern",
+    "modern": "modern", "default": "modern", "2026": "modern", "porcelain": "modern", "cableporcelain": "modern", "navy": "modern",
+    "rust": "rust", "rusted": "rust", "rustedsteel": "rust", "metal": "rust",
     "classic": "classic", "original": "classic", "modernoriginal": "classic", "originalmodern": "classic", "midnight": "classic", "oldmodern": "classic",
     "retro80s": "retro80s", "80s": "retro80s", "1980s": "retro80s", "80": "retro80s",
     "retro90s": "retro90s", "90s": "retro90s", "1990s": "retro90s", "90": "retro90s",
@@ -447,6 +455,23 @@
     if (m) { var q0 = findTheme(normalize(decodeURIComponent(m[1]))); applyTheme(perksOK(q0) ? q0.id : "modern", true); }
     else { var c0 = findTheme(currentId()); applyTheme(perksOK(c0) ? c0.id : "modern", perksOK(c0)); }
   })();
+
+
+  // ---- Logo picker (2026-12-15): New logo, Rusted Steel logo or Original logo, free for everyone ----
+  var LS_LOGO = "cable_logo";
+  var LOGOS = [["auto", "Match theme", ""], ["new", "New (Porcelain)", "cable-logo.png"], ["rust", "Rusted Steel", "cable-logo-rust.png"], ["original", "Original", "cable-logo-modern.png"]];
+  function logoIdx() { var v = "auto"; try { v = localStorage.getItem(LS_LOGO) || "auto"; } catch (e) {} for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0] === v) return i; return 0; }
+  function applyLogo() {
+    var L = LOGOS[logoIdx()], st = D.getElementById("cable-logo-pick");
+    if (!L[2]) { if (st) st.remove(); }
+    else { if (!st) { st = D.createElement("style"); st.id = "cable-logo-pick"; (D.head || D.documentElement).appendChild(st); }
+      st.textContent = "html img.nv-logo,html img.brand{content:url(" + L[2] + ")!important}"; }
+    var rv = D.querySelector('[data-set="logo"] .set-v'); if (rv) rv.textContent = L[1];
+  }
+  function cycleLogo() { var i = (logoIdx() + 1) % LOGOS.length; try { localStorage.setItem(LS_LOGO, LOGOS[i][0]); } catch (e) {} applyLogo();
+    return LOGOS[i][1]; }
+  W.CABLE_LOGO = { LOGOS: LOGOS, label: function () { return LOGOS[logoIdx()][1]; }, cycle: cycleLogo, set: function (id) { try { localStorage.setItem(LS_LOGO, id); } catch (e) {} applyLogo(); }, apply: applyLogo };
+  applyLogo();
 
   W.CABLE_THEME = {
     THEMES: THEMES,
