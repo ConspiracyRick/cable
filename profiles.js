@@ -10,7 +10,7 @@
   "use strict";
   if (W.CABLE_PROFILES || !W.CX) return;
   var CX = W.CX, LS = "cable_profiles", SNAP = "cable_pf_snap_", MAX = 6;
-  var PK = ["cable_set", "cable_theme", "cable_theme_custom", "cable_cc", "cable_chid", "cable_ticker_mode", "cable_ambi", "cable_bgaudio", "cable_pip_pos"];
+  var PK = ["cable_set", "cable_theme", "cable_theme_custom", "cable_cc", "cable_chid", "cable_ticker_mode", "cable_ambi", "cable_bgaudio", "cable_pip_pos", "cable_a11y", "cable_guidef"];
   var AV = ["\ud83d\ude00", "\ud83d\ude0e", "\ud83e\udd20", "\ud83e\uddb8", "\ud83e\uddd9", "\ud83d\udc7d", "\ud83e\udd16", "\ud83d\udc36", "\ud83d\udc31", "\ud83e\udd8a", "\ud83d\udc3c", "\ud83e\udd81", "\ud83d\udc38", "\ud83e\udd84", "\ud83d\udc19", "\u26bd", "\ud83c\udfae", "\ud83c\udfb8", "\ud83c\udf55", "\u2b50"];
   var COL = ["#e8173f", "#f5b841", "#3ddc97", "#7cc4ff", "#a66bff", "#ff7ac6", "#ff8a3d", "#2a3149"];
   var NAMES = ["Mom", "Dad", "Kids", "Guest", "Family"];
