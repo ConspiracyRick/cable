@@ -91,7 +91,7 @@
     return [S.picOK ? "playing" : "tuning", k];
   }
   function want() { // channel id this screen is watching, or "" when not watching a channel
-    var C = W.CABLE; if (!C || !C.S || !C.S.started || document.hidden || C.S.vod) return "";
+    var C = W.CABLE; if (!C || !C.S || !C.S.started || document.hidden || C.S.vod || C.S.asleep || W.__cxTS) return "";
     var c = C.CH[C.S.ch]; return c ? c.id : "";
   }
   function odTitle() { var C = W.CABLE, v = C && C.S && C.S.vod; if (!v || document.hidden) return ""; try { if (v.lr) return "Recording: " + (v.lr.name || v.lr.id || ""); if (v.i >= 0 && C.V) return String(C.V(v.i).t || "On Demand").slice(0, 80); } catch (e) {} return "On Demand"; }
