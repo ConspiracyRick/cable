@@ -1,0 +1,68 @@
+name: Self-Healing Lineup (dead source check)
+
+# Nightly: checks every YouTube / archive.org / direct-file source that airs in the next
+# 48 h (plus a rotating slice of On Demand) and writes dead.json. heal.js in the app reads
+# it so viewers skip dead programs instead of landing on "Technical difficulties".
+on:
+  schedule:
+    - cron: "0 9 * * *" # 09:00 UTC = 4 AM EST (5 AM during daylight time)
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Hours of schedule to check"
+        default: "48"
+      catalog_slice:
+        description: "On Demand titles to check this run (0 = none)"
+        default: "1500"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dead-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check sources
+        id: chk
+        run: |
+          set +e
+          python3 scripts/check_dead.py --hours "${{ github.event.inputs.hours || '48' }}" \
+            --catalog-slice "${{ github.event.inputs.catalog_slice || '1500' }}" --workers 12 --timeout 15 | tee check.log
+          rc=${PIPESTATUS[0]}
+          {
+            echo "### Self-healing lineup check"
+            echo '```'
+            tail -n 5 check.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # rc 2 = too many failures (network / rate limit): keep the old dead.json, don't fail the run
+          if [ "$rc" = "2" ]; then echo "::warning::Check looked unreliable; dead.json left unchanged"; exit 0; fi
+          exit $rc
+
+      - name: Commit dead.json if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- dead.json)" ]; then
+            echo "dead.json unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add dead.json
+          git commit -m "Self-healing lineup: update dead.json"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          echo "push failed"; exit 1
