@@ -76,3 +76,25 @@
 .cu-d{color:#aab1c3;font-size:.8rem}
 .cu-no{opacity:.45}
 .cx-on.cu-it{transform:none}
+/* Watch Party */
+#cx-party{position:fixed;inset:0;z-index:2147480000;pointer-events:none}
+.pt-fx{position:absolute;right:0;bottom:0;width:min(320px,45vw);height:70vh;overflow:hidden}
+.pt-fx span{position:absolute;bottom:-3rem;font-size:2.4rem;animation:ptUp 3s ease-out forwards;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+@keyframes ptUp{0%{transform:translateY(0) scale(.8);opacity:0}12%{opacity:1}100%{transform:translateY(-62vh) scale(1.25);opacity:0}}
+.pt-feed{position:absolute;left:max(1rem,env(safe-area-inset-left,0px));bottom:5.2rem;width:min(420px,70vw);display:flex;flex-direction:column;gap:.3rem}
+.pt-feed .pt-m{background:rgba(0,0,0,.62);border-radius:12px;padding:.35em .7em;font-size:.95rem;line-height:1.3;transition:opacity 1s;align-self:flex-start;max-width:100%;word-wrap:break-word}
+.pt-feed .pt-m.old{opacity:0}
+.pt-m b{color:#7cc4ff}.pt-m b.h{color:#f5b841}.pt-m.sys{color:#aab1c3;font-style:italic}
+.pt-pill{pointer-events:auto;position:absolute;left:max(1rem,env(safe-area-inset-left,0px));bottom:max(1rem,env(safe-area-inset-bottom,0px));background:rgba(232,23,63,.92);color:#fff;border:0;border-radius:999px;padding:.5em 1em;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.pt-code{letter-spacing:.18em;color:#f5b841}
+.pt-share{display:flex;gap:1rem;align-items:center;background:#0c0f17;border-radius:12px;padding:.8rem;margin:.4rem 0 .8rem;font-size:.92rem;color:#cfd5e4}
+.pt-qr{width:110px;height:110px;flex:none;background:#fff;border-radius:8px}
+.pt-qr svg{width:100%;height:100%}
+.pt-link{font-weight:800;color:#fff;word-break:break-all;margin:.2rem 0}
+.pt-cols{display:flex;gap:.8rem}
+.pt-chat{flex:2;height:180px;overflow:auto;background:#0c0f17;border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.3rem;font-size:.95rem}
+.pt-ppl{flex:1;height:180px;overflow:auto;background:#0c0f17;border-radius:12px;padding:.6rem;font-size:.9rem}
+.pt-p{display:flex;align-items:center;gap:.3rem;margin:.25rem 0}
+.pt-kick{background:#5a1d26;border:0;border-radius:50%;width:26px;height:26px;color:#fff}
+.pt-react .cx-b{font-size:1.4rem;padding:.35em .6em}
+@media (max-width:560px){.pt-cols{flex-direction:column}.pt-chat,.pt-ppl{height:130px}.pt-feed{bottom:4.4rem}}
