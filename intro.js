@@ -201,6 +201,14 @@
     ov.addEventListener("click", function () { if (mode === "logo") skipLogo(); });
   }
 
-  W.CABLE_INTRO = { run: run, start: start };
+  // Profiles synced from another device (pfsync.js) show up in the picker straight away
+  W.addEventListener("cable-profiles-synced", function () {
+    if (!ov || mode !== "who") return;
+    var was = items[fi] && items[fi].dataset.p;
+    showWho();
+    if (was) items.forEach(function (b, i) { if (b.dataset.p === was) focus(i); });
+  });
+
+  W.CABLE_INTRO = { run: run, start: start, refresh: function () { try { W.dispatchEvent(new CustomEvent("cable-profiles-synced")); } catch (e) {} } };
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", run); else run();
 })(window, document);

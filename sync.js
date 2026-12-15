@@ -1,7 +1,10 @@
 /* Cable Cross-Device Profile Sync (2026-12-08):
    Syncs Favorites, Recent Channels, Era Theme, Local Weather City, Ambilight & Arcade High Scores
    between Phone, TV, and Laptop using a 6-character code + WebCrypto AES-256-GCM over ntfy.sh (zero server storage).
-   Also includes 1-tap Export / Import JSON backup for instant offline transfer. */
+   Also includes 1-tap Export / Import JSON backup for instant offline transfer.
+   2026-12-15: the code / backup also carries every profile (list, Kids flag, hashed parent PIN and each profile's favorites,
+   DVR list, Continue Watching, reminders, hidden channels, recently viewed, settings) via pfsync.js, merged newest-wins
+   instead of overwritten (no server table; it rides in this same encrypted payload). */
 (function (W, D) {
   "use strict";
 
@@ -32,25 +35,31 @@
         }
       }
     } catch (e) {}
+    try { if (W.CABLE_PFSYNC) data.pf = W.CABLE_PFSYNC.exportDoc(); } catch (e) {}
     return data;
   }
+  // with profile data present, per-profile lists and profile settings are merged by pfsync.js, not overwritten
+  var PF_KEY = /^cable_(fav|dvr|rem|recent|hide|resume)_/;
+  var PF_SET = ["cable_set", "cable_theme", "cable_theme_custom", "cable_cc", "cable_ticker_mode", "cable_ambi", "cable_bgaudio"];
 
   function applyProfile(data) {
     if (!data || typeof data.ls !== "object") return 0;
-    var count = 0;
+    var count = 0, pf = !!(data.pf && data.pf.p && W.CABLE_PFSYNC);
+    if (pf) { try { count += W.CABLE_PFSYNC.importDoc(data.pf); } catch (e) { pf = false; } }
     Object.keys(data.ls).forEach(function (k) {
+      if (pf && (PF_KEY.test(k) || PF_SET.indexOf(k) >= 0)) return;
       if (data.ls[k] != null) {
         try { localStorage.setItem(k, String(data.ls[k])); count++; } catch (e) {}
       }
     });
     // Live-apply theme, ambilight & bg audio immediately without reload!
-    if (data.ls.cable_theme && W.CABLE_THEME && W.CABLE_THEME.set) {
+    if (!pf && data.ls.cable_theme && W.CABLE_THEME && W.CABLE_THEME.set) {
       try { W.CABLE_THEME.set(data.ls.cable_theme); } catch (e) {}
     }
-    if (data.ls.cable_ambi != null && W.CableAmbilight && W.CableAmbilight.set) {
+    if (!pf && data.ls.cable_ambi != null && W.CableAmbilight && W.CableAmbilight.set) {
       try { W.CableAmbilight.set(data.ls.cable_ambi === "1" || data.ls.cable_ambi === "true"); } catch (e) {}
     }
-    if (data.ls.cable_bgaudio != null && W.CableBgPlay && W.CableBgPlay.setBgAudio) {
+    if (!pf && data.ls.cable_bgaudio != null && W.CableBgPlay && W.CableBgPlay.setBgAudio) {
       try { W.CableBgPlay.setBgAudio(data.ls.cable_bgaudio === "1" || data.ls.cable_bgaudio === "true"); } catch (e) {}
     }
     return count;
@@ -130,7 +139,7 @@
     ov.innerHTML =
       '<div class="cp-box">' +
         '<div class="cp-hd"><div><h2>☁️ Cross-Device Profile Sync</h2>' +
-        '<p>Sync your Theme, Weather City, Favorites &amp; Arcade High Scores across Phone, TV &amp; Laptop (End-to-End Encrypted)</p></div>' +
+        '<p>Sync your profiles (each with its favorites, DVR, Continue Watching, reminders &amp; settings), Theme, Weather City &amp; Arcade High Scores across Phone, TV &amp; Laptop (End-to-End Encrypted). Send from the device you changed last; both sides keep everything (newest change wins).</p></div>' +
         '<button type="button" class="cp-x" id="csy-close" aria-label="Close">✕</button></div>' +
         '<div class="csy-cols">' +
           '<div class="csy-pane">' +
@@ -192,6 +201,8 @@
             var lines = txt.trim().split("\n").filter(Boolean);
             if (!lines.length) throw new Error("Code not found or expired");
             var last = JSON.parse(lines[lines.length - 1]);
+            // big payloads (several profiles) are stored by the relay as an attachment
+            if (last.attachment && last.attachment.url) return fetch(last.attachment.url, { mode: "cors", credentials: "omit" }).then(function (r) { return r.text(); }).then(function (t) { return decryptProfile(code, t); });
             return decryptProfile(code, last.message);
           });
       }).then(function (prof) {

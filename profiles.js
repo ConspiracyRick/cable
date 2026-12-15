@@ -147,6 +147,9 @@
   CX.row(function () { var p = cur(); return ["profiles", "Profiles \u00b7 Who's watching", p.av + " " + p.name + (st.list.length > 1 ? " \u00b7 " + st.list.length + " profiles" : " \u00b7 Add more")]; });
   CX.act("profiles", function () { openPicker(false); });
 
+  // profiles changed by sync on another device (pfsync.js)
+  W.addEventListener("cable-profiles-synced", function () { if (pick && pick.open && !edit) pick.render(pickHTML()); });
+
   W.CABLE_PROFILES = {
     sfx: sfx, cur: cur, list: function () { return st.list.slice(); }, get: get, open: openPicker, switchTo: switchTo,
     state: function () { return st; }, save: save, isKids: function () { return !!cur().kids; }
