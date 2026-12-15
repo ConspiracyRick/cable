@@ -1,5 +1,5 @@
 /* Cable Perks Program (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
-   Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Members-Only Movie Night (ch 398), one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
+   Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Members-Only Movie Night (ch 398), Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
    priority support, a free Cable Perks Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
    Codes: only cyrb53 hashes live in perks.json (public repo). scripts/perks_codes.py makes new codes. A code unlocks one device
    for 31 days from when it's entered. Static site = honor-system locking (a determined user could bypass it).
@@ -199,6 +199,7 @@
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\ud83c\udf7f", "On Demand", "Every movie and show in the library, any time"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
+    ["\ud83e\udd13", "Cable Geeks", "Stats for nerds: source, resolution, bitrate, buffer, dropped frames, plus Report problem"],
     ["\ud83c\udf7f", "Members-Only Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"],
     ["\ud83c\udf81", "Cable Wrapped", "Your own recap: top channels, shows, hours watched, longest binge (fills in as you watch)"],
     ["\ud83c\udf89", "Watch Party", "Start a party with a share code: synced channel, live chat and reactions (friends join free)"],

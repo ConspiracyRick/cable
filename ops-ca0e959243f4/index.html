@@ -206,7 +206,7 @@ function onEvent(e){
  else if(e.k==="leave-bad"){addFeed("err",who+" gave up on "+chn(e.c)+" after "+dur(e.dn)+" of problems",{c:e.c,d:e.d,p:e.p,sid:e.sid})}
  runEngine();
 }
-function label(t){t=String(t||"error");var L={snow:"Technical difficulties (all sources failed)",stall:"Stalled (buffering 20 s+)",timeout:"No picture after 45 s","hls-manifest":"Stream playlist failed","hls-segment":"Video segments failed","hls-decode":"Decode/codec error","hls-error":"Stream error","video-network":"Network error","video-decode":"Decode error","video-unsupported":"Format unsupported or CORS blocked","bad-no-picture":"No picture","bad-timeout":"Load timed out"};
+function label(t){t=String(t||"error");var L={snow:"Technical difficulties (all sources failed)",stall:"Stalled (buffering 20 s+)",timeout:"No picture after 45 s","hls-manifest":"Stream playlist failed","hls-segment":"Video segments failed","hls-decode":"Decode/codec error","hls-error":"Stream error","video-network":"Network error","video-decode":"Decode error","video-unsupported":"Format unsupported or CORS blocked","bad-no-picture":"No picture","bad-timeout":"Load timed out","user-report":"Viewer report (Cable Geeks)"};
  if(L[t])return L[t];var m=t.match(/^youtube-(\d+)/);if(m)return "YouTube error "+m[1]+({2:" (bad id)",5:" (player)",100:" (removed)",101:" (embed blocked)",150:" (embed blocked)"}[m[1]]||"");return t}
 function runEngine(){var r=eng.evaluate(Date.now());health=r.status;
  r.changes.forEach(function(ch){var a=ch.alert,nm=chn(a.c);

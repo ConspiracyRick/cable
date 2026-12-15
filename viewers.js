@@ -210,4 +210,10 @@
   document.addEventListener("visibilitychange", function () { try { tick(); } catch (e) {} push(); });
   W.addEventListener("pagehide", function () { try { if (chan) chan.untrack(); } catch (e) {} });
   W.__cvDevice = device; // tests
+  // Cable Geeks "Report problem": a viewer-sent error on the current channel (shows in the dashboard's error feed / Health tab)
+  W.__cvReport = function (det, ty) {
+    var C = W.CABLE, c = C && C.CH && C.S && C.CH[C.S.ch];
+    bcast("err", { c: T.c || (c ? c.id : ""), ty: ty || "user-report", det: String(det || "").slice(0, 240), s: T.st || "", rep: 1 });
+    return true;
+  };
 })();

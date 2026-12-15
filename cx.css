@@ -115,3 +115,12 @@
 .wr-ol span{color:#aab1c3;font-size:.85rem;white-space:nowrap}
 .wr-img img{max-height:44vh;max-width:100%;border-radius:12px;box-shadow:0 1rem 2rem rgba(0,0,0,.5)}
 .wr-nav{justify-content:center}
+/* Cable Geeks */
+#cx-geeks{position:fixed;left:max(.8rem,env(safe-area-inset-left,0px));top:max(.8rem,env(safe-area-inset-top,0px));z-index:2147480500;background:rgba(0,0,0,.72);color:#e9edf7;border-radius:10px;padding:.6rem .8rem;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-width:min(460px,92vw);box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.gk-t{font:800 13px/1.4 var(--ui,Lato,sans-serif);color:#7cc4ff;margin-bottom:.25rem}
+.gk-r{display:flex;gap:.8rem}.gk-r span{color:#8a93ab;min-width:7.5em}.gk-r b{font-weight:600;word-break:break-all}
+.gk-acts{display:flex;gap:.4rem;margin-top:.45rem}
+.gk-b{font:700 12px var(--ui,Lato,sans-serif);color:#fff;background:#2a3149;border:0;border-radius:999px;padding:.4em .9em;cursor:pointer}
+.gk-hint{display:none;color:#8a93ab;margin-top:.3rem}
+html.tv #cx-geeks .gk-acts{display:none}html.tv #cx-geeks .gk-hint{display:block}
+html.tv #cx-geeks{font-size:15px}
