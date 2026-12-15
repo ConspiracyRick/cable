@@ -110,7 +110,7 @@
   function whoHTML() {
     var l = profs(), h = '<div class="cbi-h">Who\u2019s watching?</div><div class="cbi-g">';
     l.forEach(function (p) {
-      h += '<button type="button" class="cbi-p" data-p="' + esc(p.id) + '"><span class="cbi-av" style="background:' + esc(p.col || "#6b4dff") + '">' + esc(p.av || "\ud83d\ude00") + (p.kids ? "<i>KIDS</i>" : "") + '</span><span class="cbi-nm">' + esc(p.name) + "</span></button>";
+      h += '<button type="button" class="cbi-p" data-p="' + esc(p.id) + '"><span class="cbi-av" style="background:' + esc(p.col || "#6b4dff") + '">' + (W.CABLE_PFFACE ? W.CABLE_PFFACE(p) : esc(p.av || "\ud83d\ude00")) + (p.kids ? "<i>KIDS</i>" : "") + '</span><span class="cbi-nm">' + esc(p.name) + "</span></button>";
     });
     if (l.length < 6 && P()) h += '<button type="button" class="cbi-p cbi-add" data-p="+"><span class="cbi-av">+</span><span class="cbi-nm">Add profile</span></button>';
     h += "</div>";
@@ -165,7 +165,7 @@
     var sub = "";
     try { var K = W.CABLE_PERKS; if (K && K.on && K.on()) { var d = K.daysLeft ? K.daysLeft() : 0; sub = d > 3650 ? "Cable Perks Founder \u00b7 Lifetime" : "Cable Perks Member"; } } catch (e) {}
     if (p && p.kids) sub = "Kids profile";
-    ov.querySelector(".cbi-w").innerHTML = '<div class="a" style="background:' + esc(p.col || "#6b4dff") + '">' + esc(p.av || "\ud83d\ude00") + '</div><div class="l1">Welcome back,</div><div class="l2">' + esc(p.name || "Viewer") + "</div>" + (sub ? '<div class="l3">' + esc(sub) + "</div>" : "");
+    ov.querySelector(".cbi-w").innerHTML = '<div class="a" style="position:relative;background:' + esc(p.col || "#6b4dff") + '">' + (W.CABLE_PFFACE ? W.CABLE_PFFACE(p) : esc(p.av || "\ud83d\ude00")) + '</div><div class="l1">Welcome back,</div><div class="l2">' + esc(p.name || "Viewer") + "</div>" + (sub ? '<div class="l3">' + esc(sub) + "</div>" : "");
     ov.classList.add("s4");
     ss("cable_intro_done", "1");
     var t0 = Date.now();

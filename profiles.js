@@ -53,7 +53,34 @@
 
   /* ---------- picker ---------- */
   var pick = null, edit = false;
-  function avHTML(p, extra) { return '<span class="pf-av" style="background:' + esc(p.col || COL[0]) + '">' + esc(p.av || AV[0]) + (p.kids ? '<span class="pf-kid">KIDS</span>' : "") + (extra || "") + "</span>"; }
+  var IMGRE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+  function okImg(u) { return typeof u === "string" && u.length < 40000 && IMGRE.test(u); }
+  function face(p) { return okImg(p.img) ? '<img class="pf-ph" src="' + p.img + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">' : esc(p.av || AV[0]); }
+  // device photo -> 192px square JPEG data URL (small enough for localStorage + profile sync)
+  function readPhoto(file, cb) {
+    if (!file || !/^image\//.test(file.type || "image/")) { CX.toast("Pick a photo."); return; }
+    var fr = new FileReader();
+    fr.onerror = function () { CX.toast("Couldn\u2019t read that photo."); };
+    fr.onload = function () {
+      var im = new Image();
+      im.onerror = function () { CX.toast("That photo type isn\u2019t supported. Try a JPG or PNG."); };
+      im.onload = function () {
+        try {
+          var S = 192, c = D.createElement("canvas"); c.width = S; c.height = S;
+          var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, m = Math.min(w, h);
+          c.getContext("2d").drawImage(im, (w - m) / 2, (h - m) / 2, m, m, 0, 0, S, S);
+          var q = 0.8, u = c.toDataURL("image/jpeg", q);
+          while (u.length > 30000 && q > 0.4) { q -= 0.1; u = c.toDataURL("image/jpeg", q); }
+          if (!okImg(u)) { CX.toast("Couldn\u2019t use that photo."); return; }
+          cb(u);
+        } catch (e) { CX.toast("Couldn\u2019t use that photo."); }
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  W.CABLE_PFFACE = function (p) { return face(p || {}); };
+  function avHTML(p, extra) { return '<span class="pf-av" style="background:' + esc(p.col || COL[0])+'">' + face(p) + (p.kids ? '<span class="pf-kid">KIDS</span>' : "") + (extra || "") + "</span>"; }
   function pickHTML() {
     var h = '<div class="cx-h">' + (edit ? "Manage profiles" : "Who's watching?") + '</div><div class="pf-grid">';
     st.list.forEach(function (p) {
@@ -91,7 +118,8 @@
         '<div style="display:flex;align-items:center;gap:1rem;margin:.4rem 0 .2rem">' + avHTML(d).replace('class="pf-av"', 'class="pf-av" style="width:72px;height:72px;font-size:2.4rem;flex:none;background:' + esc(d.col) + '"') +
         '<input class="cx-in cx-f" id="pf-name" maxlength="20" placeholder="Name" value="' + esc(d.name) + '" autocomplete="off"></div>';
       if (CX.isTV()) h += '<div class="cx-row">' + NAMES.concat(["Profile " + (st.list.length + (isNew ? 1 : 0))]).map(function (n) { return '<button type="button" class="cx-f cx-b" data-nm="' + esc(n) + '">' + esc(n) + "</button>"; }).join("") + "</div>";
-      h += '<span class="cx-lbl">Avatar</span><div class="pf-opts">' + AV.map(function (a) { return '<button type="button" class="cx-f pf-opt' + (a === d.av ? " sel" : "") + '" data-av="' + a + '">' + a + "</button>"; }).join("") + "</div>";
+      h += '<span class="cx-lbl">Photo</span><div class="cx-row">' + (CX.isTV() ? '<span class="cx-sub" style="margin:0">Add a photo from your phone or computer. It shows here after you sync profiles.</span>' : '<button type="button" class="cx-f cx-b" data-ph="pick">\ud83d\udcf7 ' + (okImg(d.img) ? 'Change photo' : 'Choose a photo') + '</button>') + (okImg(d.img) ? '<button type="button" class="cx-f cx-b" data-ph="rm">Remove photo</button>' : '') + '</div>';
+      h += '<span class="cx-lbl">' + (okImg(d.img) ? 'Or pick an avatar' : 'Avatar') + '</span><div class="pf-opts">' + AV.map(function (a) { return '<button type="button" class="cx-f pf-opt' + (a === d.av ? " sel" : "") + '" data-av="' + a + '">' + a + "</button>"; }).join("") + "</div>";
       h += '<span class="cx-lbl">Color</span><div class="pf-opts">' + COL.map(function (c) { return '<button type="button" class="cx-f pf-opt' + (c === d.col ? " sel" : "") + '" data-col="' + c + '" style="background:' + c + '" aria-label="Color ' + c + '"></button>'; }).join("") + "</div>";
       h += W.cbH("pf-editor-extra", d, isNew) || "";
       h += '<div class="cx-row" style="margin-top:1.1rem"><button type="button" class="cx-f cx-b pri" data-e="save">Save</button><button type="button" class="cx-f cx-b" data-e="cancel">Cancel</button>' +
@@ -104,9 +132,15 @@
     m.render(html(), "#pf-name");
     if (!CX.isTV()) setTimeout(function () { var i = m.box.querySelector("#pf-name"); if (i && isNew) try { i.focus(); } catch (e) {} }, 60);
     m.box.addEventListener("click", function (ev) {
-      var b = ev.target.closest("[data-nm],[data-av],[data-col],[data-e],[data-x]"); if (!b) return;
+      var b = ev.target.closest("[data-nm],[data-av],[data-col],[data-e],[data-x],[data-ph]"); if (!b) return;
+      if (b.dataset.ph === "rm") { d.img = ""; return re('[data-ph="pick"]'); }
+      if (b.dataset.ph === "pick") {
+        var fi = D.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        fi.onchange = function () { var f = fi.files && fi.files[0]; if (fi.parentNode) fi.parentNode.removeChild(fi); if (f) readPhoto(f, function (u) { d.img = u; re('[data-ph="pick"]'); }); };
+        D.body.appendChild(fi); fi.click(); return;
+      }
       if (b.dataset.nm) { d.name = b.dataset.nm; m.box.querySelector("#pf-name").value = d.name; return; }
-      if (b.dataset.av) { d.av = b.dataset.av; return re('[data-av="' + d.av + '"]'); }
+      if (b.dataset.av) { d.av = b.dataset.av; d.img = ""; return re('[data-av="' + d.av + '"]'); }
       if (b.dataset.col) { d.col = b.dataset.col; return re('[data-col="' + d.col + '"]'); }
       if (b.dataset.x) { keepName(); var r = W.cbH("pf-editor-act", b.dataset.x, d, isNew, function (sel) { re(sel); }); if (r) return; }
       var e = b.dataset.e;
