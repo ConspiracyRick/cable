@@ -378,12 +378,15 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="wbal-slate.js?v=296ad476" defer></script>
 <script src="heal.js?v=0daa1e11" defer></script>
 <script src="nightwatch.js?v=05ce0708" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=c54d6d37").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=7748fe9a").catch(function () {}); });</script>
 <script>/* auto-update: Fire TV / TV apps keep the page open for days; check for a new build and reload */
 (function(){function cur(){var m=document.querySelector('meta[name="cable-live"]');return m&&m.content}
-var busy=0;/* fast opening: fetch the new build's ?v= files into the service-worker cache first, so the reload opens instantly */
+var busy=0,pend=null;/* fast opening: fetch the new build's ?v= files into the service-worker cache first, so the reload opens instantly */
 function warm(t){try{var sw=navigator.serviceWorker;if(!sw||!sw.controller||!window.Promise)return Promise.resolve();var re=/(?:src|href|content)="([\w.\/-]+\?v=[0-9a-f]{6,})"/g,x,l=[],sn={};while((x=re.exec(t))){if(!/^sw\.js/.test(x[1])&&!sn[x[1]]){sn[x[1]]=1;l.push(x[1])}}var i=0;function nx(){if(i>=l.length)return Promise.resolve();return fetch(l[i++]).then(function(){},function(){}).then(nx)}return Promise.race([Promise.all([nx(),nx(),nx(),nx()]),new Promise(function(r){setTimeout(r,45000)})])}catch(e){return Promise.resolve()}}
-function chk(){try{fetch('./?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="cable-live" content="([^"]+)"/);if(m&&cur()&&m[1]!==cur()&&!busy){busy=1;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&navigator.serviceWorker.getRegistration().then(function(g){g&&g.update()})}catch(e){}var t0=Date.now();warm(t).then(function(){setTimeout(function(){location.reload()},Math.max(0,1500-(Date.now()-t0)))})}}).catch(function(){})}catch(e){}}
-setTimeout(chk,5000);setInterval(chk,600000);document.addEventListener('visibilitychange',function(){document.hidden||chk()})})();</script>
+function chk(){try{fetch('./?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="cable-live" content="([^"]+)"/);if(m&&cur()&&m[1]!==cur()){pend=t;go()}}).catch(function(){})}catch(e){}}
+/* Dec 15 2026 (Chase): never reload in the middle of a show. A new build waits until Cable is in the background, the sleep timer turned the picture off, or nothing is playing. */
+function watching(){try{var S=window.CABLE&&window.CABLE.S;return !document.hidden&&!!(S&&S.started&&!S.asleep&&(S.playing||S.vod))}catch(e){return false}}
+function go(){if(!pend||busy||watching())return;busy=1;try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&navigator.serviceWorker.getRegistration().then(function(g){g&&g.update()})}catch(e){}var t0=Date.now();warm(pend).then(function(){if(watching()){busy=0;return}setTimeout(function(){if(watching()){busy=0;return}location.reload()},Math.max(0,1500-(Date.now()-t0)))})}
+setTimeout(chk,5000);setInterval(chk,600000);setInterval(go,60000);document.addEventListener('visibilitychange',function(){document.hidden?go():chk()})})();</script>
 </body>
 </html>
