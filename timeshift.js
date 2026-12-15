@@ -59,7 +59,7 @@
         if (k === "ff") { jump(30); return true; }
         return false;
       } });
-    ts = { m: m, ch: ch, T: T, playing: !(opt && opt.paused), item: null, wall: Date.now(), yt: null, v: null, hideT: 0, tick: 0, gen: 0 };
+    ts = { m: m, ch: ch, T: T, catchup: !!(opt && opt.catchup), playing: !(opt && opt.paused), item: null, wall: Date.now(), yt: null, v: null, hideT: 0, tick: 0, gen: 0 };
     m.render('<div class="ts-stage"><div class="ts-yt"><div id="ts-ytp"></div></div><video class="ts-v" playsinline webkit-playsinline preload="auto" hidden></video><div class="ts-msg" hidden></div></div>' +
       '<div class="ts-bar"><div class="ts-top"><span class="ts-badge"></span><span class="ts-t"></span><span class="ts-d"></span></div>' +
       '<div class="ts-prog"><i class="ts-fill"></i><i class="ts-live"></i></div><div class="ts-times"><span class="ts-a"></span><span class="ts-b"></span></div>' +
@@ -73,7 +73,7 @@
       else if (W.CABLE_TS_ACT) W.CABLE_TS_ACT(a);
     });
     m.root.addEventListener("mousemove", show); m.root.addEventListener("touchstart", show, { passive: true });
-    load(T);
+    load(T); paint();
     ts.tick = setInterval(paint, 500);
     show();
     if (!ts.playing) CX.toast("Paused \u00b7 press Play to resume", 2200);

@@ -1,5 +1,5 @@
 /* Cable Perks Program (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
-   Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
+   Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
    priority support, a free Cable Perks Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
    Codes: only cyrb53 hashes live in perks.json (public repo). scripts/perks_codes.py makes new codes. A code unlocks one device
    for 31 days from when it's entered. Static site = honor-system locking (a determined user could bypass it).
@@ -199,6 +199,7 @@
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\ud83c\udf7f", "On Demand", "Every movie and show in the library, any time"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
+    ["\u23ea", "Catch Up TV", "Replay anything from the last 24 hours on Cable-programmed channels"],
     ["\u23f8", "Pause & Rewind Live", "Pause, back 30 s, forward 30 s and Back to Live on Cable-programmed channels"],
     ["\ud83d\udd00", "Channel types", "Show only YouTube channels or only live channels in the guide"],
     ["\u2b50", "3 of your own 24/7 channels", "Built from your playlists or streams"],

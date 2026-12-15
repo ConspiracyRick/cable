@@ -67,3 +67,12 @@
 .ts-btns{display:flex;flex-wrap:wrap;gap:.2rem;align-items:center}
 .ts-golive{background:#20263a}
 .ts-golive::first-letter{color:#ff3355}
+.cu-list{display:flex;flex-direction:column;gap:.25rem;max-height:62vh;overflow:auto;padding:.2rem}
+.cu-day{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#6f7790;margin:.7rem 0 .2rem}
+.cu-it{display:flex;align-items:center;gap:.8rem;background:#171b27;border:0;border-radius:10px;padding:.65rem .9rem;text-align:left;min-height:44px}
+.cu-it:hover{background:#20263a}
+.cu-tm{color:#7cc4ff;font-weight:700;font-size:.9rem;min-width:4.6rem}
+.cu-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cu-d{color:#aab1c3;font-size:.8rem}
+.cu-no{opacity:.45}
+.cx-on.cu-it{transform:none}
