@@ -1,8 +1,9 @@
-/* Cable version number + What's New (Update 2.0, Dec 15 2026). Settings row "Cable version". ES5. */
+/* Cable version number + What's New (Update 2.1, Dec 15 2026). Settings row "Cable version". ES5. */
 (function (W, D) {
   "use strict";
-  W.CABLE_VERSION = "2.0";
+  W.CABLE_VERSION = "2.1";
   var NEW = [
+    ["On Demand programs load more reliably", "Programs keep loading instead of being skipped"],
     ["Brand-new opening", "Logo spins into your profiles, then \u201cWelcome back\u201d"],
     ["Profiles + Kids profile", "Up to 6 profiles, PIN-protected Kids mode"],
     ["Your photo on your profile", "Pick any photo from your phone or computer"],
