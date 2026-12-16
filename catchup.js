@@ -21,6 +21,7 @@
         T = Math.max(ov.end, T + 30);
       } else {
         var p = c.at(ch, T);
+        if (p.gp && T >= p.end) { T = Math.max(p.sl, T + 30); continue; } // leftover gap before a scheduled show
         out.push({ s: p.start, e: p.end, t: title(p.i), ok: true });
         T = Math.max(p.sl || p.end, T + 30);
       }

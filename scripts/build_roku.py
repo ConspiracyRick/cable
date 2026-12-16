@@ -5,13 +5,15 @@ Reads live.json, catalog.json, perks.json and dead.json and writes the static
 JSON feed the Roku v2 channel reads:
 
   roku/v2/guide.json          lineup (live.json ch order), k = hls|seq|yt|web, lock
-  roku/v2/ch/<id>.json        hls urls, the 24/7 loop (cbPre packing) and fully
-                              expanded overrides (live.json ov + wk blocks + perks
-                              movie night) for now .. now+10 days
+  roku/v2/ch/<id>.json        hls urls, the 24/7 loop (back to back, real lengths) and
+                              fully expanded overrides (live.json ov + wk blocks + perks
+                              movie night) for now-6h .. now+10 days; on channels with
+                              scheduled blocks the loop programs up to the last block
+                              in that window are written out as rows too
   roku/v2/od/index.json       On Demand shows
   roku/v2/od/<slug>.json      [[src, kind, title, dur]] per show
 
-The schedule logic is a straight port of app.js: cbSl/cbPre/U (loop), G/Y (US
+The schedule logic is a straight port of app.js: cbPre/cbBk/cbPZ/U (loop), G/Y (US
 DST), z (block packing), $ (weekly blocks incl. the per-day delay shift around
 non-VOD overrides and slot trimming) and Z/JC (first matching override wins).
 
@@ -67,6 +69,219 @@ def cbSl(d):
     return max(1, math.ceil((d - 5) / 1800)) * 1800
 
 
+# ------------------------------------------- back-to-back schedule (Dec 16 2026)
+# Chase's rule: no :00/:30 grid. Loop (seq) programs play one after another at
+# their real lengths. Scheduled shows (live.json ov entries, except rb:"" guide
+# placeholders and tickers, plus wk weekly blocks) keep their exact times; the
+# loop clock stops while they air and resumes the moment they end. A loop program
+# that would not finish before a scheduled show is held until after it; the
+# leftover is filled with reruns that fit (the longest that fits from 8-400
+# programs back, else 3-7 back; never the same show as its neighbours); anything under FILL_MIN
+# seconds stays a countdown slate. Only when the rest would still be longer than
+# CUT_MAX (channels of very long videos) does the program play up to the block and
+# continue where it stopped once the block ends.
+# The loop starts at c["b2"] = [anchor unix, loop index, ep it was made for]
+# (ignored when ep changed), else at ep/epoch with index 0.
+# app.js (cbPre/cbBk/cbPZ/U/se) implements exactly the same rules.
+FIT_TOL = 5
+FILL_MIN = 120
+FILL_BACK = (3, 8, 400)  # reruns from 8-400 programs back, else 3-7 back
+CUT_MAX = 1800
+
+
+def b2b_pre(g, seq):
+    p = [0]
+    for idx in seq:
+        p.append(p[-1] + max(1, g[idx][2] or 0))
+    return p
+
+
+def _merge(iv):
+    iv.sort()
+    out = []
+    for s, e in iv:
+        if out and s <= out[-1][1] + 0.5:
+            if e > out[-1][1]:
+                out[-1][1] = e
+        else:
+            out.append([s, e])
+    return out
+
+
+def b2b_blocks(gen, lo, hi):
+    """ch -> merged [start, end] scheduled blocks overlapping [lo, hi]."""
+    m = {}
+    for o in gen.ov:
+        if o.get("ticker") or o.get("rb") == "" or o["end"] <= lo or o["start"] >= hi:
+            continue
+        m.setdefault(o.get("ch"), []).append([o["start"], o["end"]])
+    if gen.wk:
+        d0 = et_date(lo) - dt.timedelta(days=1)
+        nd = (et_date(hi) - d0).days + 2
+        for e in gen.wk:
+            ay, am, ad = (int(x) for x in e["anchor"].split("-"))
+            a_ms = _utc(ay, am - 1, ad)
+            hh, mm = (int(x) for x in e["time"].split(":"))
+            for k in range(nd):
+                day = d0 + dt.timedelta(days=k)
+                if (day.weekday() + 1) % 7 != e.get("dow"):
+                    continue
+                n = round((_utc(day.year, day.month - 1, day.day) - a_ms) / 86400)
+                if n < 0:
+                    continue
+                r = n // 7
+                st = Y(day.year, day.month - 1, day.day, hh, mm)
+                if e.get("live"):
+                    en = st + e["live"]["dur"]
+                elif e.get("block"):
+                    f = st
+                    for vid in gen.z(e, r):
+                        i = gen.y.get(vid)
+                        if i is None:
+                            continue
+                        f = min(f + gen.g[i][2], st + e["block"])
+                    en = f
+                else:
+                    rot = e["rot"]
+                    d = rot[r % len(rot)]
+                    i = gen.y.get(d["pool"][(r // len(rot)) % len(d["pool"])])
+                    if i is None:
+                        continue
+                    en = st + gen.g[i][2]
+                if en > st and en > lo and st < hi:
+                    m.setdefault(e["ch"], []).append([st, en])
+    return {k: _merge(v) for k, v in m.items()}
+
+
+class B2BChannel:
+    def __init__(self, g, c, epoch, blocks):
+        self.g, self.seq = g, c["seq"]
+        self.pre = pre = b2b_pre(g, self.seq)
+        self.T = T = pre[-1]
+        L = len(self.seq)
+        b2, ep = c.get("b2"), c.get("ep") or 0
+        if isinstance(b2, list) and len(b2) >= 3 and b2[2] == ep and 0 <= b2[1] < L:
+            A, k0 = b2[0], int(b2[1])
+        else:
+            A, k0 = c.get("ep") or epoch, 0
+        self.A, self.v0 = A, pre[k0]
+        P, tE, vE = [], A, pre[k0]
+        for S, E in blocks:
+            if E <= A:
+                continue
+            S = max(S, A, tE)
+            if E <= S:
+                continue
+            v = vE + (S - tE)
+            n = v % T
+            k = self.find(n)
+            off, rem = n - pre[k], pre[k + 1] - n
+            a, fl = S, []
+            if off < 0.5:
+                vf = v - off
+            elif rem <= FIT_TOL:
+                vf = v + rem
+            else:
+                a = max(S - off, tE)
+                fl = self.fill(k, a, S)
+                if S - (fl[-1][2] if fl else a) > CUT_MAX:
+                    a, fl, vf = S, [], v
+                else:
+                    vf = v - off
+            P.append({"a": a, "s": S, "e": E, "vf": vf, "k": k, "fl": fl})
+            tE, vE = E, vf
+        self.P = P
+        self.As = [p["a"] for p in P]
+
+    def find(self, n):
+        pre, lo, hi = self.pre, 0, len(self.seq) - 1
+        while lo < hi:
+            md = (lo + hi + 1) >> 1
+            if pre[md] <= n:
+                lo = md
+            else:
+                hi = md - 1
+        return lo
+
+    def sh(self, k):
+        s = self.g[self.seq[k]][4]
+        return s if isinstance(s, int) and s >= 0 else -1
+
+    def fill(self, k, a, S):
+        L, pre, out, t, used = len(self.seq), self.pre, [], a, {k}
+        ps, ns = self.sh((k - 1) % L), self.sh(k)
+        while S - t >= FILL_MIN:
+            rem, pick, best = S - t, None, 0
+            J = min(FILL_BACK[2], L - 1)
+            for j0, j1 in ((FILL_BACK[1], J), (FILL_BACK[0], min(FILL_BACK[1] - 1, J))):
+                for j in range(j0, j1 + 1):
+                    kk = (k - j) % L
+                    d = pre[kk + 1] - pre[kk]
+                    if kk in used or d > rem or d <= best:
+                        continue
+                    s = self.sh(kk)
+                    if s >= 0 and (s == ps or s == ns):
+                        continue
+                    pick, best = kk, d
+                if pick is not None:
+                    break
+            if pick is None:
+                break
+            d = pre[pick + 1] - pre[pick]
+            out.append((pick, t, t + d))
+            used.add(pick)
+            ps = self.sh(pick)
+            t += d
+        return out
+
+    def item(self, k, s, e):
+        i = self.seq[k]
+        return {"k": k, "i": i, "start": s, "end": min(s + self.g[i][2], e), "sl": e}
+
+    def prog(self, v, t, cap):
+        n = v % self.T
+        k = self.find(n)
+        s = t - (n - self.pre[k])
+        sl = s + (self.pre[k + 1] - self.pre[k])
+        return self.item(k, s, min(sl, cap))
+
+    def at(self, t):
+        """What the loop shows at t: {k,i,start,end,sl}; gp=1 inside a leftover gap
+        (the program before it, with sl = gap end), fm=1 inside a scheduled block."""
+        import bisect
+        P = self.P
+        x = bisect.bisect_right(self.As, t) - 1
+        inf = float("inf")
+        if x < 0:
+            return self.prog(self.v0 + (t - self.A), t, P[0]["a"] if P else inf)
+        p = P[x]
+        if t < p["s"]:
+            for f in p["fl"]:
+                if f[1] <= t < f[2]:
+                    return self.item(*f)
+            if p["fl"]:
+                r = self.item(*p["fl"][-1])
+            else:
+                L = len(self.seq)
+                pk = (p["k"] - 1) % L
+                r = self.item(pk, p["a"] - (self.pre[pk + 1] - self.pre[pk]), p["a"])
+            r["sl"], r["gp"] = p["s"], 1
+            return r
+        if t < p["e"]:
+            r = self.prog(p["vf"] + (t - p["s"]), t, p["e"])
+            r["fm"] = 1
+            return r
+        return self.prog(p["vf"] + (t - p["e"]), t, P[x + 1]["a"] if x + 1 < len(P) else inf)
+
+    def shift_ep(self, t):
+        """Plain-loop ep valid for the free stretch after the last block ending <= t."""
+        v, e = self.v0, self.A
+        for p in self.P:
+            if p["e"] <= t:
+                v, e = p["vf"], p["e"]
+        return e - v
+
+
 class Gen:
     def __init__(self, now, days):
         self.now = int(now)
@@ -85,6 +300,12 @@ class Gen:
         self.ov = self.live.get("ov", []) or []
         self.wk = self.live.get("wk", []) or []
         self.zc = {}
+
+    def _anchor(self, c):
+        b2, ep = c.get("b2"), c.get("ep") or 0
+        if isinstance(b2, list) and len(b2) >= 3 and b2[2] == ep:
+            return b2[0]
+        return c.get("ep") or self.epoch
 
     def dur(self, vid):
         i = self.y.get(vid)
@@ -309,6 +530,7 @@ class Gen:
         os.makedirs(os.path.join(OUT, "od"), exist_ok=True)
         lo, hi = self.now - 6 * 3600, self.now + self.days * 86400
         wk = self.wk_all()
+        bb = b2b_blocks(self, min([self._anchor(c) for c in self.live["ch"] if c.get("seq")] or [lo]), hi + 86400)
         by_ch = {}
         for o in self.ov + wk:  # J(): f.ov concat $()
             by_ch.setdefault(o.get("ch"), []).append(o)
@@ -339,15 +561,33 @@ class Gen:
                 ov = self.resolve(rows_in, lo, hi)
                 if c.get("seq"):
                     seq = c["seq"]
-                    p = self.pre(seq)
+                    S = B2BChannel(self.g, c, self.epoch, bb.get(cid, []))
+                    p = S.pre
                     items, st = [], []
                     for k_, idx in enumerate(seq):
                         v = self.g[idx]
-                        slot = p[k_ + 1] - p[k_]
                         so = self.vso.get(v[0], 0) if v[0].startswith("https:") else 0
-                        items.append([v[0], v[1], min(v[2], slot), so])
+                        items.append([v[0], v[1], v[2], so])
                         st.append(p[k_])
-                    loop = {"items": items, "st": st, "T": p[-1], "ep": c.get("ep") or self.epoch}
+                    # back to back: the plain loop (one ep) is right after the last
+                    # scheduled block in the window; before that, every loop program
+                    # is written out as a row (below the ov rows, which win)
+                    loop = {"items": items, "st": st, "T": p[-1], "ep": round(S.shift_ep(hi), 3)}
+                    last = max([q["e"] for q in S.P if q["a"] < hi and q["e"] > lo] or [0])
+                    if last:
+                        seq_rows, t = [], lo
+                        while t < min(hi, last) and len(seq_rows) < 6000:
+                            r = S.at(t)
+                            v = self.g[r["i"]]
+                            src = v[0]
+                            kind = "yt" if YT_RE.match(src) else ("hls" if re.search(r"\.m3u8(\?|$)", src, re.I) else "mp4")
+                            so = self.vso.get(src, 0) if src.startswith("https:") else 0
+                            if r["end"] - r["start"] >= 1:
+                                seq_rows.append({"start": r["start"], "end": r["end"], "kind": kind, "src": src, "title": v[1], "so": so})
+                            if r.get("gp") and r["sl"] - r["end"] >= 1:
+                                seq_rows.append({"start": r["end"], "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0})
+                            t = max(r["sl"], t) + 0.01
+                        ov = self.resolve(rows_in + seq_rows, lo, hi)
                 else:  # movienight: no loop, slate between premieres
                     loop = {"items": [["", c.get("name", ""), 0, 0]], "st": [0], "T": 86400, "ep": self.epoch}
                 playable = any(not YT_RE.match(i[0]) and i[0] for i in loop["items"]) or \
