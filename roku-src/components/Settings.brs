@@ -1,0 +1,289 @@
+' Cable Roku 3.0 Settings (web #settings): the same list, labels and values as the web app's TV settings.
+' Each row opens an option sheet; changes save to the current profile (theme, captions...) or the device.
+
+function setItems() as Object
+    s = m.pset
+    hid = m.pd.hide.count()
+    pcv = "Off"
+    if cbTrue(m.devset.pc) then pcv = "On"
+    l = []
+    l.push({k: "theme", l: "Theme / Cable Era", v: m.T.label})
+    l.push({k: "logo", l: "Logo", v: logoLabel()})
+    l.push({k: "local", l: "Local Smart Dial", v: localLabel() + " " + Chr(183) + " " + localChannels().count().toStr() + " stations"})
+    l.push({k: "pip", l: "Picture-in-Picture (PiP)", v: "Off"})
+    l.push({k: "ticker", l: "BottomLine Ticker", v: optLabel("ticker", s.ticker)})
+    l.push({k: "start", l: "Start Cable on", v: optLabel("start", s.start)})
+    l.push({k: "cc", l: "Closed captions", v: optLabel("cc", s.cc)})
+    l.push({k: "bgaudio", l: "Background Audio Mode", v: optLabel("bgaudio", s.bgaudio)})
+    l.push({k: "ambi", l: "Cinema Ambilight Glow", v: "OFF"})
+    l.push({k: "pz", l: "Picture size", v: optLabel("pz", s.pz)})
+    l.push({k: "sleep", l: "Sleep timer", v: sleepLabel()})
+    l.push({k: "rlead", l: "Reminder alert", v: optLabel("rlead", s.rlead)})
+    l.push({k: "showhid", l: "Hidden channels in the guide", v: optLabel("showhid", s.showhid) + " (" + hid.toStr() + ")"})
+    l.push({k: "pc", l: "Parental controls", v: pcv})
+    l.push({k: "ts", l: "Text size", v: optLabel("ts", s.ts)})
+    l.push({k: "hc", l: "High contrast", v: optLabel("hc", s.hc)})
+    l.push({k: "cs", l: "Caption size", v: optLabel("cs", s.cs)})
+    l.push({k: "cb", l: "Caption background", v: optLabel("cb", s.cb)})
+    l.push({k: "rm", l: "Reduce motion", v: optLabel("rm", s.rm)})
+    l.push({k: "ver", l: "Cable version", v: "3.0 " + Chr(183) + " What" + Chr(8217) + "s new"})
+    l.push({k: "prof", l: "Profiles " + Chr(183) + " Who's watching", v: pfCur().name + " " + Chr(183) + " Add more"})
+    l.push({k: "sync", l: "Sync profiles to another device", v: "Code or backup"})
+    l.push({k: "wrapped", l: "Cable Wrapped " + Chr(183) + " so far", v: perksTag("")})
+    l.push({k: "geeks", l: "Cable Geeks (stats for nerds)", v: perksTag(optLabel("geeks", b2i(m.geeksOn)))})
+    l.push({k: "report", l: "Report a playback problem", v: perksTag("")})
+    l.push({k: "ds", l: "Data Saver", v: dsLabel()})
+    l.push({k: "flip", l: "Instant channel flips", v: optLabel("flip", s.flip)})
+    l.push({k: "mvn", l: "Multiview layout", v: "2 pictures"})
+    l.push({k: "ctype", l: "Channel types", v: ctypeLabel() + " channels " + perksTag("")})
+    l.push({k: "remote", l: "Phone remote", v: "Pair"})
+    l.push({k: "account", l: "Sign in / create account", v: ""})
+    l.push({k: "app", l: "Get the App / Watch on TV", v: ""})
+    l.push({k: "donate", l: "Donate " + Chr(183) + " Cash App or Venmo", v: "$cableOfficial " + Chr(183) + " @OfficialCable"})
+    l.push({k: "clrcw", l: "Clear Continue Watching", v: ""})
+    l.push({k: "clrrec", l: "Clear recent channels", v: ""})
+    nch = 0
+    if m.CH <> invalid then nch = m.CH.count()
+    nod = "62,196"
+    if m.meta <> invalid then nod = cbNum(m.meta.n).toStr()
+    l.push({k: "about", l: "About Cable", v: nch.toStr() + " channels " + Chr(183) + " " + nod + " On Demand"})
+    return l
+end function
+
+function perksTag(v as String) as String
+    if perksOn() then return v
+    if v = "" then return Chr(183) + " Perks"
+    return v + " " + Chr(183) + " Perks"
+end function
+
+' option sets: [value, label]
+function setOpts(k as String) as Object
+    if k = "ticker" then return [["all", "On " + Chr(183) + " All"], ["tv", "On " + Chr(183) + " Live TV only"], ["off", "Off"]]
+    if k = "start" then return [["home", "Home"], ["tv", "Live TV"], ["guide", "Guide"], ["od", "On Demand"]]
+    if k = "cc" then return [[0, "Off"], [1, "On"]]
+    if k = "bgaudio" then return [[0, "OFF (Video)"], [1, "ON (Audio only)"]]
+    if k = "pz" then return [["normal", "Normal"], ["zoom", "Zoom"], ["stretch", "Stretch"]]
+    if k = "rlead" then return [[0, "When it starts"], [60, "1 minute before"], [300, "5 minutes before"]]
+    if k = "showhid" then return [["hide", "Hide"], ["show", "Show"]]
+    if k = "ts" then return [["normal", "Normal"], ["large", "Large"]]
+    if k = "hc" then return [[0, "Off"], [1, "On"]]
+    if k = "cs" then return [["small", "Small"], ["medium", "Medium"], ["large", "Large"]]
+    if k = "cb" then return [["see", "See-through"], ["solid", "Solid black"], ["none", "None"]]
+    if k = "rm" then return [["auto", "Follow device"], ["on", "On"], ["off", "Off"]]
+    if k = "ds" then return [["auto", "Auto"], ["on", "On (lower quality)"], ["off", "Off"]]
+    if k = "flip" then return [[0, "Off"], [1, "On"]]
+    if k = "geeks" then return [[0, "Off"], [1, "On"]]
+    if k = "logo" then return [["auto", "Match theme"], ["new", "Cable (Porcelain)"], ["original", "Modern (Original)"], ["rust", "Rusted Steel"]]
+    if k = "ctype" then return [["all", "All channels"], ["yt", "YouTube channels"], ["live", "Live networks"]]
+    return []
+end function
+
+function optLabel(k as String, v as Dynamic) as String
+    for each o in setOpts(k)
+        if cbStr(o[0]) = cbStr(v) then return o[1]
+    end for
+    return cbStr(v)
+end function
+
+function logoLabel() as String
+    return optLabel("logo", m.devset.logo)
+end function
+
+function dsLabel() as String
+    v = optLabel("ds", m.pset.ds)
+    if m.pset.ds = "auto"
+        if dataSaverOn() then v = v + " " + Chr(183) + " on now" else v = v + " " + Chr(183) + " off now"
+    end if
+    return v
+end function
+
+sub settingsShow()
+    g = screenGroup("settings")
+    previewStop()
+    if not cbTrue(m.stBuilt) or g.getChildCount() = 0
+        clearKids(g)
+        m.stG = g.createChild("Group")
+        m.stBuilt = true
+        m.stSel = 0
+        m.stTop = 0
+    end if
+    metaNeed("settingsMetaReady")
+    settingsRender()
+end sub
+
+sub settingsMetaReady()
+    if m.mode = "settings" then settingsRender()
+end sub
+
+sub settingsRender()
+    g = m.stG
+    if g = invalid then return
+    clearKids(g)
+    mkLbl(g, "Settings", 96, 140, 1000, 54, "h", 800, 46, tc("txt"))
+    items = setItems()
+    vis = 10
+    if m.stSel < m.stTop then m.stTop = m.stSel
+    if m.stSel >= m.stTop + vis then m.stTop = m.stSel - vis + 1
+    y = 216
+    for i = m.stTop to m.stTop + vis - 1
+        if i >= items.count() then exit for
+        it = items[i]
+        foc = (i = m.stSel and not m.navF)
+        nm = "li"
+        col = tc("li")
+        vc = tc("txt2")
+        if foc
+            nm = "liF"
+            col = tc("liF")
+            vc = tc("liV")
+        end if
+        mkSurf(g, nm, 96, y, 1353, 74)
+        mkLbl(g, it.l, 119, y, 760, 74, "b", 500, 22, col, "left", "center")
+        mkLbl(g, it.v, 880, y, 546, 74, "b", 500, 20, vc, "right", "center")
+        y = y + 84
+    end for
+    if m.stTop + vis < items.count() then mkLbl(g, Chr(9660), 752, 1050, 40, 24, "s", 400, 18, tc("mut"), "center")
+end sub
+
+sub settingsKey(k as String)
+    n = setItems().count()
+    if k = "up"
+        if m.stSel = 0
+            navFocus()
+            settingsRender()
+            return
+        end if
+        m.stSel = m.stSel - 1
+    else if k = "down"
+        if m.stSel < n - 1 then m.stSel = m.stSel + 1
+    else if k = "rw"
+        m.stSel = cbClamp(m.stSel - 10, 0, n - 1)
+    else if k = "ff"
+        m.stSel = cbClamp(m.stSel + 10, 0, n - 1)
+    else if k = "ok" or k = "right"
+        settingsOpen(setItems()[m.stSel].k)
+        return
+    else
+        return
+    end if
+    settingsRender()
+end sub
+
+function settingsBack() as Boolean
+    return false
+end function
+
+sub settingsOpen(k as String)
+    m.stKey = k
+    o = setOpts(k)
+    if o.count() > 0 and k <> "geeks" and k <> "ctype" and k <> "showhid"
+        cur = invalid
+        if k = "logo" then cur = m.devset.logo else cur = m.pset[k]
+        items = []
+        for each x in o
+            items.push({l: x[1], v: invalid, on: cbStr(x[0]) = cbStr(cur), val: x[0]})
+        end for
+        sub1 = ""
+        if k = "bgaudio" then sub1 = "Audio only covers the picture and keeps the sound going (Roku can't play in the background after Cable closes)."
+        if k = "ts" then sub1 = "Makes the text in Cable bigger."
+        if k = "hc" then sub1 = "Brighter text on darker surfaces."
+        if k = "cs" or k = "cb" then sub1 = "Applies to programs that carry captions. Your Roku's own caption settings (Settings > Accessibility) can override these."
+        modalList(setItems()[m.stSel].l, sub1, items, "set")
+        return
+    end if
+    if k = "theme"
+        themePicker()
+    else if k = "local"
+        smartDialMenu()
+    else if k = "pip" or k = "ambi" or k = "mvn"
+        notOnRoku(setItems()[m.stSel].l)
+    else if k = "sleep"
+        sleepMenu()
+    else if k = "showhid"
+        hiddenMenu()
+    else if k = "pc"
+        parentalMenu()
+    else if k = "ver"
+        modalInfo("Cable 3.0 for Roku", "New in 3.0: the same Cable as the web app, Fire TV and Google TV" + Chr(8212) + "the intro, Who" + Chr(8217) + "s watching?, the new Home, the full guide with Catch Up, On Demand menus and typed search across the whole library, every theme including Make Your Own, Record / My DVR, Pause & Rewind Live, Start Over, the BottomLine ticker, reminders, sleep timer, Cable Wrapped, Cable Geeks, Kids profiles and parental controls." + Chr(10) + Chr(10) + "Version " + m.version)
+    else if k = "prof"
+        introReopen()
+    else if k = "sync"
+        syncMenu()
+    else if k = "wrapped"
+        wrappedOpen()
+    else if k = "geeks"
+        geeksToggle()
+        settingsRender()
+    else if k = "report"
+        reportProblem()
+    else if k = "ctype"
+        ctypeMenu()
+    else if k = "remote"
+        openPair()
+    else if k = "account"
+        modalInfo("Sign in / create account", "Cable accounts live in the web app (chasebdillard-ai.github.io/cable > Settings > Sign in). Once you" + Chr(8217) + "re signed in there, open Sync profiles on your phone to get a code, then enter it here under Sync profiles to bring your profiles and favorites to this Roku.")
+    else if k = "app"
+        odGo("app", {})
+    else if k = "donate"
+        perksOpen()
+    else if k = "clrcw"
+        modalChoose("Clear Continue Watching?", "Your resume points for this profile are removed.", ["Cancel", "Clear"], "clrcw")
+    else if k = "clrrec"
+        modalChoose("Clear recent channels?", "", ["Cancel", "Clear"], "clrrec")
+    else if k = "about"
+        modalInfo("About Cable", "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "chasebdillard-ai.github.io/cable" + Chr(10) + "Contact: OfficialCable@protonmail.com")
+    end if
+end sub
+
+sub ctypeMenu()
+    if not perksOn()
+        perksNag("Channel types")
+        return
+    end if
+    items = []
+    for each x in setOpts("ctype")
+        items.push({l: x[1], on: x[0] = ctype(), val: x[0]})
+    end for
+    m.stKey = "ctype"
+    modalList("Channel types", "Show only YouTube channels or only live networks in the guide, channel surfing and Home.", items, "set")
+end sub
+
+sub settingsModalDone(action as String, choice as Integer, value as Dynamic)
+    if action = "clrcw" and choice = 1
+        m.pd.cw = {}
+        pdSave()
+        toast("Continue Watching cleared")
+    else if action = "clrrec" and choice = 1
+        m.pd.recent = []
+        pdSave()
+        toast("Recent channels cleared")
+    else if action = "set" and choice >= 0
+        k = m.stKey
+        v = value.val
+        if k = "logo"
+            m.devset.logo = v
+            devSave()
+            restyle()
+        else
+            m.pset[k] = v
+            pdSave()
+            if k = "cc"
+                ccApply()
+            else if k = "ticker"
+                tickerSync()
+            else if k = "pz"
+                zoomApply()
+            else if k = "bgaudio"
+                m.audioMode = (v = 1)
+                slateDraw()
+            else if k = "ts" or k = "hc"
+                restyle()
+            else if k = "cs" or k = "cb"
+                captionStyleApply()
+            else if k = "ctype"
+                toast("Channel types: " + ctypeLabel())
+            end if
+        end if
+    end if
+    if m.mode = "settings" then settingsRender()
+end sub

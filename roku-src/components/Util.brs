@@ -1,4 +1,4 @@
-' Cable Roku v2.1 shared helpers (pure functions, no nodes). Included by MainScene and unit-checked with the brs interpreter.
+' Cable Roku shared helpers (from 2.1) (pure functions, no nodes). Included by MainScene and unit-checked with the brs interpreter.
 
 ' ---------- Cable Perks: cyrb53("cableperks:" + norm(code)), same as perks.js ----------
 ' All math is done on non-negative LongIntegers with + - * \ only, so it does not depend on BrightScript's
@@ -321,7 +321,7 @@ end function
 
 function cbNowSec() as Double
     d = CreateObject("roDateTime")
-    return d.AsSeconds() + d.GetMilliseconds() / 1000
+    return 0# + d.AsSeconds() + d.GetMilliseconds() / 1000
 end function
 
 ' ---------- registry ----------

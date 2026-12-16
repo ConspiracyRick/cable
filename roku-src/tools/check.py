@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Static checks for the Cable Roku source (no device needed):
+"""Static checks for the Cable Roku 3.0 source (no device needed; run with `bsc` too, see build.sh):
 1. every XML parses; each component's <script uri> exists; itemComponentName / child component names are defined
 2. BrightScript blocks balance: if/end if, for/end for, while/end while, function/end function, sub/end sub
 3. every name called as name(...) in a component's scripts is defined in that component's scope or is a builtin
 4. observeField / onChange callbacks name a function in scope
+5. 3.0 assets: every theme in data/themes.json has its background and all its 9-patch surfaces, every
+   icon / emoji / avatar / font / logo the code asks for exists
 Exit code 1 on any problem."""
 import os, re, sys
 import xml.etree.ElementTree as ET
@@ -12,7 +14,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 errs = []
 
 BUILTIN_NODES = {"Scene", "Group", "Rectangle", "Label", "Poster", "Video", "Timer", "Task", "LabelList", "MarkupList",
-                 "MarkupGrid", "Font", "ContentNode", "StandardKeyboardDialog", "KeyboardDialog"}
+                 "MarkupGrid", "Font", "ContentNode", "StandardKeyboardDialog", "KeyboardDialog", "BusySpinner", "Animation",
+                 "Vector2DFieldInterpolator", "FloatFieldInterpolator", "ColorFieldInterpolator", "Audio"}
 BUILTINS = set("""createobject wait type parsejson formatjson str val int fix abs sqr rnd chr asc len left right mid instr ucase lcase
 string stri strtoi sleep getinterface box invalid tostr trim split join replace count push pop shift unshift delete keys exists
 lookup sort readasciifile writeasciifile uptime print getglobalaa observefield unobservefield observefieldscoped unobservefieldscoped
@@ -22,7 +25,9 @@ getresponsecode getfailurereason getstring retainbodyonerror enableencodings add
 fromasciistring fromhexstring tohexstring tobase64string frombase64string toasciistring getrandomuuid read write flush
 fromseconds tolocaltime gethours getminutes asseconds getmilliseconds asdatestring getvalue getversion peek issamenode
 getparent isscreenclosed show createscene setsendtoaddress connect close sethostname setport notifyreadable isreadable
-getcountrcvbuf receivestr sendstr totalseconds mark match getmessageport cdbl cint""".split())
+getcountrcvbuf receivestr sendstr totalseconds mark match getmessageport cdbl cint
+sortby append insertchild removechild boundingrect hasfield setfields getmessage fromiso8601string getdayofweek getmonth
+getdayofmonth getyear getmodeldisplayname getvideomode getrandomuuid gettostring getconnectioninfo setfocus asyncgettofile getfield""".split())
 
 def strip_comment(line):
     out, q = [], False
@@ -105,7 +110,59 @@ def check_blocks(path):
             continue
     for s in stack:
         errs.append(f"{path}:{s[1]}: unclosed {s[0]}")
+    assigned = set()
+    for raw in lines:
+        mm = re.match(r"^\s*([a-z_][a-z0-9_]*)\s*=", strip_comment(raw).lower())
+        if mm:
+            assigned.add(mm.group(1))
+    calls = {(a, n) for a, n in calls if a not in assigned}
     return defs, calls, callbacks
+
+def assets3():
+    import json
+    th = json.load(open(os.path.join(ROOT, "data", "themes.json")))
+    for tid, t in th["t"].items():
+        if not os.path.isfile(os.path.join(ROOT, "images", "bg", "bg_%s.jpg" % tid)):
+            errs.append("missing images/bg/bg_%s.jpg" % tid)
+        for nm in t["np"]:
+            if not os.path.isfile(os.path.join(ROOT, "images", "np", "%s_%s.9.png" % (tid, nm))):
+                errs.append("missing 9-patch %s_%s" % (tid, nm))
+        for fam in (t["fb"], t["fh"]):
+            if not any(f.startswith(fam + "-") for f in os.listdir(os.path.join(ROOT, "fonts"))):
+                errs.append("theme %s font %s missing" % (tid, fam))
+    for sh in ["r0", "r6", "r12", "r15", "r22", "pill", "pill32"]:
+        for f in ("", "f"):
+            if not os.path.isfile(os.path.join(ROOT, "images", "np", "g_%s%s.9.png" % (sh, f))):
+                errs.append("missing generic 9-patch g_%s%s" % (sh, f))
+    for i in range(20):
+        if not os.path.isfile(os.path.join(ROOT, "images", "emoji", "av%d.png" % i)):
+            errs.append("missing avatar av%d" % i)
+    src = ""
+    for d, _, fs in os.walk(os.path.join(ROOT, "components")):
+        for fn in fs:
+            if fn.endswith(".brs"):
+                src += open(os.path.join(d, fn), encoding="utf-8").read()
+    for m in re.finditer(r'mkIcon\([^,]+,\s*"([a-z0-9]+)",', src):
+        if not os.path.isfile(os.path.join(ROOT, "images", "icons", m.group(1) + ".png")):
+            errs.append("missing icon " + m.group(1))
+    for m in re.finditer(r'mkEmoji\([^,]+,\s*"([a-z0-9]+)",', src):
+        if not os.path.isfile(os.path.join(ROOT, "images", "emoji", m.group(1) + ".png")):
+            errs.append("missing emoji " + m.group(1))
+    for m in re.finditer(r'\["(palette|tv|popcorn|rewind|nerd|gift|party|pause|star2|tshirt|calendar|bell|lock)", "', src):
+        if not os.path.isfile(os.path.join(ROOT, "images", "emoji", m.group(1) + ".png")):
+            errs.append("missing emoji " + m.group(1))
+    for m in re.finditer(r'\["([a-z]+)", "[^"]+"\]', src):
+        nm = m.group(1)
+        if nm in ("home", "guide", "list", "last", "info", "restart", "mine", "rec", "od", "cc", "pip", "headphone", "mic", "ambi", "mixer", "game", "moon", "zoom", "cloud", "ticker", "mv", "play", "set", "phone", "live"):
+            if not os.path.isfile(os.path.join(ROOT, "images", "icons", nm + ".png")):
+                errs.append("missing remote icon " + nm)
+    m = re.search(r"m\.fontW = \{([^}]*)\}", src)
+    if m:
+        for fam, ws in re.findall(r"(\w+): \[([^\]]*)\]", m.group(1)):
+            for w in ws.split(","):
+                f = "%s-%s.ttf" % (fam, w.strip())
+                if not os.path.isfile(os.path.join(ROOT, "fonts", f)):
+                    errs.append("missing font " + f)
 
 def main():
     comps = {}
@@ -196,6 +253,7 @@ def main():
             for m in re.finditer(r'pkg:/([A-Za-z0-9_./-]+\.(?:png|jpg|ttf|brs))', txt):
                 if not os.path.isfile(os.path.join(ROOT, m.group(1))):
                     errs.append(f"{fn}: missing pkg:/{m.group(1)}")
+    assets3()
     if errs:
         print("\n".join(sorted(set(errs))))
         print(f"FAIL: {len(set(errs))} problem(s)")

@@ -1,14 +1,18 @@
-' Cable Roku v2.1 entry point: one SceneGraph scene (MainScene) drives profiles, guide, player, On Demand and Cable Perks.
+' Cable for Roku 3.0 entry point: one SceneGraph scene (MainScene) copies the Cable web app's TV experience.
 sub Main(args as Dynamic)
     screen = CreateObject("roSGScreen")
     port = CreateObject("roMessagePort")
     screen.setMessagePort(port)
     scene = screen.CreateScene("MainScene")
     screen.show()
+    scene.observeField("exitApp", port)
     while true
         msg = wait(0, port)
-        if type(msg) = "roSGScreenEvent"
+        t = type(msg)
+        if t = "roSGScreenEvent"
             if msg.isScreenClosed() then return
+        else if t = "roSGNodeEvent"
+            if msg.getField() = "exitApp" and msg.getData() = true then return
         end if
     end while
 end sub

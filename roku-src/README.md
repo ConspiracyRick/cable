@@ -1,11 +1,32 @@
-# Cable for Roku 2.1 (SceneGraph)
+# Cable for Roku 3.0 (source)
 
-Source for `roku-app/cable-roku-2.1.zip` (also `roku-app/cable-roku.zip`). Sideload the zip at http://<roku-ip> (Developer Mode).
+A SceneGraph copy of the Cable web app's TV experience (Fire TV / Google TV / phone): the logo intro,
+"Who's watching?" profiles, the top bar, Home (hero + live preview + rows), the Guide (chips, half-hour grid,
+Catch Up), Live TV (banner, bug, number entry, OK remote panel, Channels list), On Demand (the web's menu tree)
+with typed search across the whole catalog, My Stuff, Settings, Donors / Cable Perks and every theme.
 
-- Feeds: `feed_base` in `manifest` (https://chasebdillard-ai.github.io/cable/roku/v2/): `guide.json`, `ch/<id>.json`, `od/index.json`, `od/<f>`.
-- Perks list: `perks_url` (perks.json), same cyrb53 check as perks.js (`components/Util.brs`, verified against the JS).
-- Profile import: sync.js code relay (ntfy.sh, AES-256-GCM read as CTR) in `components/SyncTask.brs`.
-- `tools/check.py`: XML parse + BrightScript block balance + script uris + undefined calls/callbacks.
-- `tools/make_assets.py [logo.png]`: header logo, splash and icons (default logo: ../cable-logo-modern.png).
-- `tools/build.sh`: check, then zip (files at the zip root) into ../roku-app/.
-- Fonts: Nunito (SIL OFL, fonts/OFL-Nunito.txt), static 500/800 instances of the repo's variable woff2.
+Every screen is drawn in code at 1920x1080 from measurements of the web app (positions, sizes, font sizes,
+colors). Theme surfaces are 9-patches captured from the web app (images/np/<theme>_<surface>.9.png);
+theme colors and fonts are in data/themes.json. Make Your Own tints the generic g_*.9.png shapes
+(tools/make_g9.py).
+
+Feeds: roku/v2 (guide.json, ch/<id>.json) and roku/v2/od3 (menus, catalog chunks, search text, Home rows,
+Starting Soon), built by scripts/build_roku.py + scripts/build_roku_v3.py. 2.1 reads the same feeds.
+
+Build: `BSC="npx bsc" sh tools/build.sh` (static checks + BrighterScript compile + zip to roku-app/).
+
+| file | what |
+|---|---|
+| components/MainScene.* | boot, screens, the one Video, key routing, toasts, fetch helpers |
+| UI.brs | drawing kit: fonts, theme colors, 9-patch surfaces, buttons, bars |
+| Util.brs / Util3.brs | schedule math (port of app.js), Eastern time, formatting, Perks hash, PIN hash |
+| Store.brs | registry: profiles, per-profile settings / favorites / DVR / reminders / Wrapped, 2.1 import |
+| Data.brs | lineup, channel feeds cache, catalog chunks, meta, menus |
+| Modal.brs | dialogs, option sheets, on-screen keyboard, PIN pad, custom panels |
+| Intro.brs | logo intro, Who's watching?, Manage / Edit profile, Kids PIN, Welcome back |
+| Nav.brs | top bar |
+| Home.brs, Guide.brs, Live.brs, Vod.brs, OnDemand.brs, Search.brs, Mine.brs, Settings.brs | screens |
+| Perks.brs | Cable Perks codes, Donors panel, own channels, voting, theme picker, Make Your Own |
+| Features.brs | reminders, DVR, series recordings, Catch Up, sleep timer, ticker, captions, Geeks, Wrapped, parental controls, Smart Dial, sync |
+| SearchTask.* | catalog search off the render thread |
+| FeedTask / LaunchTask / RemoteTask / SyncTask | fetcher, YouTube hand-off, phone remote, profile sync |

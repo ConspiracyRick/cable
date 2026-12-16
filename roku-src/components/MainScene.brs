@@ -1,137 +1,235 @@
-' Cable Roku v2.1 main scene: screens, dialogs, keyboard, clock and key routing.
-' Feature code lives in Profiles.brs, Guide.brs, Player.brs, OnDemand.brs, Perks.brs and Remote.brs (same scope).
+' Cable for Roku 3.0 main scene: boot, screens, the shared picture, key routing, clock, toasts.
 sub init()
     info = CreateObject("roAppInfo")
     m.base = info.GetValue("feed_base")
     if m.base = "" then m.base = "https://chasebdillard-ai.github.io/cable/roku/v2/"
     if Right(m.base, 1) <> "/" then m.base = m.base + "/"
+    m.site = "https://chasebdillard-ai.github.io/cable/"
     m.perksUrl = info.GetValue("perks_url")
-    if m.perksUrl = "" then m.perksUrl = "https://chasebdillard-ai.github.io/cable/perks.json"
+    if m.perksUrl = "" then m.perksUrl = m.site + "perks.json"
     m.version = info.GetVersion()
     m.top.backgroundColor = "0x050A1FFF"
     m.top.backgroundURI = ""
 
-    m.screens = {}
-    for each s in ["profileScreen", "homeScreen", "guideScreen", "odScreen", "epScreen", "perksScreen", "playerScreen"]
-        m.screens[s] = m.top.findNode(s)
-    end for
-    m.header = m.top.findNode("header")
-    m.screenTitle = m.top.findNode("screenTitle")
-    m.clock = m.top.findNode("clock")
-    m.who = m.top.findNode("who")
-    m.busy = m.top.findNode("busy")
-    m.dialog = m.top.findNode("dialog")
-    m.dialog.observeField("closed", "onDialogClosed")
-    m.dlgAction = ""
-    m.cur = ""
-    m.favMode = false
-    m.guideWant = false
-    m.guideObs = false
-    m.odObs = false
-    m.playMode = ""
-    m.playCh = invalid
-    m.slateKind = ""
+    m.bg = m.top.findNode("bg")
+    m.vlayer = m.top.findNode("vlayer")
+    m.vblack = m.top.findNode("vblack")
+    m.video = m.top.findNode("video")
+    m.vover = m.top.findNode("vover")
+    m.scrRoot = m.top.findNode("screens")
+    m.ovl = m.top.findNode("overlays")
+    m.modRoot = m.top.findNode("modals")
+    m.toastRoot = m.top.findNode("toasts")
     m.tasks = {}
+    m.scr = {}
+    m.mode = "boot"
+    m.prevModes = []
+    m.navF = false
+    m.modals = []
 
-    for each id in ["profList", "homeList", "epList", "perksList"]
-        styleList(m.top.findNode(id))
-    end for
+    uiInit()
+    storeInit()
+    themeSet(m.pset.theme)
+    applyBg()
 
     m.tick = CreateObject("roSGNode", "Timer")
-    m.tick.duration = 15
+    m.tick.duration = 5
     m.tick.repeat = true
     m.tick.observeField("fire", "onTick")
     m.tick.control = "start"
-    onTick()
 
+    videoInit()
+    featuresInit()
     perksInit()
     startRemote()
-    profilesInit()
+    dataInit()
+    m.top.setFocus(true)
+    introStart()
 end sub
 
-sub styleList(l as Object)
-    l.color = "0xC3CBE2FF"
-    l.focusedColor = "0xFFFFFFFF"
-    l.focusBitmapBlendColor = "0x3D8BFFFF"
-    l.font = mkFont(34, false)
-    l.focusedFont = mkFont(34, true)
+sub applyBg()
+    m.bg.uri = "pkg:/images/bg/bg_" + m.T.id + ".jpg"
+    m.top.backgroundColor = tc("bg")
+    if cbTrue(m.T.gen)
+        m.bg.uri = ""
+        m.top.backgroundColor = m.T.cv.bg
+    end if
 end sub
 
-function mkFont(size as Integer, bold as Boolean) as Object
-    f = CreateObject("roSGNode", "Font")
-    if bold then f.uri = "pkg:/fonts/nunito-bold.ttf" else f.uri = "pkg:/fonts/nunito.ttf"
-    f.size = size
-    return f
-end function
-
-function listContent(items as Object) as Object
-    c = CreateObject("roSGNode", "ContentNode")
-    for each t in items
-        n = c.createChild("ContentNode")
-        n.title = t
-    end for
-    return c
-end function
+' rebuild every screen in the new theme (theme / logo / text size changes)
+sub restyle()
+    applyBg()
+    clearKids(m.scrRoot)
+    m.scr = {}
+    m.fontCache = {}
+    navDestroy()
+    liveDestroyOverlays()
+    md = m.mode
+    if md = "tv" or md = "vod"
+        ' overlays rebuild themselves when shown
+    else if md <> "boot" and md <> "intro"
+        m.mode = ""
+        go(md)
+    end if
+end sub
 
 ' ---------- screens ----------
-sub showScreen(name as String)
-    for each k in m.screens
-        m.screens[k].visible = (k = name)
+' modes: home | tv | guide | od | mine | search | perks (Donors modal over the last screen) | settings | vod
+sub go(md as String, opt = invalid as Dynamic)
+    if m.mode <> md and m.mode <> "" and m.mode <> "boot" and m.mode <> "intro"
+        m.prevModes.push(m.mode)
+        if m.prevModes.count() > 12 then m.prevModes.Shift()
+    end if
+    leaving = m.mode
+    if leaving = "tv" and md <> "tv" then liveHideOverlays()
+    if leaving = "vod" and md <> "vod" then vodLeave()
+    m.mode = md
+    for each k in m.scr
+        m.scr[k].visible = (k = md)
     end for
-    m.cur = name
-    m.header.visible = (name <> "playerScreen")
-    titles = {profileScreen: "", homeScreen: "", guideScreen: "Live Guide", odScreen: "On Demand", epScreen: "On Demand", perksScreen: "Cable Perks"}
-    if titles[name] <> invalid then m.screenTitle.text = titles[name]
-    if m.favMode and name = "guideScreen" then m.screenTitle.text = "Favorites"
-    focusCurrent()
+    navSet(md)
+    if md = "home"
+        homeShow()
+    else if md = "guide"
+        guideShow()
+    else if md = "od"
+        odShow(opt)
+    else if md = "mine"
+        mineShow(opt)
+    else if md = "search"
+        searchShow(opt)
+    else if md = "settings"
+        settingsShow()
+    else if md = "tv"
+        liveShow()
+    else if md = "vod"
+        vodShow()
+    end if
+    tickerSync()
+    remoteInfo(remoteState())
 end sub
 
-sub focusCurrent()
-    if m.dialog.visible
-        m.dialog.setFocus(true)
+function screenGroup(name as String) as Object
+    g = m.scr[name]
+    if g = invalid
+        g = m.scrRoot.createChild("Group")
+        m.scr[name] = g
+    end if
+    cbTrue(g.visible)
+    return g
+end function
+
+' web Fa(): back to the previous screen (Home when there is none)
+sub goBack()
+    while m.prevModes.count() > 0
+        p = m.prevModes.Pop()
+        if p <> m.mode and p <> "vod"
+            m.mode = m.mode
+            cur = m.mode
+            go(p)
+            if m.prevModes.count() > 0 and m.prevModes[m.prevModes.count() - 1] = cur then m.prevModes.Pop()
+            return
+        end if
+    end while
+    if m.mode <> "home" then go("home")
+end sub
+
+' ---------- the one picture ----------
+sub videoInit()
+    m.video.observeField("state", "onVideoState")
+    m.video.observeField("position", "onVideoPos")
+    m.video.notificationInterval = 1
+    m.audio = m.top.createChild("Audio")
+    m.audio.observeField("state", "onAudioState")
+    m.slot = "none"
+end sub
+
+' slot: full | home | guide | od | none (x, y, w, h like the web's .pvslot boxes)
+sub placeVideo(slot as String)
+    m.slot = slot
+    r = invalid
+    if slot = "full"
+        r = [0, 0, 1920, 1080]
+    else if slot = "home"
+        r = [925, 170, 899, 505]
+    else if slot = "guide"
+        r = [1352, 125, 472, 266]
+    else if slot = "od"
+        r = [973, 186, 851, 478]
+    end if
+    if r = invalid
+        m.vlayer.visible = false
         return
     end if
-    if m.cur = "profileScreen"
-        m.top.findNode("profList").setFocus(true)
-    else if m.cur = "homeScreen"
-        m.top.findNode("homeList").setFocus(true)
-    else if m.cur = "guideScreen"
-        m.top.findNode("guideList").setFocus(true)
-    else if m.cur = "odScreen"
-        m.top.findNode("odGrid").setFocus(true)
-    else if m.cur = "epScreen"
-        m.top.findNode("epList").setFocus(true)
-    else if m.cur = "perksScreen"
-        m.top.findNode("perksList").setFocus(true)
-    else if m.cur = "playerScreen"
-        m.top.findNode("video").setFocus(true)
-    end if
+    cbTrue(m.vlayer.visible)
+    m.vlayer.translation = [r[0], r[1]]
+    m.video.width = r[2]
+    m.video.height = r[3]
+    m.vblack.width = r[2]
+    m.vblack.height = r[3]
+    m.vblack.visible = true
+    m.video.visible = true
+    pvLayout(r[2], r[3], slot = "full")
+    zoomApply()
 end sub
 
-sub setBusy(t as String)
-    m.busy.text = t
-    m.busy.visible = (t <> "")
-end sub
-
+' ---------- clock / ticks ----------
 sub onTick()
-    m.clock.text = cbClock(cbNowSec())
-    updateWho()
-    if m.cur = "guideScreen" then guideRefreshVisible()
-    if m.cur = "playerScreen" then playerTick()
+    now = cbNowSec()
+    navClock(now)
+    if m.mode = "guide" then guideTick(now)
+    if m.mode = "home" then homeTick(now)
+    if m.mode = "tv" then liveTick(now)
+    if m.mode = "od" then odTick(now)
+    if m.mode = "vod" then vodTick(now)
+    featuresTick(now)
 end sub
 
-sub updateWho()
-    parts = []
-    if m.profile <> invalid then parts.push(m.profile.name)
-    parts.push(perksLabel())
-    m.who.text = parts.join("   " + Chr(183) + "   ")
+' ---------- toast (web #toast) ----------
+sub toast(msg as String, ms = 2600 as Integer)
+    if m.toastG = invalid
+        m.toastG = m.toastRoot.createChild("Group")
+        m.toastBg = mkSurf(m.toastG, "chip", 0, 0, 100, 52)
+        m.toastL = mkLbl(m.toastG, "", 0, 0, 0, 52, "b", 600, 22, tc("txt"), "center", "center")
+        m.toastT = CreateObject("roSGNode", "Timer")
+        m.toastT.observeField("fire", "toastHide")
+    end if
+    w = textW(msg, "b", 600, 22) + 56
+    if w > 1500 then w = 1500
+    x = (1920 - w) / 2
+    setSurf(m.toastBg, "chip", x, 82, w, 52)
+    m.toastL.translation = [x, 82]
+    m.toastL.width = w
+    m.toastL.font = fnt("b", 600, 22)
+    m.toastL.color = tc("txt")
+    m.toastL.text = msg
+    m.toastG.visible = true
+    m.toastT.control = "stop"
+    m.toastT.duration = ms / 1000
+    m.toastT.control = "start"
 end sub
 
-' ---------- JSON fetch ----------
-sub fetchJson(url as String, tag as String, cb as String)
+sub toastHide()
+    if m.toastG <> invalid then m.toastG.visible = false
+end sub
+
+' ---------- JSON / text fetch ----------
+sub fetchJson(url as String, tag as String, cb as String, nocache = false as Boolean)
     t = CreateObject("roSGNode", "FeedTask")
     t.url = url
     t.tag = tag
+    t.nocache = nocache
+    t.observeField("done", cb)
+    m.tasks[tag] = t
+    t.control = "run"
+end sub
+
+sub fetchText(url as String, tag as String, cb as String)
+    t = CreateObject("roSGNode", "FeedTask")
+    t.url = url
+    t.tag = tag
+    t.raw = true
+    t.nocache = true
     t.observeField("done", cb)
     m.tasks[tag] = t
     t.control = "run"
@@ -143,208 +241,120 @@ function takeTask(ev as Object) as Object
     return t
 end function
 
-' ---------- dialogs ----------
-sub showDialog(title as String, message as String, buttons as Object, action as String)
-    m.dlgAction = action
-    m.dialog.title = title
-    m.dialog.message = message
-    m.dialog.buttons = buttons
-    m.dialog.visible = true
-    m.dialog.setFocus(true)
-end sub
-
-sub onDialogClosed()
-    m.dialog.visible = false
-    a = m.dlgAction
-    c = m.dialog.choice
-    m.dlgAction = ""
-    if a = "pair" then endPair()
-    if a = "retryGuide" and c = 0
-        loadGuide()
-        return
-    end if
-    if Left(a, 6) = "player" then playerDialog(a, c)
-    if Left(a, 4) = "prof" then profileDialog(a, c)
-    if Left(a, 4) = "opts" then optionsDialog(a, c)
-    if a = "perksClear" and c = 0 then perksClear()
-    focusCurrent()
-end sub
-
-' Roku keyboard (StandardKeyboardDialog on Roku OS 10+, KeyboardDialog before that)
-sub showKeyboard(title as String, message as String, initial as String, action as String)
-    m.kbAction = action
-    kd = CreateObject("roSGNode", "StandardKeyboardDialog")
-    if kd <> invalid
-        kd.title = title
-        kd.message = [message]
-        kd.buttons = ["OK", "Cancel"]
-        kd.text = initial
-        m.kbStd = true
-    else
-        kd = CreateObject("roSGNode", "KeyboardDialog")
-        kd.title = title
-        kd.message = message
-        kd.buttons = ["OK", "Cancel"]
-        kd.text = initial
-        m.kbStd = false
-    end if
-    kd.observeField("buttonSelected", "onKeyboardButton")
-    kd.observeField("wasClosed", "onKeyboardClosed")
-    m.kb = kd
-    m.top.dialog = kd
-end sub
-
-sub onKeyboardClosed()
-    m.kb = invalid
-    focusCurrent()
-end sub
-
-sub onKeyboardButton()
-    kd = m.kb
-    if kd = invalid then return
-    ok = (kd.buttonSelected = 0)
-    txt = kd.text
-    kd.close = true
-    m.kb = invalid
-    a = m.kbAction
-    m.kbAction = ""
-    if ok and txt <> invalid then txt = txt.Trim() else txt = ""
-    if not ok then txt = ""
-    if a = "addProfile" then profileAddNamed(txt)
-    if a = "renameProfile" then profileRenamed(txt)
-    if a = "importCode" then profileImportCode(txt)
-    if a = "perksCode" then perksEnter(txt)
-    focusCurrent()
-end sub
-
-' ---------- home menu ----------
-sub showHome()
-    m.favMode = false
-    l = m.top.findNode("homeList")
-    m.homeItems = ["Live Guide", "Favorites", "On Demand", "Cable Perks", "Switch Profile", "Phone Remote"]
-    if l.content = invalid
-        l.content = listContent(m.homeItems)
-        l.observeField("itemSelected", "onHomeSelected")
-        l.observeField("itemFocused", "onHomeFocused")
-    end if
-    showScreen("homeScreen")
-    if m.profile <> invalid then m.screenTitle.text = "Hi, " + m.profile.name
-    onHomeFocused()
-end sub
-
-sub onHomeFocused()
-    i = m.top.findNode("homeList").itemFocused
-    head = ""
-    body = ""
-    if i = 0
-        head = "Live Guide"
-        body = "Every Cable channel, on now and up next. Shows start on the schedule, just like real TV." + Chr(10) + Chr(10)
-        if m.prefs <> invalid and m.prefs.last <> invalid then body = body + "Last watched: channel " + cbStr(m.prefs.last) + "."
-    else if i = 1
-        head = "Favorites"
-        n = 0
-        if m.prefs <> invalid and m.prefs.fav <> invalid then n = m.prefs.fav.count()
-        body = "Just your channels (" + n.toStr() + " saved). Add one from the guide or while watching: press * and pick Add to Favorites."
-    else if i = 2
-        head = "On Demand"
-        body = "Full shows and movies, from the first episode. Pick a show, then an episode."
-    else if i = 3
-        head = "Cable Perks"
-        body = perksLabel() + Chr(10) + Chr(10) + "Enter your Cable Perks code to unlock Members-Only channels like Movie Night on this Roku."
-    else if i = 4
-        head = "Switch Profile"
-        body = "Change who's watching, add a profile, or import your profiles from the Cable app on your phone."
-    else if i = 5
-        head = "Phone Remote"
-        body = "Use your phone as a remote for Cable on this Roku. You can also press * anywhere."
-    end if
-    m.top.findNode("homeHead").text = head
-    m.top.findNode("homeBody").text = body
-end sub
-
-sub onHomeSelected()
-    i = m.top.findNode("homeList").itemSelected
-    if i = 0
-        m.favMode = false
-        openGuide()
-    else if i = 1
-        m.favMode = true
-        openGuide()
-    else if i = 2
-        openOnDemand()
-    else if i = 3
-        openPerks()
-    else if i = 4
-        openProfiles()
-    else if i = 5
-        openPair()
-    end if
-end sub
-
-' * menu: favorites, phone remote, profile
-sub openOptions(ctx as String)
-    ch = invalid
-    if ctx = "guide" then ch = guideFocusedChannel()
-    if ctx = "player" then ch = m.playCh
-    m.optCh = ch
-    btns = []
-    if ch <> invalid
-        if isFav(ch.id) then btns.push("Remove Favorite") else btns.push("Add to Favorites")
-    end if
-    btns.push("Phone Remote")
-    btns.push("Close")
-    m.optBtns = btns
-    t = "Options"
-    msg = "Pair your phone as a remote, or change favorites."
-    if ch <> invalid
-        t = cbStr(ch.n) + "  " + ch.name
-        msg = "Favorites are saved for " + m.profile.name + "."
-    end if
-    showDialog(t, msg, btns, "opts")
-end sub
-
-sub optionsDialog(a as String, c as Integer)
-    if c < 0 or c >= m.optBtns.count() then return
-    b = m.optBtns[c]
-    if b = "Add to Favorites" or b = "Remove Favorite"
-        toggleFav(m.optCh.id)
-    else if b = "Phone Remote"
-        openPair()
-    end if
-end sub
-
 ' ---------- keys ----------
+' Roku keys -> the web app's key names (app.js $i / Yi): up down left right ok back pp ff rw last menu digits
+function mapKey(key as String) as String
+    if key = "OK" then return "ok"
+    if key = "play" then return "pp"
+    if key = "fastforward" then return "ff"
+    if key = "rewind" then return "rw"
+    if key = "replay" then return "last"
+    if key = "options" then return "menu"
+    if key = "channelUp" then return "chup"
+    if key = "channelDown" then return "chdn"
+    if key = "info" then return "info"
+    return key
+end function
+
 function onKeyEvent(key as String, press as Boolean) as Boolean
-    if not press then return false
-    if m.dialog.visible then return true
-    if m.cur = "playerScreen" then return playerKey(key)
-    if key = "options"
-        if m.cur = "profileScreen"
-            profileOptions()
-        else if m.cur = "guideScreen"
-            openOptions("guide")
-        else
-            openOptions("")
-        end if
+    if not press then return true
+    k = mapKey(key)
+    if Left(key, 4) = "Lit_"
+        ch = Mid(key, 5)
+        return typedChar(ch)
+    end if
+    if m.sleepOv <> invalid and m.sleepOv.visible
+        sleepKey(k)
         return true
     end if
-    if m.cur = "guideScreen"
-        if guideKey(key) then return true
+    if m.modals.count() > 0
+        modalKey(k)
+        return true
     end if
-    if key = "back"
-        if m.cur = "guideScreen" or m.cur = "odScreen" or m.cur = "perksScreen"
-            showHome()
-            return true
-        end if
-        if m.cur = "epScreen"
-            showScreen("odScreen")
-            return true
-        end if
-        if m.cur = "profileScreen" and m.profile <> invalid
-            showHome()
-            return true
-        end if
-        return false ' home / first profile picker: leave the channel
+    if m.mode = "intro" or m.mode = "boot"
+        introKey(k)
+        return true
     end if
+    wakeUser()
+    if m.navF
+        navKey(k)
+        return true
+    end if
+    if k = "back" and (m.mode = "home" or m.mode = "guide" or m.mode = "od" or m.mode = "mine" or m.mode = "search" or m.mode = "settings")
+        if screenBack() then return true
+        ' the web app keeps running: Back on Home asks before leaving like a TV app
+        if m.mode = "home"
+            confirmExit()
+            return true
+        end if
+        goBack()
+        return true
+    end if
+    if m.mode = "home"
+        homeKey(k)
+    else if m.mode = "guide"
+        guideKey(k)
+    else if m.mode = "od"
+        odKey(k)
+    else if m.mode = "mine"
+        mineKey(k)
+    else if m.mode = "search"
+        searchKey(k)
+    else if m.mode = "settings"
+        settingsKey(k)
+    else if m.mode = "tv"
+        liveKey(k)
+    else if m.mode = "vod"
+        vodKey(k)
+    end if
+    return true
+end function
+
+' screen-local Back (e.g. leave the guide's chip row, OD sub menu); true when handled
+function screenBack() as Boolean
+    if m.mode = "od" then return odBack()
+    if m.mode = "search" then return searchBack()
+    if m.mode = "guide" then return guideBack()
+    if m.mode = "mine" then return mineBack()
+    if m.mode = "settings" then return settingsBack()
+    if m.mode = "home" then return homeBack()
     return false
+end function
+
+' characters typed on a keyboard (Roku mobile app / phone remote): digits tune, letters search
+function typedChar(ch as String) as Boolean
+    if m.modals.count() > 0
+        modalType(ch)
+        return true
+    end if
+    if m.mode = "search"
+        searchType(ch)
+        return true
+    end if
+    a = Asc(ch)
+    if a >= 48 and a <= 57 and m.mode <> "od"
+        numEntry(ch)
+        return true
+    end if
+    if m.mode <> "intro" and m.mode <> "boot" and ((a >= 65 and a <= 90) or (a >= 97 and a <= 122))
+        go("search", {q: ch})
+        return true
+    end if
+    return true
+end function
+
+sub confirmExit()
+    modalChoose("Leave Cable?", "Your profiles, favorites and settings stay on this Roku.", ["Stay", "Leave Cable"], "exitApp")
+end sub
+
+sub onModalDone(action as String, choice as Integer, value as Dynamic)
+    if action = "exitApp" and choice = 1 then m.top.exitApp = true
+    featureModalDone(action, choice, value)
+end sub
+
+' state the phone remote shows
+function remoteState() as String
+    if m.mode = "tv" and m.playCh <> invalid then return cbStr(m.playCh.n) + " " + m.playCh.name
+    if m.mode = "vod" and m.vodItem <> invalid then return m.vodItem.t
+    return "Cable on Roku"
 end function

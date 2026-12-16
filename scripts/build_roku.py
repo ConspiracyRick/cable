@@ -282,7 +282,10 @@ class B2BChannel:
         return e - v
 
 
-class Gen:
+from build_roku_v3 import V3
+
+
+class Gen(V3):
     def __init__(self, now, days):
         self.now = int(now)
         self.days = days
@@ -495,7 +498,10 @@ class Gen:
                 rows.append([a, z, e["kind"], e["src"], e["title"], so, win])
         out = []
         for r in rows:
+            meta = ent[r[6]].get("meta")
             r = r[:6]
+            if meta is not None:
+                r.append(meta)
             r[0] = int(math.floor(r[0])); r[1] = int(math.ceil(r[1]))
             r[5] = round(r[5], 2) if isinstance(r[5], float) else r[5]
             out.append(r)
@@ -528,8 +534,9 @@ class Gen:
     def build(self):
         os.makedirs(os.path.join(OUT, "ch"), exist_ok=True)
         os.makedirs(os.path.join(OUT, "od"), exist_ok=True)
-        lo, hi = self.now - 6 * 3600, self.now + self.days * 86400
+        lo, hi = self.now - 26 * 3600, self.now + self.days * 86400
         wk = self.wk_all()
+        self.v3_init()
         bb = b2b_blocks(self, min([self._anchor(c) for c in self.live["ch"] if c.get("seq")] or [lo]), hi + 86400)
         by_ch = {}
         for o in self.ov + wk:  # J(): f.ov concat $()
@@ -537,14 +544,19 @@ class Gen:
         guide, left_out, written = [], [], set()
         for c in self.live["ch"]:
             cid = c["id"]
-            if c.get("radio"):
+            if c.get("radio") and not c.get("hls"):
                 left_out.append((c["n"], cid, "radio")); continue
             lock = 1 if c.get("perks") else 0
             hls = [u for u in (c.get("hls") or [])]
             ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": "tl" if c.get("bugpos") == "tl" else "br"}
+            ent.update(self.v3_guide(c))
             if hls:
-                ent["k"] = "hls"
+                ent["k"] = "web" if c.get("radio") else "hls"  # radio: k web keeps 2.1 away; 3.0 plays it (radio=1)
+                if c.get("radio"):
+                    ent["radio"] = 1
+                    ent["freq"] = c.get("freq", "")
                 chf = {"id": cid, "n": c["n"], "hls": hls, "loop": None, "ov": []}
+                chf.update(self.v3_epg(c, lo, hi))
             elif c.get("seq") or cid == "movienight":
                 rows_in = []
                 for o in by_ch.get(cid, []):
@@ -553,21 +565,21 @@ class Gen:
                         continue
                     rows_in.append({"start": o["start"], "end": o["end"], "kind": k[0], "src": k[1],
                                     "title": (o.get("title") or "") + ((" · " + o["ep"]) if o.get("ep") and o.get("ep") != o.get("title") and k[0] != "slate" else ""),
-                                    "so": k[2]})
+                                    "so": k[2], "meta": self.v3_ovmeta(o, c, k)})
                 if cid == "movienight":
                     for m in self.perks.get("movienight", []) or []:
                         rows_in.append({"start": m["start"], "end": m["start"] + m["dur"], "kind": "mp4",
-                                        "src": m["src"], "title": m.get("title", ""), "so": 0})
+                                        "src": m["src"], "title": m.get("title", ""), "so": 0, "meta": [m.get("title", ""), "PREMIERE · Members-Only Movie Night", "ovv", -1]})
                 ov = self.resolve(rows_in, lo, hi)
                 if c.get("seq"):
                     seq = c["seq"]
                     S = B2BChannel(self.g, c, self.epoch, bb.get(cid, []))
                     p = S.pre
-                    items, st = [], []
+                    items, st, sn = [], [], []
                     for k_, idx in enumerate(seq):
                         v = self.g[idx]
                         so = self.vso.get(v[0], 0) if v[0].startswith("https:") else 0
-                        items.append([v[0], v[1], v[2], so])
+                        items.append([v[0], v[1], v[2], so] + self.v3_item(idx, sn))
                         st.append(p[k_])
                     # back to back: the plain loop (one ep) is right after the last
                     # scheduled block in the window; before that, every loop program
@@ -583,9 +595,9 @@ class Gen:
                             kind = "yt" if YT_RE.match(src) else ("hls" if re.search(r"\.m3u8(\?|$)", src, re.I) else "mp4")
                             so = self.vso.get(src, 0) if src.startswith("https:") else 0
                             if r["end"] - r["start"] >= 1:
-                                seq_rows.append({"start": r["start"], "end": r["end"], "kind": kind, "src": src, "title": v[1], "so": so})
+                                seq_rows.append({"start": r["start"], "end": r["end"], "kind": kind, "src": src, "title": v[1], "so": so, "meta": self.v3_rowmeta(r["i"])})
                             if r.get("gp") and r["sl"] - r["end"] >= 1:
-                                seq_rows.append({"start": r["end"], "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0})
+                                seq_rows.append({"start": r["end"], "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0, "meta": ["Up Next", "", "", -1]})
                             t = max(r["sl"], t) + 0.01
                         ov = self.resolve(rows_in + seq_rows, lo, hi)
                 else:  # movienight: no loop, slate between premieres
@@ -594,12 +606,17 @@ class Gen:
                     any(r[2] in ("mp4", "hls") for r in ov)
                 ent["k"] = "seq" if playable else "yt"
                 chf = {"id": cid, "n": c["n"], "hls": [], "loop": loop, "ov": ov}
+                if c.get("seq"):
+                    chf["sn"] = sn
+                    self.v3_soon(cid, S, lo, hi)
             else:
                 ent["k"] = "web"
+                ent["web"] = c.get("web") or ""
                 left_out.append((c["n"], cid, "web (marked k:web)"))
                 guide.append(ent)
                 continue
             guide.append(ent)
+            self.v3_feeds[cid] = chf
             with open(os.path.join(OUT, "ch", cid + ".json"), "w", encoding="utf-8") as f:
                 json.dump(chf, f, separators=(",", ":"), ensure_ascii=False)
             written.add(cid + ".json")
@@ -607,9 +624,10 @@ class Gen:
             if f not in written:
                 os.remove(os.path.join(OUT, "ch", f))
         with open(os.path.join(OUT, "guide.json"), "w", encoding="utf-8") as f:
-            json.dump({"gen": self.now, "ch": [{k: e[k] for k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
+            json.dump({"gen": self.now, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
                       f, separators=(",", ":"), ensure_ascii=False)
         self.build_od()
+        self.v3_finish(guide)
         return left_out
 
     def thumb(self, vid):
