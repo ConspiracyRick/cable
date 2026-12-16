@@ -405,7 +405,7 @@ sub onSearchVoice()
         m.sQ = d.text
         searchRun()
     end if
-    cbTrue(d.close)
+    d.close = true
     m.sDlg = invalid
     if m.mode = "search" then searchRender()
 end sub

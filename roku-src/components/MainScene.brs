@@ -115,7 +115,7 @@ function screenGroup(name as String) as Object
         g = m.scrRoot.createChild("Group")
         m.scr[name] = g
     end if
-    cbTrue(g.visible)
+    g.visible = true
     return g
 end function
 
@@ -161,7 +161,7 @@ sub placeVideo(slot as String)
         m.vlayer.visible = false
         return
     end if
-    cbTrue(m.vlayer.visible)
+    m.vlayer.visible = true
     m.vlayer.translation = [r[0], r[1]]
     m.video.width = r[2]
     m.video.height = r[3]

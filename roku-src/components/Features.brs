@@ -334,7 +334,7 @@ sub sleepCheck(now as Double)
         m.sleepT.repeat = true
         m.sleepT.observeField("fire", "sleepCount")
     end if
-    cbTrue(m.sleepOv.visible)
+    m.sleepOv.visible = true
     sleepDraw()
     m.sleepT.control = "start"
 end sub

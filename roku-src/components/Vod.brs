@@ -148,7 +148,7 @@ sub vodOsd(show as Boolean)
         m.vodT.duration = 5
         m.vodT.observeField("fire", "vodOsdHide")
     end if
-    cbTrue(m.vodG.visible)
+    m.vodG.visible = true
     vodOsdDraw()
     m.vodT.control = "stop"
     if not m.vodPaused then m.vodT.control = "start"

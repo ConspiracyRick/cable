@@ -74,7 +74,7 @@ end sub
 ' a screen hands focus up to the bar
 sub navFocus()
     if m.navG = invalid then return
-    cbTrue(m.navF)
+    m.navF = true
     items = navItems()
     for i = 0 to items.count() - 1
         if items[i].k = m.navOn then m.navSel = i

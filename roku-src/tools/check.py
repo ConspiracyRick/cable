@@ -224,6 +224,15 @@ def main():
                     continue
                 if el.tag not in BUILTIN_NODES and el.tag not in info:
                     errs.append(f"{x}: unknown child node <{el.tag}>")
+    # a bare value-returning helper call as a whole statement does nothing (3.0 shipped `cbTrue(m.vlayer.visible)`
+    # where `m.vlayer.visible = true` was meant, which hid the video for good): flag them
+    for d, _, fs in os.walk(ROOT):
+        for fn in fs:
+            if fn.endswith(".brs"):
+                p2 = os.path.join(d, fn)
+                for n, line in enumerate(open(p2, encoding="utf-8"), 1):
+                    if re.match(r"^\s*(cbTrue|cbNum|cbStr|cbAlpha|cbInList)\(", line):
+                        errs.append(f"{p2}:{n}: bare '{line.strip()}' statement has no effect (meant an assignment?)")
     # source/*.brs
     for d, _, fs in os.walk(os.path.join(ROOT, "source")):
         for fn in fs:
