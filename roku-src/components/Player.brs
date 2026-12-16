@@ -32,6 +32,7 @@ sub tune(ch as Object)
     m.retries = 0
     m.hlsIdx = 0
     setLastChannel(ch.n)
+    setBug(ch)
     remoteInfo(cbStr(ch.n) + " " + ch.name)
     showScreen("playerScreen")
     if ch.lock and not perksOn()
@@ -382,4 +383,17 @@ sub onLaunchDone()
     else
         showDialog("Couldn't open YouTube", "Cable couldn't start the YouTube channel (" + t.detail + "). Make sure YouTube is installed and Control by mobile apps is enabled.", ["OK"], "")
     end if
+end sub
+
+' see-through corner bug (web #bug: white logo, 42% opacity, bottom-right; tl when bugpos is tl)
+sub setBug(ch as Dynamic)
+    bg = m.top.findNode("chBug")
+    if bg = invalid then return
+    if ch = invalid or ch.bug = invalid or ch.bug = "" or (ch.lock and not perksOn())
+        bg.visible = false
+        return
+    end if
+    if ch.bp = "tl" then bg.translation = [77, 54] else bg.translation = [1613, 950]
+    if bg.uri <> ch.bug then bg.uri = ch.bug
+    bg.visible = true
 end sub

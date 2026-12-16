@@ -80,6 +80,7 @@ sub odStart(i as Integer)
     playerSetup()
     stopVideo()
     m.playMode = "od"
+    setBug(invalid)
     m.odIdx = i
     m.odResume = 0
     m.retries = 0

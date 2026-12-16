@@ -17,7 +17,7 @@ sub onGuideLoaded(ev as Object)
     m.chById = {}
     for each c in t.obj.ch
         if type(c) = "roAssociativeArray" and cbStr(c.k) <> "web" and c.id <> invalid
-            ch = {n: c.n, id: cbStr(c.id), name: cbStr(c.name), logo: cbStr(c.logo), k: cbStr(c.k), lock: (cbNum(c.lock) = 1)}
+            ch = {n: c.n, id: cbStr(c.id), name: cbStr(c.name), logo: cbStr(c.logo), k: cbStr(c.k), lock: (cbNum(c.lock) = 1), bug: cbStr(c.bug), bp: cbStr(c.bp)}
             m.chById[ch.id] = m.channels.count()
             m.channels.push(ch)
         end if

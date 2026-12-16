@@ -92,6 +92,7 @@
     <Group id="playerScreen" visible="false">
       <Rectangle width="1920" height="1080" color="0x000000FF" />
       <Video id="video" width="1920" height="1080" enableUI="false" />
+      <Poster id="chBug" width="230" height="76" opacity="0.42" loadDisplayMode="scaleToFit" visible="false" />
       <Group id="slate" visible="false">
         <Poster width="1920" height="1080" uri="pkg:/images/slate.jpg" />
         <Poster uri="pkg:/images/logo.png" translation="[760,170]" width="400" height="150" loadDisplayMode="scaleToFit" />

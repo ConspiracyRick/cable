@@ -294,6 +294,16 @@ class Gen:
                 return SITE + "logos/" + f
         return ""
 
+    def bug(self, c):
+        cid = c["id"]
+        if c.get("hls") and not c.get("bug"):
+            return ""
+        col = cid in ("tnn", "spike", "playhousedisney", "tvguide")
+        f = cid + ".png" if col else cid + "-w.png"
+        if not os.path.exists(os.path.join(ROOT, "logos", f)):
+            return ""
+        return SITE + "logos/" + f
+
     def build(self):
         os.makedirs(os.path.join(OUT, "ch"), exist_ok=True)
         os.makedirs(os.path.join(OUT, "od"), exist_ok=True)
@@ -309,7 +319,7 @@ class Gen:
                 left_out.append((c["n"], cid, "radio")); continue
             lock = 1 if c.get("perks") else 0
             hls = [u for u in (c.get("hls") or [])]
-            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock}
+            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": "tl" if c.get("bugpos") == "tl" else "br"}
             if hls:
                 ent["k"] = "hls"
                 chf = {"id": cid, "n": c["n"], "hls": hls, "loop": None, "ov": []}
@@ -357,7 +367,7 @@ class Gen:
             if f not in written:
                 os.remove(os.path.join(OUT, "ch", f))
         with open(os.path.join(OUT, "guide.json"), "w", encoding="utf-8") as f:
-            json.dump({"gen": self.now, "ch": [{k: e[k] for k in ("n", "id", "name", "logo", "k", "lock")} for e in guide]},
+            json.dump({"gen": self.now, "ch": [{k: e[k] for k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
                       f, separators=(",", ":"), ensure_ascii=False)
         self.build_od()
         return left_out
