@@ -1,0 +1,431 @@
+#!/usr/bin/env python3
+"""Cable Roku v2 data generator.
+
+Reads live.json, catalog.json, perks.json and dead.json and writes the static
+JSON feed the Roku v2 channel reads:
+
+  roku/v2/guide.json          lineup (live.json ch order), k = hls|seq|yt|web, lock
+  roku/v2/ch/<id>.json        hls urls, the 24/7 loop (cbPre packing) and fully
+                              expanded overrides (live.json ov + wk blocks + perks
+                              movie night) for now .. now+10 days
+  roku/v2/od/index.json       On Demand shows
+  roku/v2/od/<slug>.json      [[src, kind, title, dur]] per show
+
+The schedule logic is a straight port of app.js: cbSl/cbPre/U (loop), G/Y (US
+DST), z (block packing), $ (weekly blocks incl. the per-day delay shift around
+non-VOD overrides and slot trimming) and Z/JC (first matching override wins).
+
+Usage: python3 scripts/build_roku.py [--now UNIX] [--days 10]
+"""
+import json, math, os, re, sys, time, datetime as dt
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "roku", "v2")
+SITE = "https://chasebdillard-ai.github.io/cable/"
+YT_RE = re.compile(r"^[\w-]{11}$")
+HEVC_RE = re.compile(r"hevc|x265|h\.?265", re.I)
+
+
+def load(name, default=None):
+    p = os.path.join(ROOT, name)
+    if not os.path.exists(p):
+        return default
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ---------------------------------------------------------------- DST (G/Y/X)
+def _utc(y, m0, d, h=0, mi=0):
+    # Date.UTC with a 0-based month; day overflow allowed like JS
+    yy, mm = y + m0 // 12, m0 % 12
+    base = dt.datetime(yy, mm + 1, 1, tzinfo=dt.timezone.utc)
+    return int((base + dt.timedelta(days=d - 1, hours=h, minutes=mi)).timestamp())
+
+
+def X(y, m0, n):  # n-th Sunday of month
+    dow = (dt.date(y, m0 + 1, 1).weekday() + 1) % 7  # JS getUTCDay
+    return 1 + (7 - dow) % 7 + 7 * (n - 1)
+
+
+def G(e):  # is US Eastern daylight time at unix e
+    y = dt.datetime.fromtimestamp(e, dt.timezone.utc).year
+    return _utc(y, 2, X(y, 2, 2), 7) <= e < _utc(y, 10, X(y, 10, 1), 6)
+
+
+def Y(y, m0, d, h, mi):  # ET wall clock -> unix
+    a = _utc(y, m0, d, h, mi) + 18000
+    return a - 3600 if G(a - 3600) else a
+
+
+def et_date(e):
+    t = dt.datetime.fromtimestamp(e + 3600 * (-4 if G(e) else -5), dt.timezone.utc)
+    return t.date()
+
+
+# ---------------------------------------------------------------- loop (cbPre)
+def cbSl(d):
+    return max(1, math.ceil((d - 5) / 1800)) * 1800
+
+
+class Gen:
+    def __init__(self, now, days):
+        self.now = int(now)
+        self.days = days
+        self.live = load("live.json")
+        self.cat = load("catalog.json")
+        self.perks = load("perks.json", {}) or {}
+        dead = load("dead.json", {}) or {}
+        self.dead = set(dead.get("dead", []))
+        self.g = self.cat["v"]
+        self.y = {}
+        for i, v in enumerate(self.g):
+            self.y[v[0]] = i  # last wins, like g.forEach(y[e[0]]=t)
+        self.vso = self.live.get("vso", {}) or {}
+        self.epoch = self.live["epoch"]
+        self.ov = self.live.get("ov", []) or []
+        self.wk = self.live.get("wk", []) or []
+        self.zc = {}
+
+    def dur(self, vid):
+        i = self.y.get(vid)
+        return self.g[i][2] if i is not None else 0
+
+    def pre(self, seq):
+        g = self.g
+        p, Gs, c = [0] * len(seq), 0, 0
+        for k, idx in enumerate(seq):
+            d = max(1, g[idx][2] or 0)
+            if k == 0:
+                c = d
+            elif c + d <= cbSl(c) + 5:
+                p[k] = Gs + c; c += d; continue
+            else:
+                Gs += cbSl(c); c = d
+            p[k] = Gs
+        p.append(Gs + cbSl(c))
+        return p
+
+    # -------------------------------------------------------- z() block packing
+    def z(self, e, t):
+        r = self.zc.setdefault(e["id"], {"n": -1, "ps": 0, "pp": 0, "last": None})
+        i = e["rot"][0]
+        a = i.get("pad") or []
+        pool = i["pool"]
+        if r["n"] > t:
+            r.update(n=-1, ps=0, pp=0)
+        while r["n"] < t:
+            o, s, c = [], 0, 0
+            while c < len(pool):
+                l = pool[(r["ps"] + c) % len(pool)]
+                u = self.dur(l)
+                if o and (len(o) >= e["per"] if e.get("per") else s + u > e["block"]):
+                    break
+                o.append(l); c += 1; s += u
+                if s >= e["block"]:
+                    break
+            r["ps"] += c
+            d = 0
+            while s < e["block"] and a and d < len(a):
+                f = a[(r["pp"] + d) % len(a)]
+                o.append(f); s += self.dur(f); d += 1
+            r["pp"] += d
+            r["n"] += 1
+            r["last"] = o
+        return r["last"]
+
+    # -------------------------------------------------------- $() weekly blocks
+    def wk_expand(self, center):
+        """Port of $(e): weekly blocks for ET days center-2 .. center+2."""
+        groups = []
+        for o in range(-2, 3):
+            day = center + dt.timedelta(days=o)
+            s_ms = _utc(day.year, day.month - 1, day.day)
+            c = (day.weekday() + 1) % 7
+            for e in self.wk:
+                if e.get("dow") != c:
+                    continue
+                ay, am, ad = (int(x) for x in e["anchor"].split("-"))
+                n = round((s_ms - _utc(ay, am - 1, ad)) / 86400)
+                if n < 0:
+                    continue
+                r = n // 7
+                hh, mm = (int(x) for x in e["time"].split(":"))
+                st = Y(day.year, day.month - 1, day.day, hh, mm)
+                lst = []
+                if e.get("live"):
+                    lst.append({"ch": e["ch"], "vid": "live:" + e["live"]["channel"],
+                                "ls": e["live"]["channel"], "title": e.get("title", ""),
+                                "start": st, "end": st + e["live"]["dur"]})
+                else:
+                    rot = e["rot"]
+                    d = rot[r % len(rot)]
+                    f = st
+                    if e.get("block"):
+                        vids = self.z(e, r)
+                    else:
+                        vids = [d["pool"][(r // len(rot)) % len(d["pool"])]]
+                    for vid in vids:
+                        i = self.y.get(vid)
+                        if i is None:
+                            continue
+                        a = f + self.g[i][2]
+                        if e.get("block"):
+                            a = min(a, st + e["block"])
+                        title = self.g[i][1].split(" | ")[0] if d.get("ts") else d.get("title", "")
+                        lst.append({"ch": e["ch"], "vid": vid, "title": title, "ep": self.g[i][1],
+                                    "start": f, "end": a, "vod": True})
+                        f = a
+                if lst:
+                    groups.append({"ch": e["ch"], "day": s_ms, "st": st, "live": bool(e.get("live")),
+                                   "list": lst})
+        groups.sort(key=lambda x: (x["ch"], x["st"]))
+        out, u, dl = [], {}, []
+        for e in groups:
+            key = "%s/%d" % (e["ch"], e["day"])
+            n = u.get(key, 0)
+            if e["live"]:
+                dl.append({"ch": e["ch"], "start": e["list"][0]["start"], "end": e["list"][0]["end"], "ov": 1})
+                for x in e["list"]:
+                    x["slot"] = x["start"]
+            else:
+                def shift(t):
+                    for x in e["list"]:
+                        x["start"] += t; x["end"] += t
+                shift(n)
+                for _ in range(8):
+                    o0 = e["list"][0]["start"]; s1 = e["list"][-1]["end"]; c = 0
+                    for t in self.ov + dl:
+                        if t.get("ch") == e["ch"] and not t.get("vod"):
+                            en = t["end"]
+                            if t["start"] < s1 and en > o0 and en - o0 > c:
+                                c = en - o0
+                    if not c:
+                        break
+                    shift(c); n += c
+                u[key] = n
+                for x in e["list"]:
+                    x["slot"] = e["list"][0]["start"]
+            for x in e["list"]:
+                x["day"] = e["day"]
+            out.extend(e["list"])
+        out.sort(key=lambda x: (x["start"], x["slot"]))
+        for e in out:
+            for t in out:
+                if t["ch"] == e["ch"] and t["slot"] > e["slot"] and t["slot"] < e["end"] and t["slot"] >= e["start"]:
+                    e["end"] = t["slot"]
+        return [x for x in out if x["end"] > x["start"]]
+
+    def wk_all(self):
+        """wk entries for every ET day in the window; each day taken from the
+        $() run centred on that day (so neighbours trim it exactly as the app)."""
+        start = et_date(self.now) - dt.timedelta(days=1)
+        res = []
+        for k in range(self.days + 3):
+            day = start + dt.timedelta(days=k)
+            self.zc = {}
+            s_ms = _utc(day.year, day.month - 1, day.day)
+            res.extend(x for x in self.wk_expand(day) if x["day"] == s_ms)
+        return res
+
+    # -------------------------------------------------------- override -> row
+    def classify(self, o):
+        """(kind, src, so) for an ov entry, or None when Roku cannot play it."""
+        if o.get("rb") is not None:  # rb:"" ignored; rb:<id> = Rumble embed
+            return None
+        vid = o.get("vid", "")
+        if o.get("slate"):
+            return ("slate", o.get("title", ""), 0)
+        if o.get("ls"):
+            return ("ytlive", o["ls"], 0)
+        if vid.startswith("live:"):
+            return ("ytlive", vid[5:], 0)
+        hl = o.get("hls")
+        if hl:
+            u = hl[0]
+            kind = "hls" if re.search(r"\.m3u8(\?|$)", u, re.I) else "mp4"
+            return (kind, u, o.get("so") or self.vso.get(u, 0) or 0)
+        if vid.startswith("https://"):
+            kind = "hls" if re.search(r"\.m3u8(\?|$)", vid, re.I) else "mp4"
+            return (kind, vid, o.get("so") or self.vso.get(vid, 0) or 0)
+        if YT_RE.match(vid):
+            return ("yt", vid, o.get("so") or 0)
+        return None  # dm:, etc.
+
+    def resolve(self, entries, lo, hi):
+        """entries in priority order (first covering wins, like Z) ->
+        sorted, non-overlapping [start,end,kind,src,title,so] rows."""
+        ent = [e for e in entries if e["end"] > lo and e["start"] < hi]
+        if not ent:
+            return []
+        b = sorted({x for e in ent for x in (e["start"], e["end"])})
+        rows = []
+        for a, z in zip(b, b[1:]):
+            win = None
+            for i, e in enumerate(ent):
+                if e["start"] <= a and e["end"] >= z:
+                    win = i; break
+            if win is None:
+                continue
+            e = ent[win]
+            if rows and rows[-1][6] == win and rows[-1][1] == a:
+                rows[-1][1] = z
+            else:
+                so = e["so"] + (a - e["start"]) if e["kind"] != "slate" else 0
+                rows.append([a, z, e["kind"], e["src"], e["title"], so, win])
+        out = []
+        for r in rows:
+            r = r[:6]
+            r[0] = int(math.floor(r[0])); r[1] = int(math.ceil(r[1]))
+            r[5] = round(r[5], 2) if isinstance(r[5], float) else r[5]
+            out.append(r)
+        return out
+
+    # -------------------------------------------------------- build
+    def logo(self, cid):
+        lg = (self.live.get("logos") or {}).get(cid)
+        if not lg:
+            return ""
+        cands = []
+        if isinstance(lg, list) and len(lg) > 3 and lg[3]:
+            cands.append(cid + "-d.png")
+        cands.append(cid + ".png")
+        for f in cands:
+            if os.path.exists(os.path.join(ROOT, "logos", f)):
+                return SITE + "logos/" + f
+        return ""
+
+    def build(self):
+        os.makedirs(os.path.join(OUT, "ch"), exist_ok=True)
+        os.makedirs(os.path.join(OUT, "od"), exist_ok=True)
+        lo, hi = self.now - 6 * 3600, self.now + self.days * 86400
+        wk = self.wk_all()
+        by_ch = {}
+        for o in self.ov + wk:  # J(): f.ov concat $()
+            by_ch.setdefault(o.get("ch"), []).append(o)
+        guide, left_out, written = [], [], set()
+        for c in self.live["ch"]:
+            cid = c["id"]
+            if c.get("radio"):
+                left_out.append((c["n"], cid, "radio")); continue
+            lock = 1 if c.get("perks") else 0
+            hls = [u for u in (c.get("hls") or [])]
+            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock}
+            if hls:
+                ent["k"] = "hls"
+                chf = {"id": cid, "n": c["n"], "hls": hls, "loop": None, "ov": []}
+            elif c.get("seq") or cid == "movienight":
+                rows_in = []
+                for o in by_ch.get(cid, []):
+                    k = self.classify(o)
+                    if not k:
+                        continue
+                    rows_in.append({"start": o["start"], "end": o["end"], "kind": k[0], "src": k[1],
+                                    "title": (o.get("title") or "") + ((" · " + o["ep"]) if o.get("ep") and o.get("ep") != o.get("title") and k[0] != "slate" else ""),
+                                    "so": k[2]})
+                if cid == "movienight":
+                    for m in self.perks.get("movienight", []) or []:
+                        rows_in.append({"start": m["start"], "end": m["start"] + m["dur"], "kind": "mp4",
+                                        "src": m["src"], "title": m.get("title", ""), "so": 0})
+                ov = self.resolve(rows_in, lo, hi)
+                if c.get("seq"):
+                    seq = c["seq"]
+                    p = self.pre(seq)
+                    items, st = [], []
+                    for k_, idx in enumerate(seq):
+                        v = self.g[idx]
+                        slot = p[k_ + 1] - p[k_]
+                        so = self.vso.get(v[0], 0) if v[0].startswith("https:") else 0
+                        items.append([v[0], v[1], min(v[2], slot), so])
+                        st.append(p[k_])
+                    loop = {"items": items, "st": st, "T": p[-1], "ep": c.get("ep") or self.epoch}
+                else:  # movienight: no loop, slate between premieres
+                    loop = {"items": [["", c.get("name", ""), 0, 0]], "st": [0], "T": 86400, "ep": self.epoch}
+                playable = any(not YT_RE.match(i[0]) and i[0] for i in loop["items"]) or \
+                    any(r[2] in ("mp4", "hls") for r in ov)
+                ent["k"] = "seq" if playable else "yt"
+                chf = {"id": cid, "n": c["n"], "hls": [], "loop": loop, "ov": ov}
+            else:
+                ent["k"] = "web"
+                left_out.append((c["n"], cid, "web (marked k:web)"))
+                guide.append(ent)
+                continue
+            guide.append(ent)
+            with open(os.path.join(OUT, "ch", cid + ".json"), "w", encoding="utf-8") as f:
+                json.dump(chf, f, separators=(",", ":"), ensure_ascii=False)
+            written.add(cid + ".json")
+        for f in os.listdir(os.path.join(OUT, "ch")):
+            if f not in written:
+                os.remove(os.path.join(OUT, "ch", f))
+        with open(os.path.join(OUT, "guide.json"), "w", encoding="utf-8") as f:
+            json.dump({"gen": self.now, "ch": [{k: e[k] for k in ("n", "id", "name", "logo", "k", "lock")} for e in guide]},
+                      f, separators=(",", ":"), ensure_ascii=False)
+        self.build_od()
+        return left_out
+
+    def thumb(self, vid):
+        if vid.startswith("http"):
+            t = (self.cat.get("th") or {}).get(vid)
+            if t:
+                return t
+            m = re.search(r"archive\.org/download/([^/]+)", vid)
+            return "https://archive.org/services/img/" + m.group(1) if m else ""
+        return "https://i.ytimg.com/vi/" + vid + "/mqdefault.jpg"
+
+    def build_od(self):
+        shows = self.cat["shows"]
+        by = {}
+        for i, v in enumerate(self.g):
+            if v[4] is None or v[4] < 0:
+                continue
+            vid = v[0]
+            if not vid or vid in self.dead or HEVC_RE.search(vid):
+                continue
+            if vid.startswith("https://"):
+                kind = "hls" if re.search(r"\.m3u8(\?|$)", vid, re.I) else "mp4"
+            elif YT_RE.match(vid):
+                kind = "yt"
+            else:
+                continue
+            by.setdefault(v[4], []).append((i, v, kind))
+        index, used, written = [], set(), set()
+        for sh in sorted(by, key=lambda s: shows[s]["n"].lower()):
+            lst = by[sh]
+            if all((v[5] or 0) > 0 for _, v, _ in lst):
+                lst.sort(key=lambda x: (x[1][5], x[1][6] or 0, x[0]))
+            else:
+                lst.sort(key=lambda x: x[0])  # catalog (web) order
+            name = shows[sh]["n"]
+            base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "show"
+            slug, k = base, 2
+            while slug in used:
+                slug = "%s-%d" % (base, k); k += 1
+            used.add(slug)
+            rows = [[v[0], kind, v[1], v[2]] for _, v, kind in lst]
+            with open(os.path.join(OUT, "od", slug + ".json"), "w", encoding="utf-8") as f:
+                json.dump(rows, f, separators=(",", ":"), ensure_ascii=False)
+            written.add(slug + ".json")
+            img = shows[sh].get("img") or self.thumb(lst[0][1][0])
+            index.append({"show": name, "f": slug + ".json", "img": img or "", "n": len(rows)})
+        with open(os.path.join(OUT, "od", "index.json"), "w", encoding="utf-8") as f:
+            json.dump(index, f, separators=(",", ":"), ensure_ascii=False)
+        written.add("index.json")
+        for f in os.listdir(os.path.join(OUT, "od")):
+            if f not in written:
+                os.remove(os.path.join(OUT, "od", f))
+
+
+def main():
+    now, days = time.time(), 10
+    a = sys.argv[1:]
+    if "--now" in a:
+        now = float(a[a.index("--now") + 1])
+    if "--days" in a:
+        days = int(a[a.index("--days") + 1])
+    left = Gen(now, days).build()
+    print("roku/v2 built; left out / web:", len(left))
+    for x in left:
+        print("  ", *x)
+
+
+if __name__ == "__main__":
+    main()

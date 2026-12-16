@@ -1,0 +1,55 @@
+name: Roku v2 data (guide, loops, overrides, On Demand)
+
+# Rebuilds roku/v2/** with scripts/build_roku.py so the Roku channel's override
+# window (now .. +10 days, weekly blocks included) never runs dry. Runs nightly after
+# the dead-source check, and whenever the lineup/catalog/perks change on main.
+on:
+  schedule:
+    - cron: "30 9 * * *" # 09:30 UTC = 4:30 AM EST, after dead-check (09:00 UTC)
+  push:
+    branches: [main]
+    paths:
+      - live.json
+      - catalog.json
+      - perks.json
+      - dead.json
+      - scripts/build_roku.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roku-v2
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build roku/v2
+        run: python3 scripts/build_roku.py
+
+      - name: Commit roku/v2 if it changed
+        run: |
+          git add -A roku/v2
+          if git diff --cached --quiet; then
+            echo "roku/v2 unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Roku v2: rebuild guide, loops, overrides and On Demand"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
