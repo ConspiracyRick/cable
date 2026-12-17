@@ -180,6 +180,7 @@ sub onChLoaded(ev as Object)
 end sub
 
 sub chArrived(id as String, er as String, j as Dynamic)
+    cgOnFeed(id)
     if m.mode = "guide" then guideOnFeed(id)
     if m.mode = "home" then homeOnFeed(id)
     if m.miniG <> invalid and m.miniG.visible then miniOnFeed(id)

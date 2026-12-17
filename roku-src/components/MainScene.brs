@@ -171,6 +171,7 @@ sub placeVideo(slot as String)
     m.video.visible = true
     pvLayout(r[2], r[3], slot = "full")
     zoomApply()
+    cgSync()
 end sub
 
 ' ---------- clock / ticks ----------
@@ -183,6 +184,8 @@ sub onTick()
     if m.mode = "od" then odTick(now)
     if m.mode = "vod" then vodTick(now)
     featuresTick(now)
+    cgSync()
+    cgTick(now)
 end sub
 
 ' ---------- toast (web #toast) ----------
