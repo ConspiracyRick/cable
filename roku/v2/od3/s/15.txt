@@ -3610,3 +3610,108 @@ whose line is it anyway s1 e20 greg proops & denny siegel	63990
 super size me	63991
 the mean one	63992
 this past weekend w theo von 448 roseanne	63993
+halloween 1978	63994
+halloween ii 1981	63995
+halloween 4 the return of michael myers 1988	63996
+halloween 5 the revenge of michael myers 1989	63997
+halloween the curse of michael myers 1995	63998
+halloween h20 20 years later 1998	63999
+halloween resurrection 2002	64000
+halloween 2007	64001
+halloween ii 2009	64002
+halloween 2018	64003
+halloween kills 2021	64004
+halloween ends 2022	64005
+scream 2 1997	64006
+scream 3 2000	64007
+scream 4 2011	64008
+scream 2022	64009
+childs play 1988	64010
+childs play 2 1990	64011
+childs play 3 1991	64012
+curse of chucky 2013	64013
+cult of chucky 2017	64014
+the texas chain saw massacre 1974	64015
+the texas chainsaw massacre 2 1986	64016
+leatherface the texas chainsaw massacre iii 1990	64017
+texas chainsaw massacre the next generation 1994	64018
+the texas chainsaw massacre 2003	64019
+the texas chainsaw massacre the beginning 2006	64020
+leatherface 2017	64021
+texas chainsaw massacre 2022	64022
+friday the 13th 1980	64023
+friday the 13th part 2 1981	64024
+friday the 13th part iii 1982	64025
+friday the 13th the final chapter 1984	64026
+friday the 13th a new beginning 1985	64027
+friday the 13th part vi jason lives 1986	64028
+friday the 13th part vii the new blood 1988	64029
+friday the 13th part viii jason takes manhattan 1989	64030
+jason goes to hell the final friday 1993	64031
+jason x 2001	64032
+freddy vs jason 2003	64033
+a nightmare on elm street 1984	64034
+a nightmare on elm street 2 freddys revenge 1985	64035
+a nightmare on elm street 3 dream warriors 1987	64036
+a nightmare on elm street 4 the dream master 1988	64037
+a nightmare on elm street 5 the dream child 1989	64038
+freddys dead the final nightmare 1991	64039
+wes cravens new nightmare 1994	64040
+a nightmare on elm street 2010	64041
+black christmas 1974	64042
+sleepaway camp 1983	64043
+sleepaway camp ii unhappy campers 1988	64044
+sleepaway camp iii teenage wasteland 1989	64045
+my bloody valentine 1981	64046
+prom night 1980	64047
+hello mary lou prom night ii 1987	64048
+terror train 1980	64049
+the burning 1981	64050
+silent night deadly night 1984	64051
+silent night deadly night part 2 1987	64052
+i know what you did last summer 1997	64053
+i still know what you did last summer 1998	64054
+ill always know what you did last summer 2006	64055
+urban legend 1998	64056
+candyman 1992	64057
+candyman farewell to the flesh 1995	64058
+maniac 1980	64059
+the prowler 1981	64060
+april fools day 1986	64061
+happy birthday to me 1981	64062
+madman 1981	64063
+the slumber party massacre 1982	64064
+intruder 1989	64065
+psycho 1960	64066
+hell night 1981	64067
+the funhouse 1981	64068
+just before dawn 1981	64069
+eyes of a stranger 1981	64070
+graduation day 1981	64071
+night school 1981	64072
+pieces 1982	64073
+the house on sorority row 1983	64074
+the mutilator 1984	64075
+curtains 1983	64076
+tourist trap 1979	64077
+christmas evil 1980	64078
+the dorm that dripped blood 1982	64079
+final exam 1981	64080
+alice sweet alice 1976	64081
+the town that dreaded sundown 1976	64082
+jeepers creepers 2001	64083
+hatchet 2006	64084
+wrong turn 2003	64085
+the hills have eyes 1977	64086
+cherry falls 2000	64087
+he knows youre alone 1980	64088
+the toolbox murders 1978	64089
+maniac cop 1988	64090
+dr giggles 1992	64091
+shocker 1989	64092
+the silent scream 1979	64093
+when a stranger calls 1979	64094
+slaughter high 1986	64095
+the slayer 1982	64096
+terrifier 2016	64097
+the boogeyman 1980	64098
