@@ -15,11 +15,11 @@ try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")
    - epg.json: stale-while-revalidate (instant guide + silent background refresh)
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-plus-v51";
+var V = "cable-plus-v52";
 /* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
    so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
    Old ?v= copies of the same file are pruned when a new one is stored. */
-var S = "cable-static-36";
+var S = "cable-static-37";
 var FRESH = 6 * 36e5, INSTANT = 10 * 6e4, RACE = 1500, SLOW = 8000;
 function base() { return location.pathname.replace(/sw\.js$/, ""); }
 function pageKey() { return location.origin + base(); }
