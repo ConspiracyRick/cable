@@ -75,6 +75,10 @@
     opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
   }
   #bug.show { opacity: 0.86; }
+  #cpop { position: fixed; right: 3.5vw; bottom: 12vh; width: 30vw; z-index: 7; opacity: 0; transform: translateX(2vw);
+    transition: opacity .6s ease, transform .6s ease; pointer-events: none; border-radius: 1vw; box-shadow: 0 1vh 4vh rgba(0,0,0,.55); }
+  #cpop.show { opacity: 1; transform: none; }
+  #cpop img { display: block; width: 100%; height: auto; border-radius: inherit; }
   #bug img { height: 28px; width: auto; max-width: 84px; object-fit: contain; }
   #bug span { font-size: 16px; font-weight: 800; color: rgba(255,255,255,0.9); }
 </style>
@@ -102,6 +106,22 @@
   <img id="bn-brand" src="../cable-logo.png" alt="Cable">
 </div>
 
+<div id="cpop" aria-hidden="true"><img id="cpop-img" alt=""></div>
+<script src="../popup.js?v=78924fe4"></script>
+<script>
+/* sponsor pop-up (live.json "popup", same clock-based times as popup.js / Roku): shown while a channel plays (#bug.show) */
+(function () {
+  var cfg = null, el = document.getElementById("cpop"), im = document.getElementById("cpop-img"), t0 = Date.now() / 1000;
+  fetch("../live.json?" + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (j) {
+    var p = j && j.popup; if (p && p.img && !p.off) { cfg = p; im.src = "../" + p.img; }
+  }).catch(function () {});
+  setInterval(function () {
+    var b = document.getElementById("bug"), P = window.CABLE_POPUP, t = Date.now() / 1000, on = false;
+    if (cfg && P && b && b.classList.contains("show") && t - t0 >= (cfg.skip_load == null ? 120 : +cfg.skip_load || 0)) on = !!P.api.airingAt(t, cfg);
+    el.classList.toggle("show", on);
+  }, 1000);
+})();
+</script>
 <div id="bug" aria-hidden="true">
   <img id="bug-img" alt="">
   <span id="bug-num"></span>

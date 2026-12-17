@@ -646,8 +646,17 @@ class Gen(V3):
         for f in os.listdir(os.path.join(OUT, "ch")):
             if f not in written:
                 os.remove(os.path.join(OUT, "ch", f))
+        # sponsor pop-up (live.json "popup", web popup.js): Roku gets the Roku-sized PNG + the same timing settings
+        pop = self.live.get("popup") or {}
+        popf = None
+        if pop.get("link") and (pop.get("roku_img") or pop.get("img")) and not pop.get("off"):
+            pi = pop.get("roku_img") or pop.get("img")
+            popf = {"img": pi if pi.startswith("http") else SITE + pi}
+            for k in ("secs", "min", "max", "block", "gap", "salt", "skip_load", "start", "end"):
+                if pop.get(k) is not None:
+                    popf[k] = pop[k]
         with open(os.path.join(OUT, "guide.json"), "w", encoding="utf-8") as f:
-            json.dump({"gen": self.now, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
+            json.dump({"gen": self.now, "popup": popf, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
                       f, separators=(",", ":"), ensure_ascii=False)
         self.build_od()
         self.v3_finish(guide)

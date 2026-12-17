@@ -43,6 +43,8 @@ sub onGuideLoaded(ev as Object)
             m.CH.push(ch)
         end if
     end for
+    m.popup = invalid
+    if type(t.obj.popup) = "roAssociativeArray" then m.popup = t.obj.popup
     perksAddOwn()
     introLineup(true)
 end sub

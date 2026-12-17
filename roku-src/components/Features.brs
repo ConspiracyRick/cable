@@ -41,6 +41,115 @@ sub featuresTick(now as Double)
     wrappedTick(now)
     if m.tickClock <> invalid then m.tickClock.text = cbS(now)
     if m.geeksOn then geeksDraw()
+    popupTick(now)
+end sub
+
+' ---------- sponsor pop-up (guide.json "popup"; same times as web popup.js, keep the two in step) ----------
+' 3-hour blocks (UTC-aligned); each block index hashed (LCG) to 2-3 pop-ups, one per equal slice, >= gap/2 from slice edges
+function popNum(v as Dynamic, d as Double) as Double
+    x = cbNum(v)
+    if x > 0 then return x
+    return d
+end function
+
+function popMod(x as Double, n as Double) as Double
+    return x - Int(x / n) * n
+end function
+
+function popLcg(x as Double) as Double
+    return popMod(x * 9301 + 49297, 233280)
+end function
+
+function popupTimes(k as Integer, c as Object) as Object
+    secs = popNum(c.secs, 20)
+    mn = Int(popNum(c.min, 2))
+    mx = Int(popNum(c.max, 3))
+    if mx < mn then mx = mn
+    blk = Int(popNum(c.block, 10800))
+    gap = popNum(c.gap, 2400)
+    salt = Int(cbNum(c.salt))
+    x = popMod(Cdbl(k) * 37 + salt, 233280)
+    if x < 0 then x = x + 233280
+    x = popLcg(x)
+    n = mn + popMod(x, mx - mn + 1)
+    L = Int(blk / n)
+    mg = Int(gap / 2)
+    span = L - 2 * mg - secs
+    if span < 1 then span = 1
+    out = []
+    for i = 0 to n - 1
+        x = popLcg(x)
+        t = Cdbl(k) * blk + i * L + mg + popMod(x, span)
+        ok = true
+        if cbNum(c.start) > 0 and t < cbNum(c.start) then ok = false
+        if cbNum(c.end) > 0 and t >= cbNum(c.end) then ok = false
+        if ok then out.push(t)
+    end for
+    return out
+end function
+
+' start time of the pop-up airing at t, else 0
+function popupAiring(t as Double, c as Object) as Double
+    blk = Int(popNum(c.block, 10800))
+    secs = popNum(c.secs, 20)
+    k = Int(t / blk)
+    for kk = k - 1 to k
+        for each s in popupTimes(kk, c)
+            if s <= t and t < s + secs then return s
+        end for
+    end for
+    return 0
+end function
+
+function popGrpOn(g as Dynamic) as Boolean
+    if g = invalid then return false
+    return g.visible
+end function
+
+sub popupTick(now as Double)
+    if m.popBoot = invalid then m.popBoot = now
+    c = m.popup
+    show = false
+    if c <> invalid and m.mode = "tv" and m.slot = "full" and m.vmode = "live"
+        sk = 120
+        if c.skip_load <> invalid then sk = cbNum(c.skip_load)
+        busy = (now - m.popBoot < sk) or (m.modals.count() > 0)
+        if popGrpOn(m.remoteG) or popGrpOn(m.miniG) or popGrpOn(m.detailsG) or popGrpOn(m.bannerG) or popGrpOn(m.numG) then busy = true
+        if not busy and popupAiring(now, c) > 0 then show = true
+    end if
+    popupShow(show)
+end sub
+
+' lower-right corner of the full picture, 30% of its width (576 x 346), above the BottomLine ticker; no click on Roku
+sub popupShow(v as Boolean)
+    if not v
+        if m.popG <> invalid then m.popG.visible = false
+        m.popOn = false
+        return
+    end if
+    if m.popG = invalid
+        m.popG = m.ovl.createChild("Group")
+        m.popG.id = "cpopG"
+        m.popP = mkPoster(m.popG, "", 0, 0, 576, 346)
+        m.popA = m.popG.createChild("Animation")
+        m.popA.duration = 0.6
+        m.popA.repeat = false
+        fi = m.popA.createChild("FloatFieldInterpolator")
+        fi.key = [0.0, 1.0]
+        fi.keyValue = [0.0, 1.0]
+        fi.fieldToInterp = "cpopG.opacity"
+    end if
+    u = cbStr(m.popup.img)
+    if m.popP.uri <> u then m.popP.uri = u
+    y = 1080 - 346 - 54
+    if m.ticker <> invalid and m.ticker.visible then y = y - 53
+    m.popG.translation = [1920 - 576 - 46, y]
+    if not cbTrue(m.popOn)
+        m.popOn = true
+        m.popG.opacity = 0
+        m.popG.visible = true
+        m.popA.control = "start"
+    end if
 end sub
 
 ' ---------- modal router ----------
