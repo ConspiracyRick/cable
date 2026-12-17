@@ -3100,7 +3100,7 @@ winch the high life	55459
 choob the high life	55460
 dug the high life	55461
 dunk the high life	55462
-twister	55463
+twister 1996	55463
 half baked 1998	55464
 glass onion a knives out mystery 2022	55465
 knives out 2019	55466

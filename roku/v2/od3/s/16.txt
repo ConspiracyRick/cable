@@ -895,3 +895,237 @@ xpw tv 31 1142000	65275
 xpw tv 68 1062001	65276
 xpw tv 81 half hour special 222002	65277
 xpw new years revolution 3 1172003	65278
+the return of jafar 1994	65279
+pocahontas 1995	65280
+the hunchback of notre dame 1996	65281
+hercules 1997	65282
+mulan 1998	65283
+tarzan 1999	65284
+atlantis the lost empire 2001	65285
+treasure planet 2002	65286
+brother bear 2003	65287
+meet the robinsons 2007	65288
+the princess and the frog 2009	65289
+tangled 2010	65290
+an extremely goofy movie 2000	65291
+shrek forever after 2010	65292
+shark tale 2004	65293
+monsters vs aliens 2009	65294
+antz 1998	65295
+the prince of egypt 1998	65296
+spirit stallion of the cimarron 2002	65297
+sinbad legend of the seven seas 2003	65298
+ice age the meltdown 2006	65299
+ice age dawn of the dinosaurs 2009	65300
+the rugrats movie 1998	65301
+rugrats in paris the movie 2000	65302
+the wild thornberrys movie 2002	65303
+jimmy neutron boy genius 2001	65304
+anastasia 1997	65305
+quest for camelot 1998	65306
+the swan princess 1994	65307
+thumbelina 1994	65308
+cats dont dance 1997	65309
+ferngully the last rainforest 1992	65310
+the pagemaster 1994	65311
+balto 1995	65312
+all dogs go to heaven 2 1996	65313
+cloudy with a chance of meatballs 2009	65314
+despicable me 2010	65315
+open season 2006	65316
+surfs up 2007	65317
+the ant bully 2006	65318
+flushed away 2006	65319
+hoodwinked 2005	65320
+corpse bride 2005	65321
+the tigger movie 2000	65322
+scooby doo on zombie island 1998	65323
+barbie as rapunzel 2002	65324
+barbie in the nutcracker 2001	65325
+barbie of swan lake 2003	65326
+barbie as the princess and the pauper 2004	65327
+the land before time ii the great valley adventure 1994	65328
+stuart little 1999	65329
+cinderella ii dreams come true 2002	65330
+the fox and the hound 2 2006	65331
+hocus pocus 1993	65332
+little giants 1994	65333
+rookie of the year 1993	65334
+angels in the outfield 1994	65335
+air bud 1997	65336
+homeward bound the incredible journey 1993	65337
+casper 1995	65338
+richie rich 1994	65339
+babys day out 1994	65340
+beethoven 1992	65341
+flubber 1997	65342
+george of the jungle 1997	65343
+inspector gadget 1999	65344
+the parent trap 1998	65345
+honey i blew up the kid 1992	65346
+blank check 1994	65347
+heavyweights 1995	65348
+first kid 1996	65349
+jingle all the way 1996	65350
+the santa clause 1994	65351
+the santa clause 2 2002	65352
+babe 1995	65353
+the cat in the hat 2003	65354
+harriet the spy 1996	65355
+super mario bros 1993	65356
+mighty morphin power rangers the movie 1995	65357
+teenage mutant ninja turtles 1990	65358
+teenage mutant ninja turtles ii the secret of the ooze 1991	65359
+holes 2003	65360
+freaky friday 2003	65361
+like mike 2002	65362
+cheaper by the dozen 2003	65363
+daddy day care 2003	65364
+the pacifier 2005	65365
+zathura a space adventure 2005	65366
+night at the museum 2006	65367
+bridge to terabithia 2007	65368
+hannah montana the movie 2009	65369
+herbie fully loaded 2005	65370
+kazaam 1996	65371
+my girl 1991	65372
+small soldiers 1998	65373
+clockstoppers 2002	65374
+aliens in the attic 2009	65375
+man of the house 1995	65376
+the indian in the cupboard 1995	65377
+the borrowers 1997	65378
+paulie 1998	65379
+stuart little 2 2002	65380
+alvin and the chipmunks 2007	65381
+fly away home 1996	65382
+high school musical 2 2007	65383
+high school musical 3 senior year 2008	65384
+twitches 2005	65385
+the cheetah girls 2003	65386
+read it and weep 2006	65387
+wizards of waverly place the movie 2009	65388
+princess protection program 2009	65389
+minutemen 2008	65390
+pixel perfect 2004	65391
+hatching pete 2009	65392
+lemonade mouth 2011	65393
+16 wishes 2010	65394
+kenan & kel two heads are better than none 2000	65395
+cow belles 2006	65396
+stuck in the suburbs 2004	65397
+let it shine 2012	65398
+radio rebel 2012	65399
+geek charming 2011	65400
+spectacular 2009	65401
+rags 2012	65402
+full court miracle 2003	65403
+ace ventura when nature calls 1995	65404
+liar liar 1997	65405
+the cable guy 1996	65406
+bruce almighty 2003	65407
+the waterboy 1998	65408
+anger management 2003	65409
+the longest yard 2005	65410
+talladega nights the ballad of ricky bobby 2006	65411
+napoleon dynamite 2004	65412
+nacho libre 2006	65413
+pineapple express 2008	65414
+the 40 year old virgin 2005	65415
+wedding crashers 2005	65416
+meet the parents 2000	65417
+austin powers international man of mystery 1997	65418
+austin powers the spy who shagged me 1999	65419
+austin powers in goldmember 2002	65420
+friday after next 2002	65421
+rush hour 1998	65422
+rush hour 2 2001	65423
+black sheep 1996	65424
+dude wheres my car 2000	65425
+white chicks 2004	65426
+scary movie 2 2001	65427
+joe dirt 2001	65428
+grandmas boy 2006	65429
+school of rock 2003	65430
+encino man 1992	65431
+kicking & screaming 2005	65432
+shallow hal 2001	65433
+eurotrip 2004	65434
+van wilder 2002	65435
+daddy day camp 2007	65436
+the princess bride 1987	65437
+mean girls 2004	65438
+legally blonde 2 red white & blonde 2003	65439
+bring it on 2000	65440
+10 things i hate about you 1999	65441
+never been kissed 1999	65442
+american pie 1999	65443
+american pie 2 2001	65444
+john tucker must die 2006	65445
+easy a 2010	65446
+sydney white 2007	65447
+a cinderella story 2004	65448
+not another teen movie 2001	65449
+remember the titans 2000	65450
+step up 2 the streets 2008	65451
+stick it 2006	65452
+hairspray 2007	65453
+drumline 2002	65454
+wild child 2008	65455
+twilight 2008	65456
+the twilight saga eclipse 2010	65457
+josie and the pussycats 2001	65458
+ella enchanted 2004	65459
+fired up 2009	65460
+you got served 2004	65461
+stomp the yard 2007	65462
+prom 2011	65463
+material girls 2006	65464
+cruel intentions 1999	65465
+the notebook 2004	65466
+13 going on 30 2004	65467
+letters to juliet 2010	65468
+maid in manhattan 2002	65469
+sleepless in seattle 1993	65470
+the lake house 2006	65471
+ps i love you 2007	65472
+romeo juliet 1996	65473
+50 first dates 2004	65474
+nights in rodanthe 2008	65475
+moulin rouge 2001	65476
+pride & prejudice 2005	65477
+raising helen 2004	65478
+along came polly 2004	65479
+chasing liberty 2004	65480
+friends with benefits 2011	65481
+jurassic park iii 2001	65482
+spider man 2 2004	65483
+spider man 3 2007	65484
+harry potter and the chamber of secrets 2002	65485
+harry potter and the prisoner of azkaban 2004	65486
+harry potter and the goblet of fire 2005	65487
+men in black 1997	65488
+men in black ii 2002	65489
+armageddon 1998	65490
+the matrix 1999	65491
+the fast and the furious 2001	65492
+2 fast 2 furious 2003	65493
+iron man 2008	65494
+the dark knight 2008	65495
+batman begins 2005	65496
+national treasure 2004	65497
+men in black 3 2012	65498
+bad boys 1995	65499
+bad boys ii 2003	65500
+fantastic four 2005	65501
+mission impossible 1996	65502
+hulk 2003	65503
+i robot 2004	65504
+eragon 2006	65505
+the golden compass 2007	65506
+hancock 2008	65507
+avatar 2009	65508
+inception 2010	65509
+daredevil 2003	65510
+ghost rider 2007	65511
+galaxy quest 1999	65512
