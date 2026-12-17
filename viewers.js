@@ -176,7 +176,7 @@
     var key = JSON.stringify([m.c, m.od, m.s, m.e, m.ec, m.pg, m.pwa, m.sw, m.m]);
     var chChange = sent !== m.c + "|" + (m.od || "");
     var due = now - lastHB > 300000;
-    if (!due) { if (key === lastKey) return; if (now - lastTrack < (chChange ? 20000 : 60000)) return; }
+    if (!due) { if (key === lastKey) return; if (now - lastTrack < (chChange ? 2000 : 60000)) return; }
     lastKey = key; lastTrack = lastHB = now; sent = m.c + "|" + (m.od || ""); T.dirty = 0;
     m.sid = id; post("hb", m);
   }
