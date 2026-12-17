@@ -28,7 +28,7 @@
     try { ov = c.Q ? c.Q(ch, T) : null; } catch (e) {}
     if (ov) {
       if (ov.slate) return { gap: 1, until: ov.end };
-      if (ov.vod && ov.hls && ov.hls.length && /^https:/.test(ov.hls[0])) return { k: "mp4", url: ov.hls[0], t0: ov.start - (ov.so || 0), end: ov.end, sl: ov.end, t: ov.title || "" };
+      if (ov.vod && ov.hls && ov.hls.length && (/^https:/.test(ov.hls[0]) || ov.cbad)) return { k: "mp4", url: ov.hls[0], t0: ov.start - (ov.so || 0), end: ov.end, sl: ov.end, t: ov.title || "" };
       if (ov.vod && /^[\w-]{11}$/.test(ov.vid || "")) return { k: "yt", id: ov.vid, t0: ov.start - (ov.so || 0), end: ov.end, sl: ov.end, t: ov.title || "" };
       return { no: 1, until: ov.end, t: ov.title || "Live event" };
     }

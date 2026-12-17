@@ -17,7 +17,7 @@
     while (T < N && guard++ < 1500) {
       var ov = null; try { ov = c.Q(ch, T); } catch (e) {}
       if (ov) {
-        if (!ov.slate) out.push({ s: ov.start, e: ov.end, t: ov.title || "Special", ok: !!ov.vod });
+        if (!ov.slate && !ov.cbad) out.push({ s: ov.start, e: ov.end, t: ov.title || "Special", ok: !!ov.vod });
         T = Math.max(ov.end, T + 30);
       } else {
         var p = c.at(ch, T);

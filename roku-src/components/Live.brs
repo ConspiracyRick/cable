@@ -219,7 +219,8 @@ sub onVideoState()
         if m.stallT <> invalid then m.stallT.control = "stop"
         if m.vmode = "vod"
             vodFinished()
-        else if m.liveP <> invalid and liveEdge() - (cbNowSec() - m.tsOff) > 4
+        else if m.liveP <> invalid and liveEdge() - (cbNowSec() - m.tsOff) > 0.5
+            ' the file ended before its time (on ad channels: before the ad): Up Next until the boundary timer (ad / next program)
             liveSlate("next", m.playCh)
         else
             playLive()
