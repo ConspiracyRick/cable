@@ -218,7 +218,7 @@ html,body{
     </div>
     <div class="hd-r">
       <button type="button" class="pad-pill" id="pad-pill" title="Open Controller Tester">
-        <span class="pad-dot"></span><span id="pad-txt">No Controller Yet · Test</span>
+        <span class="pad-dot"></span><span id="pad-txt">Controller? Press any button</span>
       </button>
       <button type="button" class="btn arc" id="btn-arcade">🕹️ Ch. 600 Arcade</button>
       <button type="button" class="btn pri" id="btn-all">Full Xbox Cloud Library ↗</button>
@@ -298,6 +298,7 @@ html,body{
   </div>
 </div>
 
+<script src="cloudplay.js?v=53a5c3db"></script>
 <script>
 (function () {
   "use strict";
@@ -451,19 +452,20 @@ html,body{
     try { return (window.parent && window.parent !== window) ? window.parent : null; } catch (e) { return null; }
   }
 
-  function launchGame(title, url) {
+  var CP = window.CablePlay, ENV = CP ? CP.env() : { k: "web", tv: false, framed: !!parentWin() };
+  function launchGame(title, url, viaKey) {
     var P = parentWin();
-    // 1. Optional Corner Mini-TV (PiP)
+    if (!CP) { window.open(url, "_blank"); return; }
+    // xbox.com can't load inside Cable's frame: open it top-level (web/phone) or show the TV instructions
+    if (!CP.open(title, url, viaKey)) return;
+    toast("Launching " + title + " on Xbox Cloud Gaming ↗");
+    // Optional Corner Mini-TV (PiP) when a new tab opened
     if (swPip.checked && P && P.CABLE_PIP) {
       try {
         if (!P.CABLE_PIP.isOpen()) P.CABLE_PIP.open();
         if (P.CABLE_PIP.popOut) P.CABLE_PIP.popOut();
       } catch (e) {}
     }
-    // 2. Open official Xbox Cloud Gaming in full-screen tab
-    var w = window.open(url, "_blank", "noopener,noreferrer");
-    if (!w) window.location.href = url;
-    toast("Launching " + title + " on Xbox Cloud Gaming ↗");
   }
 
   function filtered() {
@@ -595,10 +597,46 @@ html,body{
     else if (ev.key === "ArrowDown") { ev.preventDefault(); moveFocus(cols); }
     else if (ev.key === "ArrowUp") { ev.preventDefault(); moveFocus(-cols); }
     else if (ev.key === "Enter") {
-      var cards = gridEl.querySelectorAll(".gcard");
-      if (cards[focIdx]) { ev.preventDefault(); cards[focIdx].click(); }
+      var list = filtered();
+      if (list[focIdx]) { ev.preventDefault(); launchGame(list[focIdx].title, list[focIdx].url, true); }
     }
   });
+
+  /* Inside Cable (phone/web): the remote and Cable's controller mapping send keys to the Cable page, not this frame.
+     While this channel is on screen, take the arrows / OK so they drive this hub instead of changing channel.
+     CH+/-, Guide, Back, Menu still reach Cable. Up on the top row also passes through. */
+  (function () {
+    var P = parentWin();
+    if (!P || ENV.tv) return;
+    function onAir() {
+      try {
+        var C = P.CABLE, f = P.document.getElementById("web");
+        if (!f || f.hidden || (f.getAttribute("src") || "").indexOf("xbox.html") < 0) return false;
+        if (C && C.S && C.S.mode && C.S.mode !== "tv") return false;
+        if (C && C.dlg && C.dlg()) return false;
+        var a = P.document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return false;
+        return true;
+      } catch (e) { return false; }
+    }
+    function h(ev) {
+      if (!onAir()) return;
+      var k = ev.key, use = false;
+      if (CP && CP.key(k)) use = true;
+      else if (/^Arrow/.test(k)) {
+        var cols = Math.max(1, Math.floor(gridEl.clientWidth / 244));
+        if (k === "ArrowUp" && focIdx < cols) return;           // top row: let Cable change channel
+        use = true;
+        moveFocus(k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : k === "ArrowDown" ? cols : -cols);
+      } else if (k === "Enter" || k === " ") {
+        var list = filtered();
+        if (list[focIdx]) { use = true; launchGame(list[focIdx].title, list[focIdx].url, true); }
+      }
+      if (use) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+    }
+    try { P.addEventListener("keydown", h, true); } catch (e) {}
+    window.addEventListener("pagehide", function () { try { P.removeEventListener("keydown", h, true); } catch (e) {} });
+  })();
+  document.addEventListener("keydown", function (ev) { if (CP && CP.key(ev.key)) { ev.preventDefault(); ev.stopPropagation(); } }, true);
 
   // Zero-idle-CPU Gamepad Detector + Tester + Navigation (only runs 60fps loop when a pad is connected or tester is open!)
   var padPill = document.getElementById("pad-pill");
@@ -637,7 +675,7 @@ html,body{
   window.addEventListener("gamepaddisconnected", function () {
     if (!activePad()) {
       padPill.classList.remove("ok");
-      padTxt.textContent = "No Controller Yet · Test";
+      padTxt.textContent = "Controller? Press any button";
       if (!padModal.classList.contains("on")) stopPadLoop();
     }
   });
@@ -665,7 +703,7 @@ html,body{
         var lx = gp.axes[0] || 0, ly = gp.axes[1] || 0, rx = gp.axes[2] || 0, ry = gp.axes[3] || 0;
         stkL.style.left = (37 + lx * 28) + "px"; stkL.style.top = (37 + ly * 28) + "px";
         stkR.style.left = (37 + rx * 28) + "px"; stkR.style.top = (37 + ry * 28) + "px";
-      } else {
+      } else if (!ENV.framed) {   // inside Cable, Cable's own controller mapping drives the hub (no double moves)
         var now = Date.now();
         var cols = Math.max(1, Math.floor(gridEl.clientWidth / 244));
         if (now - lastMove > 180) {
@@ -677,20 +715,20 @@ html,body{
         }
         var aDown = !!(gp.buttons[0] && gp.buttons[0].pressed);
         if (aDown && !lastA) {
-          var cards = gridEl.querySelectorAll(".gcard");
-          if (cards[focIdx]) cards[focIdx].click();
+          if (CP && !CP.key("Enter")) { var gl = filtered(); if (gl[focIdx]) launchGame(gl[focIdx].title, gl[focIdx].url, true); }
         }
         lastA = aDown;
       }
       rafId = requestAnimationFrame(pollPad);
     } else {
       padPill.classList.remove("ok");
-      padTxt.textContent = "No Controller Yet · Test";
+      padTxt.textContent = "Controller? Press any button";
       if (padModal.classList.contains("on")) rafId = requestAnimationFrame(pollPad);
     }
   }
 
   render();
+  if (ENV.tv && CP) CP.open("Xbox Cloud Gaming", CP.PLAY);   // TVs/consoles: show what works on this device, no dead launch
   if (activePad()) startPadLoop();
 })();
 </script>
