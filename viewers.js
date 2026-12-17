@@ -156,7 +156,7 @@
   }
 
   function sync() {
-    var st = chan.presenceState(), n = {};
+    if (!chan) return; var st = chan.presenceState(), n = {};
     Object.keys(st).forEach(function (k) { var m = st[k] && st[k][0]; if (m && m.c) n[m.c] = (n[m.c] || 0) + 1; });
     N = n; paint();
   }
@@ -171,15 +171,24 @@
     lastKey = key; lastTrack = now; sent = m.c + "|" + (m.od || ""); T.dirty = 0;
     try { chan.track(m); } catch (e) {}
   }
+  // 2026-12-16: free-plan Realtime was full ("Too many connected users", HTTP 429). Free a connection when the screen
+  // is hidden or asleep for 90 s, and back off 2-6 min after repeated join errors instead of retrying every few seconds.
+  var hidAt = 0, errN = 0, nextTry = 0;
+  function stop() {
+    var c = cli; cli = null; chan = null; ready = false;
+    try { if (c) { c.removeAllChannels(); c.realtime && c.realtime.disconnect(); } } catch (e) {}
+  }
+  function idle() { var C = W.CABLE; return document.hidden || !!(C && C.S && C.S.asleep); }
   function start() {
-    if (chan) return;
+    if (chan || idle() || Date.now() < nextTry) return;
     lib().then(function () {
       if (chan) return;
       try { cli = W.supabase.createClient(SB, SBK, { auth: { persistSession: false, autoRefreshToken: false } }); } catch (e) { libFail = 3; return; }
       chan = cli.channel("cable-viewers", { config: { presence: { key: id }, broadcast: { self: false } } });
       chan.on("presence", { event: "sync" }, sync).subscribe(function (s, err) {
-        if (s === "SUBSCRIBED") { ready = true; sent = null; lastKey = null; push(); while (q.length) { try { chan.send({ type: "broadcast", event: "cv", payload: q.shift() }); } catch (e) {} } }
-        else if (s === "CLOSED" || s === "CHANNEL_ERROR") ready = false; });
+        if (s === "SUBSCRIBED") { errN = 0; ready = true; sent = null; lastKey = null; push(); while (q.length) { try { chan.send({ type: "broadcast", event: "cv", payload: q.shift() }); } catch (e) {} } }
+        else if (s === "CLOSED" || s === "CHANNEL_ERROR" || s === "TIMED_OUT") { ready = false;
+          if (s !== "CLOSED" && ++errN >= 2) { errN = 0; nextTry = Date.now() + 120000 + Math.random() * 240000; stop(); } } });
     }).catch(function () {});
   }
   W.__cableViewers = function () { return N; }; // 2026-12-01: Home "Popular now"
@@ -206,7 +215,9 @@
   css.textContent = ".bn-vw{flex:none;margin-left:auto;font-size:.85rem;font-weight:600;color:#aab1c3;white-space:nowrap}.bn-vw[hidden]{display:none}.bn-vw i,.g-vw:before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#ff3355;margin-right:.35em;vertical-align:.08em}"
     + ".g-ch .g-vw{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:#aab1c3;white-space:nowrap}";
   document.head.appendChild(css);
-  setInterval(function () { if (!W.CABLE || !W.CABLE.S || !W.CABLE.S.started) return; start(); try { tick(); } catch (e) {} push(); paint(); }, 1000);
+  setInterval(function () { if (!W.CABLE || !W.CABLE.S || !W.CABLE.S.started) return;
+    if (idle()) { if (!hidAt) hidAt = Date.now(); else if (chan && Date.now() - hidAt > 90000) stop(); } else hidAt = 0;
+    start(); try { tick(); } catch (e) {} push(); paint(); }, 1000);
   document.addEventListener("visibilitychange", function () { try { tick(); } catch (e) {} push(); });
   W.addEventListener("pagehide", function () { try { if (chan) chan.untrack(); } catch (e) {} });
   W.__cvDevice = device; // tests
