@@ -2416,3 +2416,224 @@ big 1988	66796
 monty pythons life of brian 1979	66797
 twins 1988	66798
 anchorman the legend of ron burgundy 2004	66799
+casablanca 1942	66800
+citizen kane 1941	66801
+its a wonderful life 1946	66802
+vertigo 1958	66803
+north by northwest 1959	66804
+the birds 1963	66805
+dial m for murder 1954	66806
+rebecca 1940	66807
+notorious 1946	66808
+strangers on a train 1951	66809
+shadow of a doubt 1943	66810
+the 39 steps 1935	66811
+the sound of music 1965	66812
+mary poppins 1964	66813
+west side story 1961	66814
+my fair lady 1964	66815
+top hat 1935	66816
+meet me in st louis 1944	66817
+fiddler on the roof 1971	66818
+cabaret 1972	66819
+the king and i 1956	66820
+dirty dancing 1987	66821
+funny girl 1968	66822
+gigi 1958	66823
+roman holiday 1953	66824
+sabrina 1954	66825
+the philadelphia story 1940	66826
+when harry met sally 1989	66827
+the apartment 1960	66828
+the graduate 1967	66829
+duck soup 1933	66830
+it happened one night 1934	66831
+bringing up baby 1938	66832
+his girl friday 1940	66833
+the general 1926	66834
+city lights 1931	66835
+modern times 1936	66836
+the gold rush 1925	66837
+the great dictator 1940	66838
+the breakfast club 1985	66839
+this is spinal tap 1984	66840
+arsenic and old lace 1944	66841
+harvey 1950	66842
+mr smith goes to washington 1939	66843
+snow white and the seven dwarfs 1937	66844
+pinocchio 1940	66845
+fantasia 1940	66846
+bambi 1942	66847
+dumbo 1941	66848
+peter pan 1953	66849
+lady and the tramp 1955	66850
+sleeping beauty 1959	66851
+the jungle book 1967	66852
+the little mermaid 1989	66853
+rain man 1988	66854
+on the waterfront 1954	66855
+sunset boulevard 1950	66856
+all about eve 1950	66857
+12 angry men 1957	66858
+to kill a mockingbird 1962	66859
+the grapes of wrath 1940	66860
+the best years of our lives 1946	66861
+a streetcar named desire 1951	66862
+rebel without a cause 1955	66863
+east of eden 1955	66864
+from here to eternity 1953	66865
+shane 1953	66866
+stagecoach 1939	66867
+the treasure of the sierra madre 1948	66868
+the african queen 1951	66869
+the good the bad and the ugly 1966	66870
+a fistful of dollars 1964	66871
+once upon a time in the west 1968	66872
+butch cassidy and the sundance kid 1969	66873
+the wild bunch 1969	66874
+midnight cowboy 1969	66875
+easy rider 1969	66876
+cool hand luke 1967	66877
+rocky 1976	66878
+rocky ii 1979	66879
+rocky iii 1982	66880
+rocky iv 1985	66881
+network 1976	66882
+ordinary people 1980	66883
+raging bull 1980	66884
+amadeus 1984	66885
+platoon 1986	66886
+stand by me 1986	66887
+driving miss daisy 1989	66888
+field of dreams 1989	66889
+the shawshank redemption 1994	66890
+american beauty 1999	66891
+a beautiful mind 2001	66892
+the sixth sense 1999	66893
+jerry maguire 1996	66894
+a few good men 1992	66895
+hoosiers 1986	66896
+the natural 1984	66897
+chariots of fire 1981	66898
+the color purple 1985	66899
+taxi driver 1976	66900
+unforgiven 1992	66901
+dances with wolves 1990	66902
+cast away 2000	66903
+slumdog millionaire 2008	66904
+mr deeds goes to town 1936	66905
+wuthering heights 1939	66906
+mutiny on the bounty 1935	66907
+the godfather 1972	66908
+the godfather part ii 1974	66909
+the godfather part iii 1990	66910
+goodfellas 1990	66911
+scarface 1983	66912
+chinatown 1974	66913
+dog day afternoon 1975	66914
+the sting 1973	66915
+the maltese falcon 1941	66916
+double indemnity 1944	66917
+the big sleep 1946	66918
+the third man 1949	66919
+the public enemy 1931	66920
+touch of evil 1958	66921
+serpico 1973	66922
+heat 1995	66923
+casino 1995	66924
+the usual suspects 1995	66925
+reservoir dogs 1992	66926
+la confidential 1997	66927
+fargo 1996	66928
+the departed 2006	66929
+no country for old men 2007	66930
+se7en 1995	66931
+the silence of the lambs 1991	66932
+once upon a time in america 1984	66933
+bullitt 1968	66934
+in the heat of the night 1967	66935
+catch me if you can 2002	66936
+jaws 1975	66937
+the exorcist 1973	66938
+night of the living dead 1968	66939
+frankenstein 1931	66940
+dracula 1931	66941
+king kong 1933	66942
+the bride of frankenstein 1935	66943
+the invisible man 1933	66944
+the wolf man 1941	66945
+nosferatu 1922	66946
+carrie 1976	66947
+poltergeist 1982	66948
+the omen 1976	66949
+the manchurian candidate 1962	66950
+three days of the condor 1975	66951
+gremlins 1984	66952
+star wars 1977	66953
+the empire strikes back 1980	66954
+return of the jedi 1983	66955
+raiders of the lost ark 1981	66956
+indiana jones and the last crusade 1989	66957
+die hard 1988	66958
+top gun 1986	66959
+the terminator 1984	66960
+terminator 2 judgment day 1991	66961
+predator 1987	66962
+robocop 1987	66963
+first blood 1982	66964
+gladiator 2000	66965
+superman 1978	66966
+superman ii 1980	66967
+goldfinger 1964	66968
+dr no 1962	66969
+from russia with love 1963	66970
+thunderball 1965	66971
+the spy who loved me 1977	66972
+the magnificent seven 1960	66973
+the great escape 1963	66974
+the dirty dozen 1967	66975
+the guns of navarone 1961	66976
+mad max 1979	66977
+enter the dragon 1973	66978
+point break 1991	66979
+the bourne identity 2002	66980
+back to the future 1985	66981
+back to the future part ii 1989	66982
+back to the future part iii 1990	66983
+2001 a space odyssey 1968	66984
+close encounters of the third kind 1977	66985
+alien 1979	66986
+aliens 1986	66987
+blade runner 1982	66988
+a clockwork orange 1971	66989
+planet of the apes 1968	66990
+the day the earth stood still 1951	66991
+forbidden planet 1956	66992
+invasion of the body snatchers 1956	66993
+the war of the worlds 1953	66994
+the thing 1982	66995
+the fly 1986	66996
+edward scissorhands 1990	66997
+willow 1988	66998
+the neverending story 1984	66999
+labyrinth 1986	67000
+the dark crystal 1982	67001
+total recall 1990	67002
+jason and the argonauts 1963	67003
+the 7th voyage of sinbad 1958	67004
+lawrence of arabia 1962	67005
+the ten commandments 1956	67006
+the bridge on the river kwai 1957	67007
+doctor zhivago 1965	67008
+patton 1970	67009
+apocalypse now 1979	67010
+the deer hunter 1978	67011
+full metal jacket 1987	67012
+cleopatra 1963	67013
+el cid 1961	67014
+the longest day 1962	67015
+mutiny on the bounty 1962	67016
+the alamo 1960	67017
+paths of glory 1957	67018
+all quiet on the western front 1930	67019
+sergeant york 1941	67020
