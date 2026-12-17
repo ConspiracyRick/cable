@@ -2338,3 +2338,934 @@ constantine s1 e6 rage of caliban	62718
 constantine s1 e7 blessed are the damned	62719
 constantine s1 e9 the saint of last resorts	62720
 constantine s1 e10 quid pro quo	62721
+cops s1 e7 broward county fl	62722
+cops s1 e13 broward county fl	62723
+cops s2 e1 portland oregon	62724
+cops s2 e7	62725
+cops s2 e8	62726
+cops s2 e9 portland oregon part 9	62727
+cops s2 e10 portland oregon part 10	62728
+cops s2 e13 portland oregon 13	62729
+cops s2 e22 los angeles california 4	62730
+cops s2 e28 las vegas 1 hour special edition	62731
+cops s3 e1 minneapolis minnesota	62732
+cops s3 e3 minneapolis minnesota part 3 womens cops	62733
+cops s3 e4 minneapolis minnesota	62734
+cops s3 e12 las vegas nevada part 2	62735
+cops s3 e17 new jersey part 1	62736
+cops s3 e22 new jersey part 5	62737
+cops s3 e31 houston texas	62738
+cops s3 e38 houston texas 8	62739
+cops s3 e40 las vegas nevada part 8	62740
+cops s3 e41 best of cops 1 florida san diego oregon	62741
+cops s3 e42 best of cops 2	62742
+cops s4 e20 boston massachusetts part 6	62743
+cops s4 e41 washington state king county	62744
+cops s5 e17 dea special edition	62745
+cops s5 e38 phoenix arizona	62746
+cops s6 e28 cleveland ohio in hot pursuit special edition	62747
+cops s6 e33 cleveland ohio part 5	62748
+cops s6 e37 new york city subway special edition	62749
+cops s6 e38 little rock arkansas 1	62750
+cops s7 e3 los angeles california part 16	62751
+cops s7 e6 los angeles california	62752
+cops s7 e7 los angeles california part 20	62753
+cops s7 e8 los angeles california	62754
+cops s7 e10 los angeles california	62755
+cops s7 e12 los angeles california	62756
+cops s7 e13 los angeles california 26	62757
+cops s7 e37 best of cops 3 california arizona	62758
+cops s7 e38 best of cops 4 pomona new york fort worth	62759
+cops s7 e39 best of cops 5 kansas city missouri dallas and fort worth tx	62760
+cops s7 e40 best of cops 6 kansas city denver philadelphia	62761
+cops s7 e41 best of cops 7	62762
+cops s8 e7 tampa florida 6	62763
+cops s8 e16 fort worth texas	62764
+cops s8 e21 buffalo new york	62765
+cops s8 e23 buffalo new york	62766
+cops s8 e25 buffalo new york part 6	62767
+cops s8 e38 orange county california	62768
+cops s8 e39 best chases kansas city cleveland fort worth	62769
+cops s8 e40 best 911 calls fort worth philadelphia denver	62770
+cops s8 e41 best drug busts portland las vegas denver	62771
+cops s8 e42 best stings fort worth las vegas jersey city	62772
+cops s8 e43 classic cops kansas city california	62773
+cops s9 e1 miami florida	62774
+cops s9 e2 miami florida	62775
+cops s9 e3 miami florida	62776
+cops s9 e4 miami florida 14	62777
+cops s9 e5 miami florida	62778
+cops s9 e6 miami florida	62779
+cops s9 e7 miami florida 17	62780
+cops s9 e8 boston lynn massachusetts	62781
+cops s9 e9 providence rhode island part 1	62782
+cops s9 e10 providence rhode island part 2	62783
+cops s9 e11 providence ri boston ma	62784
+cops s9 e12 providence rhode island part 3	62785
+cops s9 e20 pierce county washington 14	62786
+cops s9 e21 pierce county washington 15	62787
+cops s9 e23 pierce county washington	62788
+cops s9 e27 fresno california	62789
+cops s9 e28 fresno california	62790
+cops s9 e30 fresno california	62791
+cops s9 e32 fort myers florida 2	62792
+cops s9 e36 fort myers florida	62793
+cops s10 e1 las vegas nevada part 16	62794
+cops s10 e23 kansas city	62795
+cops s11 e5 atlanta ga 5	62796
+cops s11 e8 virginia beach	62797
+cops s11 e36 phoenix arizona	62798
+cops s13 e40 animals in danger kansas city albuquerque martin county las vegas	62799
+cops s14 e31 500th episode	62800
+cops s16 e1 bad girls mardi gras special edition	62801
+cops s17 e16 las vegas heat	62802
+cops s20 e37 20th anniversary special	62803
+rescue 911 1	62804
+rescue 911 2	62805
+rescue 911 3	62806
+rescue 911 4	62807
+rescue 911 5	62808
+rescue 911 6	62809
+rescue 911 7	62810
+rescue 911 8	62811
+rescue 911 9	62812
+rescue 911 10	62813
+rescue 911 11	62814
+rescue 911 12	62815
+rescue 911 13	62816
+rescue 911 14	62817
+rescue 911 15	62818
+rescue 911 16	62819
+rescue 911 17	62820
+rescue 911 18	62821
+rescue 911 19	62822
+rescue 911 20	62823
+rescue 911 21	62824
+rescue 911 22	62825
+rescue 911 23	62826
+rescue 911 24	62827
+rescue 911 25	62828
+rescue 911 26	62829
+rescue 911 27	62830
+rescue 911 28	62831
+rescue 911 29	62832
+rescue 911 30	62833
+rescue 911 31	62834
+rescue 911 32	62835
+rescue 911 33	62836
+rescue 911 34	62837
+rescue 911 35	62838
+rescue 911 36	62839
+rescue 911 37	62840
+rescue 911 38	62841
+rescue 911 39	62842
+rescue 911 40	62843
+rescue 911 41	62844
+rescue 911 42	62845
+rescue 911 43	62846
+rescue 911 44	62847
+rescue 911 45	62848
+rescue 911 46	62849
+rescue 911 47	62850
+rescue 911 48	62851
+rescue 911 49	62852
+rescue 911 50	62853
+rescue 911 51	62854
+rescue 911 52	62855
+rescue 911 53	62856
+rescue 911 54	62857
+rescue 911 55	62858
+rescue 911 56	62859
+rescue 911 57	62860
+rescue 911 58	62861
+rescue 911 59	62862
+rescue 911 60	62863
+rescue 911 61	62864
+rescue 911 62	62865
+rescue 911 63	62866
+rescue 911 64	62867
+rescue 911 65	62868
+rescue 911 66	62869
+rescue 911 67	62870
+rescue 911 68	62871
+rescue 911 69	62872
+rescue 911 70	62873
+rescue 911 71	62874
+rescue 911 72	62875
+rescue 911 73	62876
+rescue 911 74	62877
+rescue 911 75	62878
+rescue 911 76	62879
+rescue 911 77	62880
+rescue 911 78	62881
+rescue 911 79	62882
+rescue 911 80	62883
+rescue 911 81	62884
+rescue 911 82	62885
+rescue 911 83	62886
+rescue 911 84	62887
+rescue 911 85	62888
+rescue 911 86	62889
+rescue 911 87	62890
+rescue 911 88	62891
+rescue 911 89	62892
+rescue 911 90	62893
+rescue 911 91	62894
+rescue 911 92	62895
+rescue 911 93	62896
+rescue 911 94	62897
+rescue 911 95	62898
+rescue 911 96	62899
+rescue 911 97	62900
+rescue 911 98	62901
+rescue 911 99	62902
+rescue 911 100	62903
+rescue 911 101	62904
+rescue 911 102	62905
+rescue 911 103	62906
+rescue 911 104	62907
+rescue 911 105	62908
+rescue 911 106	62909
+rescue 911 107	62910
+rescue 911 108	62911
+rescue 911 109	62912
+rescue 911 110	62913
+rescue 911 111	62914
+rescue 911 112	62915
+rescue 911 113	62916
+rescue 911 114	62917
+rescue 911 115	62918
+rescue 911 116	62919
+rescue 911 117	62920
+rescue 911 118	62921
+rescue 911 119	62922
+rescue 911 120	62923
+rescue 911 121	62924
+rescue 911 122	62925
+rescue 911 123	62926
+rescue 911 124	62927
+rescue 911 125	62928
+rescue 911 126	62929
+rescue 911 127	62930
+rescue 911 128	62931
+rescue 911 129	62932
+rescue 911 130	62933
+rescue 911 131	62934
+rescue 911 132	62935
+rescue 911 133	62936
+rescue 911 134	62937
+rescue 911 135	62938
+rescue 911 136	62939
+rescue 911 137	62940
+rescue 911 138	62941
+rescue 911 139	62942
+rescue 911 140	62943
+rescue 911 141	62944
+rescue 911 142	62945
+rescue 911 143	62946
+rescue 911 144	62947
+rescue 911 145	62948
+rescue 911 146	62949
+rescue 911 147	62950
+rescue 911 148	62951
+rescue 911 149	62952
+rescue 911 150	62953
+rescue 911 151	62954
+rescue 911 152	62955
+rescue 911 153	62956
+rescue 911 154	62957
+rescue 911 155	62958
+rescue 911 156	62959
+rescue 911 157	62960
+rescue 911 158	62961
+rescue 911 159	62962
+rescue 911 160	62963
+rescue 911 161	62964
+rescue 911 162	62965
+rescue 911 163	62966
+rescue 911 164	62967
+rescue 911 165	62968
+rescue 911 166	62969
+rescue 911 167	62970
+rescue 911 168	62971
+rescue 911 169	62972
+rescue 911 170	62973
+rescue 911 171	62974
+rescue 911 172	62975
+rescue 911 173	62976
+rescue 911 174	62977
+rescue 911 175	62978
+rescue 911 176	62979
+rescue 911 177	62980
+rescue 911 178	62981
+rescue 911 179	62982
+rescue 911 180	62983
+rescue 911 181	62984
+rescue 911 182	62985
+rescue 911 183	62986
+rescue 911 184	62987
+rescue 911 185	62988
+rescue 911 186	62989
+rescue 911 187	62990
+rescue 911 188	62991
+rescue 911 189	62992
+rescue 911 190	62993
+rescue 911 191	62994
+rescue 911 192	62995
+rescue 911 193	62996
+rescue 911 194	62997
+rescue 911 195	62998
+rescue 911 196	62999
+rescue 911 197	63000
+rescue 911 198	63001
+rescue 911 199	63002
+rescue 911 200	63003
+rescue 911 201	63004
+rescue 911 202	63005
+rescue 911 203	63006
+rescue 911 204	63007
+rescue 911 205	63008
+rescue 911 206	63009
+rescue 911 207	63010
+rescue 911 208	63011
+rescue 911 209	63012
+rescue 911 210	63013
+rescue 911 211	63014
+rescue 911 212	63015
+rescue 911 213	63016
+rescue 911 214	63017
+rescue 911 215	63018
+rescue 911 216	63019
+rescue 911 217	63020
+rescue 911 218	63021
+rescue 911 219	63022
+rescue 911 220	63023
+rescue 911 221	63024
+rescue 911 222	63025
+rescue 911 223	63026
+rescue 911 224	63027
+rescue 911 225	63028
+rescue 911 226	63029
+rescue 911 227	63030
+rescue 911 228	63031
+rescue 911 229	63032
+rescue 911 230	63033
+rescue 911 231	63034
+rescue 911 232	63035
+rescue 911 233	63036
+worlds wildest police videos special worlds scariest police chases 1997	63037
+worlds wildest police videos special worlds scariest police chases 2 1997	63038
+worlds wildest police videos special worlds scariest police chases 3 1997	63039
+worlds wildest police videos special worlds scariest police chases 4 1998	63040
+worlds wildest police videos special worlds scariest police chases 5 1998	63041
+worlds wildest police videos special worlds scariest police chases 6 1999	63042
+worlds wildest police videos special worlds scariest police shootouts 1997	63043
+worlds wildest police videos special worlds scariest police shootouts 2 1997	63044
+worlds wildest police videos special surviving the moment of impact	63045
+worlds wildest police videos special surviving the moment of impact 2 1998	63046
+worlds wildest police videos special surviving the moment of impact 3	63047
+worlds wildest police videos special surviving the moment of impact 4	63048
+worlds wildest police videos special worlds worst drivers caught on tape	63049
+worlds wildest police videos special worlds worst drivers caught on tape 2	63050
+worlds wildest police videos special worlds worst drivers caught on tape 3	63051
+worlds wildest police videos special worlds most shocking moments caught on tape 2 1999	63052
+worlds wildest police videos special worlds most shocking moments caught on tape 3 1999	63053
+worlds wildest police videos special worlds scariest police stings	63054
+worlds wildest police videos special prisoners out of control	63055
+worlds wildest police videos special riots mobs out of control	63056
+worlds wildest police videos special train wrecks	63057
+worlds wildest police videos special getting a ticket in america	63058
+worlds wildest police videos special special forces	63059
+worlds wildest police videos special worlds most dangerous police chases	63060
+worlds wildest police videos special worlds fastest police chases	63061
+worlds wildest police videos special worlds craziest police chases	63062
+worlds wildest police videos s1 e1 high speed car chase	63063
+worlds wildest police videos s1 e2 russian mafia footage	63064
+worlds wildest police videos s1 e3 california riots	63065
+worlds wildest police videos s1 e4 montana car chase	63066
+worlds wildest police videos s1 e5 riot in tahiti	63067
+worlds wildest police videos s1 e6 armed with a sword	63068
+worlds wildest police videos s2 e1 longest prison riot in history	63069
+worlds wildest police videos s2 e2 soccer game riot	63070
+worlds wildest police videos s2 e3 armed standoff	63071
+worlds wildest police videos s2 e4 riots in nicaragua	63072
+worlds wildest police videos s2 e5 amazing police chases and car crashes	63073
+worlds wildest police videos s2 e6 massive fireworks disaster	63074
+worlds wildest police videos s2 e7 helicopter pursuit	63075
+worlds wildest police videos s2 e8 bank heist	63076
+worlds wildest police videos s2 e9 atm robbery	63077
+worlds wildest police videos s2 e10 riot at college football game	63078
+worlds wildest police videos s2 e11 riots in brazil	63079
+worlds wildest police videos s2 e12 store robbery footage	63080
+worlds wildest police videos s2 e13 hostage situation footage	63081
+worlds wildest police videos s2 e14 hostage situation in brazil	63082
+worlds wildest police videos s2 e15 mugging footage	63083
+worlds wildest police videos s2 e16 belligerent drunk driver	63084
+worlds wildest police videos s2 e17 trapped in a burning vehicle	63085
+worlds wildest police videos s2 e18 hate march	63086
+worlds wildest police videos s2 e19 jumper	63087
+worlds wildest police videos s2 e20 resisting arrest	63088
+worlds wildest police videos s3 e1 brazen bank robber	63089
+worlds wildest police videos s3 e2 worlds worst drivers	63090
+worlds wildest police videos s3 e3 most dangerous crashes	63091
+worlds wildest police videos s3 e4 football riot in the netherlands	63092
+worlds wildest police videos s3 e5 high speed chases	63093
+worlds wildest police videos s3 e6 grieving father attacks his sons killers	63094
+worlds wildest police videos s3 e7 most dangerous chases	63095
+worlds wildest police videos s3 e8 strangest police chases	63096
+worlds wildest police videos s3 e9 arson footage	63097
+worlds wildest police videos s3 e10 riots in australia	63098
+worlds wildest police videos s3 e11 mailman hires hitman	63099
+worlds wildest police videos s3 e12 riots in kenya	63100
+worlds wildest police videos s4 e1 dangerous crashes and chases	63101
+worlds wildest police videos s4 e2 craziest chases	63102
+worlds wildest police videos s4 e3 robbers on the run	63103
+worlds wildest police videos s4 e4 california police videos	63104
+worlds wildest police videos s4 e5 armed parolee	63105
+worlds wildest police videos s4 e6 cop killer	63106
+worlds wildest police videos s4 e7 wanted drug dealer	63107
+worlds wildest police videos s4 e8 backroad pursuit	63108
+worlds wildest police videos s4 e9 liquor store robbery footage	63109
+worlds wildest police videos s4 e10 truck theft	63110
+worlds wildest police videos s4 e11 parole violation	63111
+worlds wildest police videos s4 e12 speed in real life	63112
+worlds wildest police videos s4 e13 fleeing crooks get caught	63113
+worlds wildest police videos s4 e14 nevada police chase	63114
+worlds wildest police videos s4 e15 muggers in michigan	63115
+worlds wildest police videos s4 e16 convenience store crooks	63116
+worlds wildest police videos s4 e17 shooting outside the white house	63117
+worlds wildest police videos s4 e18 armed drug dealer	63118
+worlds wildest police videos s5 e1	63119
+worlds wildest police videos s5 e2	63120
+worlds wildest police videos s5 e3	63121
+worlds wildest police videos s5 e4	63122
+worlds wildest police videos s5 e5	63123
+worlds wildest police videos s5 e6	63124
+worlds wildest police videos s5 e7	63125
+worlds wildest police videos s5 e8	63126
+worlds wildest police videos s5 e9	63127
+worlds wildest police videos s5 e10	63128
+worlds wildest police videos s5 e11	63129
+worlds wildest police videos s5 e12	63130
+worlds wildest police videos s5 e13	63131
+disorderly conduct video on patrol s1 e1	63132
+disorderly conduct video on patrol s1 e2	63133
+disorderly conduct video on patrol s1 e3	63134
+disorderly conduct video on patrol s1 e4	63135
+disorderly conduct video on patrol s1 e5	63136
+disorderly conduct video on patrol s1 e6	63137
+disorderly conduct video on patrol s1 e7	63138
+disorderly conduct video on patrol s1 e8	63139
+disorderly conduct video on patrol s1 e9	63140
+disorderly conduct video on patrol s1 e10	63141
+disorderly conduct video on patrol s1 e11	63142
+disorderly conduct video on patrol s1 e12	63143
+disorderly conduct video on patrol s1 e13	63144
+disorderly conduct video on patrol s1 e14	63145
+disorderly conduct video on patrol s1 e15	63146
+disorderly conduct video on patrol s1 e16	63147
+disorderly conduct video on patrol s1 e17	63148
+disorderly conduct video on patrol s1 e18	63149
+disorderly conduct video on patrol s1 e19	63150
+disorderly conduct video on patrol s1 e20	63151
+disorderly conduct video on patrol s1 e21	63152
+disorderly conduct video on patrol s1 e22	63153
+disorderly conduct video on patrol s1 e23	63154
+disorderly conduct video on patrol s1 e24	63155
+disorderly conduct video on patrol s1 e25	63156
+disorderly conduct video on patrol s1 e26	63157
+americas dumbest criminals series premiere return to cinder	63158
+americas dumbest criminals s1 e2 funky footwork	63159
+americas dumbest criminals s1 e3 two bits	63160
+americas dumbest criminals s1 e4 pull over and wake up	63161
+americas dumbest criminals s1 e5 kickstand blues	63162
+americas dumbest criminals s1 e6 the bagman	63163
+americas dumbest criminals s1 e7 fooled you	63164
+americas dumbest criminals s1 e8 social climber	63165
+americas dumbest criminals s1 e9 dont call the police	63166
+americas dumbest criminals s1 e11 skunk driver	63167
+americas dumbest criminals s1 e12 buck naked	63168
+americas dumbest criminals s1 e13 name game	63169
+americas dumbest criminals s1 e14 who is it	63170
+americas dumbest criminals s1 e15 a real drunk driver	63171
+americas dumbest criminals s1 e16 he cant run	63172
+americas dumbest criminals s1 e17 beer box bandit	63173
+americas dumbest criminals s1 e18 an affair to forget	63174
+americas dumbest criminals s1 e19 something more comfortable	63175
+americas dumbest criminals s1 e20 tooling around town	63176
+americas dumbest criminals s1 e21 crime time live	63177
+americas dumbest criminals s1 e22 one way ticket to jail	63178
+americas dumbest criminals s1 e23 debriefing	63179
+americas dumbest criminals s1 e24 search me	63180
+americas dumbest criminals s1 e25 dui elvis	63181
+americas dumbest criminals s1 e26 bad luck brown	63182
+americas dumbest criminals s2 e1 sticking to the job	63183
+americas dumbest criminals s2 e2 towing nowhere fast	63184
+americas dumbest criminals s2 e3 keyless klutz	63185
+americas dumbest criminals s2 e4 dial a narc	63186
+americas dumbest criminals s2 e5 asinine alibis	63187
+americas dumbest criminals s2 e6 stuffed turkey	63188
+americas dumbest criminals s2 e7 courting trouble	63189
+americas dumbest criminals s2 e8 bottle up robber	63190
+americas dumbest criminals s2 e9 shell shocked	63191
+americas dumbest criminals s2 e10 crate escape	63192
+americas dumbest criminals s2 e11 caught off guard	63193
+americas dumbest criminals s2 e12 easy offed	63194
+americas dumbest criminals s2 e13 the boulder the stupider	63195
+americas dumbest criminals s2 e14 helping hands	63196
+americas dumbest criminals s2 e15 lights camera busted	63197
+americas dumbest criminals s2 e16 roller bullies	63198
+americas dumbest criminals s2 e19 a boatload of bozos	63199
+americas dumbest criminals s2 e20 chilly willy stikes a pose	63200
+americas dumbest criminals s2 e21 follow the loser	63201
+americas dumbest criminals s2 e23 an indecent proposal	63202
+americas dumbest criminals s2 e24 halloween hoodlum	63203
+americas dumbest criminals s2 e25 moronic macarena	63204
+americas dumbest criminals s2 e26 the wrong crustacean	63205
+americas dumbest criminals s3 e1 best dressed burglars	63206
+americas dumbest criminals s3 e2 man vs machine	63207
+americas dumbest criminals s3 e3 funeral flare up	63208
+americas dumbest criminals s3 e5 rookie robbery	63209
+americas dumbest criminals s3 e6 restroom robber	63210
+americas dumbest criminals s3 e7 squirreled away	63211
+americas dumbest criminals s3 e8 singing for supper	63212
+americas dumbest criminals s3 e9 private peeping tom	63213
+americas dumbest criminals s3 e10 stealing stinks	63214
+americas dumbest criminals s3 e11 stool pigeon	63215
+americas dumbest criminals s3 e12 half baked burglary	63216
+americas dumbest criminals s3 e13 bumper crop	63217
+americas dumbest criminals s3 e14 on thin ice	63218
+americas dumbest criminals s3 e15 meter maid rescue	63219
+americas dumbest criminals s3 e16 chimney surprise	63220
+americas dumbest criminals s3 e17 pot pup	63221
+americas dumbest criminals s3 e18 picture perfect	63222
+americas dumbest criminals s3 e19 sticky fingers	63223
+americas dumbest criminals s3 e20 houdumbi	63224
+americas dumbest criminals s3 e21 saucy saga	63225
+americas dumbest criminals s3 e22 whose got mail	63226
+americas dumbest criminals s3 e23 need a lift	63227
+americas dumbest criminals s3 e25 diaper boy	63228
+americas dumbest criminals s3 e26 sleepy service	63229
+americas dumbest criminals s4 e1 blunted buglary	63230
+americas dumbest criminals s4 e2 21 gun target	63231
+americas dumbest criminals s4 e3 up in smoke	63232
+americas dumbest criminals s4 e4 carry out bandits	63233
+americas dumbest criminals s4 e5 back breaking burden	63234
+americas dumbest criminals s4 e6 waking nightmare	63235
+americas dumbest criminals s4 e7 artificial dummy	63236
+americas dumbest criminals s4 e8 run away cyclist	63237
+americas dumbest criminals s4 e9 brain freeze bandit	63238
+americas dumbest criminals s4 e10 half ton of trouble	63239
+americas dumbest criminals s4 e11 courting disaster	63240
+americas dumbest criminals s4 e12 dynamite date	63241
+americas dumbest criminals s4 e13 mannequin mystery	63242
+americas dumbest criminals s4 e14 clowning around	63243
+americas dumbest criminals s4 e15 donut thief	63244
+americas dumbest criminals s4 e16 buckle under pressure	63245
+americas dumbest criminals s4 e17 collared criminal	63246
+americas dumbest criminals s4 e18 crack pipe crackpot	63247
+americas dumbest criminals s4 e19 invasion of privacy	63248
+americas dumbest criminals s4 e20 confetti money	63249
+americas dumbest criminals s4 e22 clean up crew	63250
+americas dumbest criminals s4 e23 recipe for disaster	63251
+americas dumbest criminals s4 e24 pinata surprise	63252
+americas dumbest criminals s4 e25 not so clean getaway	63253
+americas dumbest criminals s4 e26 check your bags	63254
+live pd special top 10 drug busts	63255
+live pd special top 10 moments	63256
+live pd special top 10 k9 moments	63257
+live pd special top 10 animals on the loose	63258
+live pd special officers look back live	63259
+live pd special wanted live	63260
+live pd special top 40 moments of 2019	63261
+live pd special top 40 moments of 2019 part 2	63262
+police 24 7 s1 e1 keep the streets safe from crime	63263
+police 24 7 s1 e2 close shave	63264
+police 24 7 s1 e3 patients and patience	63265
+police 24 7 s1 e4 into the woods	63266
+police 24 7 s1 e5 on the run	63267
+police 24 7 s1 e6 three stops youre out	63268
+police 24 7 s1 e7 outrunning the law	63269
+police 24 7 s1 e8 you again	63270
+forensic files s1 e1 the disappearance of helle crafts	63271
+forensic files s1 e2 the magic bullet	63272
+forensic files s1 e3 the house that roared	63273
+forensic files s1 e5 planted evidence	63274
+forensic files s1 e6 southside strangler	63275
+forensic files s1 e7 legionnaires disease	63276
+forensic files s1 e8 the wilson murder	63277
+forensic files s1 e9 deadly neighborhoods	63278
+forensic files s1 e10 insect clues	63279
+forensic files s1 e11 outbreak	63280
+forensic files s1 e12 the list murders	63281
+forensic files s2 e1 the common thread	63282
+forensic files s2 e2 the dirty deed	63283
+forensic files s2 e3 killer fog	63284
+forensic files s2 e4 sex lies and dna	63285
+forensic files s2 e5 bitter potion	63286
+forensic files s2 e6 the blood trail	63287
+forensic files s2 e7 fatal fungus	63288
+forensic files s2 e8 charred remains	63289
+forensic files s2 e9 somethings fishy	63290
+forensic files s2 e11 postal mortem	63291
+forensic files s2 e12 micro clues	63292
+forensic files s3 e1 without a trace	63293
+forensic files s3 e2 knot for everyone	63294
+forensic files s3 e3 the talking skull	63295
+forensic files s3 e5 deadly delivery	63296
+forensic files s3 e6 similar circumstances	63297
+forensic files s3 e7 grave evidence	63298
+forensic files s3 e8 deadly formula	63299
+forensic files s3 e9 beaten by a hair	63300
+forensic files s3 e10 crime seen	63301
+forensic files s3 e11 speck of evidence	63302
+forensic files s3 e12 broken bond	63303
+forensic files s3 e13 out of the ashes	63304
+forensic files s4 e1 invisible intruder	63305
+forensic files s4 e2 the killing room	63306
+forensic files s4 e3 ultimate betrayal	63307
+forensic files s4 e4 cement the case	63308
+forensic files s4 e5 innocence lost	63309
+forensic files s4 e6 til death do us part	63310
+forensic files s4 e7 ties that bind	63311
+forensic files s4 e8 body of evidence	63312
+forensic files s4 e9 accident or murder	63313
+forensic files s4 e10 core evidence	63314
+forensic files s4 e11 haunting vision	63315
+forensic files s4 e12 with every breath	63316
+forensic files s4 e13 slippery motives	63317
+forensic files s5 e1 badge of deceit	63318
+forensic files s5 e2 dew process	63319
+forensic files s5 e3 a woman scorned	63320
+forensic files s5 e4 a voice from beyond	63321
+forensic files s5 e5 burning ambition	63322
+forensic files s5 e7 trail of truth	63323
+forensic files s5 e8 material evidence	63324
+forensic files s5 e9 killigraphy	63325
+forensic files s5 e10 nursery crimes	63326
+forensic files s5 e11 lasting impression	63327
+forensic files s5 e12 foundation of lies	63328
+forensic files s5 e13 unholy vows	63329
+forensic files s5 e14 broken promises	63330
+forensic files s5 e15 time will tell	63331
+forensic files s5 e16 second shot at love	63332
+forensic files s5 e17 journey to justice	63333
+forensic files s5 e18 video diary	63334
+forensic files s5 e19 deadly knowledge	63335
+forensic files s6 e1 missing in time	63336
+forensic files s6 e2 missing pearl	63337
+forensic files s6 e3 mans best friend	63338
+forensic files s6 e4 hand delivered	63339
+forensic files s6 e6 fire dot com	63340
+forensic files s6 e7 mistaken for dead	63341
+forensic files s6 e8 frozen evidence	63342
+forensic files s6 e9 soft touch	63343
+forensic files s6 e10 church disappearance	63344
+forensic files s6 e11 photo finish	63345
+forensic files s6 e12 whodunit	63346
+forensic files s6 e13 horse play	63347
+forensic files s6 e14 treads and threads	63348
+forensic files s6 e15 killers cattle log	63349
+forensic files s6 e16 skin of her teeth	63350
+forensic files s6 e17 line of fire	63351
+forensic files s6 e18 bad blood	63352
+forensic files s6 e19 pure evil	63353
+forensic files s6 e20 root of all evil	63354
+forensic files s6 e21 where the blood drops	63355
+forensic files s6 e22 punch line	63356
+forensic files s6 e23 sibling rivalry	63357
+forensic files s6 e24 pastoral care	63358
+forensic files s6 e25 bagging a killer	63359
+forensic files s6 e26 double trouble	63360
+forensic files s6 e27 cats flies snapshots	63361
+forensic files s6 e28 naked justice	63362
+forensic files s6 e29 treading not so lightly	63363
+forensic files s6 e30 shopping spree	63364
+forensic files s7 e2 forever hold your peace	63365
+forensic files s7 e3 reel danger	63366
+forensic files s7 e4 whos your daddy	63367
+forensic files s7 e5 the alibi	63368
+forensic files s7 e7 purr fect match	63369
+forensic files s7 e8 bio attack	63370
+forensic files s7 e9 a shot in the dark	63371
+forensic files s7 e10 without a prayer	63372
+forensic files s7 e11 a clutch of witnesses	63373
+forensic files s7 e12 scouts honor	63374
+forensic files s7 e13 a touching recollection	63375
+forensic files s7 e14 a leg to stand on	63376
+forensic files s7 e15 partners in crime	63377
+forensic files s7 e16 within a hair	63378
+forensic files s7 e17 chief evidence	63379
+forensic files s7 e18 a bitter pill to swallow	63380
+highway patrol s1 e1 prison break	63381
+highway patrol s1 e2 machine story copter	63382
+highway patrol s1 e3 reckless driving	63383
+highway patrol s1 e4 lookout	63384
+highway patrol s1 e5 gambling	63385
+highway patrol s1 e6 hitchhiker	63386
+highway patrol s1 e7 desert town	63387
+highway patrol s1 e8 radio active	63388
+highway patrol s1 e9 reformed criminal	63389
+highway patrol s1 e10 father thief	63390
+highway patrol s1 e11 retired gangster	63391
+highway patrol s1 e12 phony insurance	63392
+highway patrol s1 e13 escort	63393
+highway patrol s1 e14 resort	63394
+highway patrol s1 e15 girl bandit	63395
+highway patrol s1 e16 mountain copter	63396
+highway patrol s1 e17 lie detector	63397
+highway patrol s1 e18 scared cop	63398
+highway patrol s1 e19 harbor story	63399
+highway patrol s1 e20 hit & run	63400
+highway patrol s1 e21 car theft	63401
+highway patrol s1 e22 human bomb	63402
+highway patrol s1 e23 plane crash	63403
+highway patrol s1 e24 desert copter	63404
+highway patrol s1 e25 plant robbery	63405
+highway patrol s1 e26 released convict	63406
+highway patrol s1 e27 motorcycle a	63407
+highway patrol s1 e28 mental patient	63408
+highway patrol s1 e29 license plates	63409
+highway patrol s1 e30 hitchhikker dies	63410
+highway patrol s1 e31 blast area copter	63411
+highway patrol s1 e32 anti toxin	63412
+highway patrol s1 e33 dead patrolman	63413
+highway patrol s1 e34 art robbery	63414
+highway patrol s1 e35 runaway boy	63415
+highway patrol s1 e36 taxi	63416
+highway patrol s1 e37 missing witness	63417
+highway patrol s1 e38 prospector	63418
+highway patrol s1 e39 christmas story	63419
+adam 12 s1 e1 the impossible mission	63420
+adam 12 s1 e2 the color tv bandit	63421
+adam 12 s1 e3 its just a little dent isnt it	63422
+adam 12 s1 e4 reed the dicks have their job and we have ours	63423
+adam 12 s1 e5 youre not the first guys had the problem	63424
+adam 12 s1 e6 and you want me to get married	63425
+adam 12 s1 e7 i feel like a fool malloy	63426
+adam 12 s1 e8 el presidente	63427
+adam 12 s1 e9 someone stole my lawn	63428
+adam 12 s1 e10 producer	63429
+adam 12 s1 e11 the boa constrictor	63430
+adam 12 s1 e12 the runaway	63431
+adam 12 s1 e13 christmas the yellow dump truck	63432
+adam 12 s1 e14 the long walk	63433
+adam 12 s1 e15 jimmy eisleys dealing smack	63434
+adam 12 s1 e16 grand theft horse	63435
+adam 12 s1 e17 it all happened so fast	63436
+adam 12 s1 e18 you blew it	63437
+adam 12 s1 e19 a jumper code two	63438
+adam 12 s1 e20 im still a cop	63439
+adam 12 s1 e21 we cant walk away from it	63440
+adam 12 s1 e22 a dead cop cant help anyone	63441
+adam 12 s1 e23 he he was trying to kill me	63442
+adam 12 s1 e24 boy the things you do for the job	63443
+adam 12 s1 e25 tell him he pushed back a little too hard	63444
+adam 12 s1 e26 so this little guy goes into this bar and	63445
+dragnet s1 e1 the human bomb	63446
+dragnet s1 e2 the big actor	63447
+dragnet s1 e3 the big death	63448
+dragnet s1 e4 the big mother	63449
+dragnet s1 e5 the big cast	63450
+dragnet s1 e7 the big parrot	63451
+dragnet s1 e11 the big september man	63452
+dragnet s1 e12 the big phone call	63453
+dragnet s1 e13 the big casing	63454
+dragnet s1 e14 the big lamp	63455
+dragnet s2 e1 the big jump	63456
+dragnet s2 e2 the big sorrow	63457
+dragnet s2 e4 the big seventeen	63458
+dragnet s2 e7 the big 22 rifle for christmas	63459
+dragnet s2 e9 the big grandma	63460
+dragnet s2 e11 the big show	63461
+dragnet s2 e14 the big hate	63462
+dragnet s2 e18 the big run	63463
+dragnet s2 e19 the big break	63464
+dragnet s2 e20 the big light	63465
+dragnet s2 e22 the big test	63466
+dragnet s2 e26 the big frank	63467
+dragnet s2 e27 the big lease	63468
+dragnet s2 e28 the big hands	63469
+dragnet s2 e32 the big barrette	63470
+dragnet s2 e33 the big dance	63471
+code 3 pilot red light and siren	63472
+code 3 s1 e1 the rookie sheriff	63473
+code 3 s1 e2 the road back	63474
+code 3 s1 e3 the print with a face	63475
+code 3 s1 e4 the guilty ones	63476
+code 3 s1 e5 the menace	63477
+code 3 s1 e6 the uninvited	63478
+code 3 s1 e7 the greener grass	63479
+code 3 s1 e8 the fugitive	63480
+code 3 s1 e9 the fishing trip	63481
+code 3 s1 e10 gold in an old tin can	63482
+code 3 s1 e11 the bite	63483
+code 3 s1 e12 the oil well incident	63484
+code 3 s1 e13 the water skier	63485
+code 3 s1 e14 suspect number one	63486
+code 3 s1 e15 junk detail	63487
+code 3 s1 e16 an ounce of prevention	63488
+code 3 s1 e17 the trap	63489
+code 3 s1 e18 the thief	63490
+code 3 s1 e19 revolt on the freeway	63491
+code 3 s1 e20 case 2206	63492
+code 3 s1 e21 the sniper	63493
+code 3 s1 e22 family on trial	63494
+code 3 s1 e23 the nelson case	63495
+code 3 s1 e24 the hired man	63496
+code 3 s1 e25 the ashes will whisper	63497
+code 3 s1 e26 charged bottle	63498
+code 3 s1 e27 you cant kill a marine	63499
+code 3 s1 e28 the man with many names	63500
+code 3 s1 e29 the misery chisellers	63501
+code 3 s1 e30 a night of terror	63502
+code 3 s1 e31 harbor incident	63503
+code 3 s1 e32 bail out	63504
+code 3 s1 e33 the killer	63505
+code 3 s1 e34 death in an alley	63506
+code 3 s1 e35 lonesome whistle	63507
+code 3 s1 e36 999	63508
+code 3 s1 e37 the search	63509
+code 3 s1 e38 sunset strip	63510
+code 3 s1 e39 the benson case	63511
+police squad s1 e1 a substantial gift the broken promise	63512
+police squad s1 e2 ring of fear a dangerous assignment	63513
+police squad s1 e3 the butler did it a bird in the hand	63514
+police squad s1 e4 revenge and remorse the guilty alibi	63515
+police squad s1 e5 rendezvous at big gulch terror in the neighborhood	63516
+police squad s1 e6 testimony of evil dead men dont laugh	63517
+hill street blues s1 e1 hill street station pilot	63518
+hill street blues s1 e2 presidential fever	63519
+hill street blues s1 e3 politics as usual	63520
+hill street blues s1 e4 can world war iii be an attitude	63521
+hill street blues s1 e5 double jeopardy	63522
+hill street blues s1 e6 film at eleven	63523
+hill street blues s1 e7 choice cut	63524
+hill street blues s1 e8 up in arms	63525
+hill street blues s1 e9 your kind my kind humankind	63526
+hill street blues s1 e10 gatorbait	63527
+hill street blues s1 e11 life death eternity	63528
+hill street blues s1 e12 i never promised you a rose marvin	63529
+hill street blues s1 e13 fecund hand rose	63530
+hill street blues s1 e14 rites of spring part 1	63531
+hill street blues s1 e15 rites of spring part 2	63532
+hill street blues s1 e16 jungle madness part 1	63533
+hill street blues s1 e17 jungle madness part 2	63534
+hunter s1 e1 hunter pilot	63535
+hunter s1 e2 hard contract	63536
+hunter s1 e3 the hot grounder	63537
+hunter s1 e4 a long way from la	63538
+hunter s1 e5 legacy	63539
+hunter s1 e6 flight on a dead pigeon	63540
+hunter s1 e7 pen pals	63541
+hunter s1 e8 dead or alive	63542
+hunter s1 e9 high bleacher man	63543
+hunter s1 e10 the shooter	63544
+hunter s1 e11 the garbage man	63545
+hunter s1 e12 the avenging angel	63546
+hunter s1 e13 the snow queen part 1	63547
+hunter s1 e14 the snow queen part 2	63548
+hunter s1 e15 the beach boy	63549
+hunter s1 e16 guilty	63550
+hunter s1 e17 the last kill	63551
+hunter s1 e18 fire man	63552
+hunter s1 e19 sniper	63553
+hunter s2 e1 case x	63554
+hunter s2 e2 night of the dragons	63555
+hunter s2 e3 the biggest man in town	63556
+crime story s1 e1 pilot	63557
+crime story s1 e3 shadow dancer	63558
+crime story s1 e4 the st louis book of blues	63559
+crime story s1 e5 the war	63560
+crime story s1 e6 abrams for the defense	63561
+crime story s1 e7 pursuit of a wanted felon	63562
+crime story s1 e8 old friends dead ends	63563
+crime story s1 e9 justice hits the skids	63564
+crime story s1 e10 for love or money	63565
+crime story s1 e11 crime pays	63566
+crime story s1 e12 hide and go thief	63567
+crime story s1 e13 strange bedfellows	63568
+crime story s1 e14 fatal crossroads	63569
+crime story s1 e15 torello on trial	63570
+crime story s1 e16 the kingdom of money	63571
+crime story s1 e17 the battle of las vegas	63572
+crime story s1 e18 the survivor	63573
+crime story s1 e19 the pinnacle	63574
+crime story s1 e20 top of the world	63575
+crime story s1 e21 ground zero	63576
+crime story s2 e1 the senator the movie star and the mob	63577
+crime story s2 e2 blast from the past	63578
+naked city s1 e1 meridian	63579
+naked city s1 e2 nickel ride	63580
+naked city s1 e3 line of duty	63581
+naked city s1 e4 sidewalk fisherman	63582
+naked city s1 e5 violent circle	63583
+naked city s1 e6 stakeout	63584
+naked city s1 e7 no more rumbles	63585
+naked city s1 e8 belvedere tower	63586
+naked city s1 e9 the bird guard	63587
+naked city s1 e10 the other face of goodness	63588
+naked city s1 e11 lady bug lady bug	63589
+naked city s1 e12 susquehanna 4 7568	63590
+naked city s1 e13 and a merry christmas to the force on patrol	63591
+naked city s1 e14 the explosive heart	63592
+naked city s1 e15 the manhole	63593
+naked city s1 e16 even crows sing good	63594
+naked city s1 e17 burst of passion	63595
+naked city s1 e18 goodbye my lady love	63596
+naked city s1 e19 the shield	63597
+naked city s1 e20 one to get lost	63598
+naked city s1 e21 hey teach	63599
+naked city s1 e22 ticker tape	63600
+naked city s1 e23 fire island	63601
+naked city s1 e24 ten cent dreams	63602
+naked city s1 e25 the bumper	63603
+naked city s1 e26 a running of bulls	63604
+the rookies s0 e1 pilot	63605
+the rookies s1 e1 concrete valley neon sky	63606
+the rookies s1 e2 dead like a lost dream	63607
+the rookies s1 e3 the informant	63608
+the rookies s1 e4 the commitment	63609
+the rookies s1 e5 covenant with death	63610
+the rookies s1 e6 time is the fire	63611
+the rookies s1 e7 the bear that didn t get up	63612
+the rookies s1 e8 dirge for sunday	63613
+the rookies s1 e9 the good die young	63614
+the rookies s1 e10 to taste of terror	63615
+the rookies s1 e11 a deadly velocity	63616
+the rookies s1 e12 a bloody shade of blue	63617
+the rookies s1 e13 a very special piece of ground	63618
+the rookies s1 e14 rabbits on the runway	63619
+the rookies s1 e15 tarnished idol	63620
+the rookies s1 e16 crossfire	63621
+the rookies s1 e17 snow job	63622
+the rookies s1 e18 point of impact	63623
+the rookies s1 e19 three hours to kill	63624
+the rookies s1 e20 the wheel of death	63625
+the rookies s1 e21 life robbery	63626
+the rookies s1 e22 a farewell tree from marly	63627
+starsky & hutch s2 e1 the las vegas strangler part i	63628
+starsky & hutch s2 e2 the las vegas strangler part ii	63629
+starsky & hutch s2 e3 little girl lost	63630
+starsky & hutch s2 e4 bust amboy	63631
+starsky & hutch s2 e5 murder at sea part i	63632
+starsky & hutch s2 e6 murder at sea part ii	63633
+starsky & hutch s2 e7 vendetta	63634
+starsky & hutch s2 e8 gillian	63635
+starsky & hutch s2 e9 vampire	63636
+starsky & hutch s2 e10 the specialist	63637
+starsky & hutch s2 e11 the psychic	63638
+starsky & hutch s2 e12 tap dancing her way right back into my heart	63639
+starsky & hutch s2 e13 iron mike	63640
+starsky & hutch s2 e14 nightmare	63641
+starsky & hutch s2 e15 bloodbath	63642
+starsky & hutch s2 e16 huggy bear and the turkey	63643
+starsky & hutch s2 e17 the set up part i	63644
+starsky & hutch s2 e18 the set up part ii	63645
+starsky & hutch s2 e19 survival	63646
+starsky & hutch s2 e20 starskys lady	63647
+starsky & hutch s2 e21 the committee	63648
+starsky & hutch s2 e22 the velvet jungle	63649
+starsky & hutch s2 e23 long walk down a short dirt road	63650
+starsky & hutch s2 e24 murder on stage 17 part i	63651
+starsky & hutch s2 e25 murder on stage 17 part ii	63652
