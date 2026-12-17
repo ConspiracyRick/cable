@@ -2637,3 +2637,260 @@ the alamo 1960	67017
 paths of glory 1957	67018
 all quiet on the western front 1930	67019
 sergeant york 1941	67020
+die hard 1988	67021
+die hard with a vengeance 1995	67022
+the terminator 1984	67023
+terminator 2 judgment day 1991	67024
+terminator 3 rise of the machines 2003	67025
+first blood 1982	67026
+rambo first blood part ii 1985	67027
+rambo iii 1988	67028
+rocky 1976	67029
+rocky iv 1985	67030
+rocky v 1990	67031
+rocky balboa 2006	67032
+predator 1987	67033
+predator 2 1990	67034
+commando 1985	67035
+total recall 1990	67036
+speed 2 cruise control 1997	67037
+the rock 1996	67038
+con air 1997	67039
+bad boys for life 2020	67040
+rush hour 3 2007	67041
+the matrix reloaded 2003	67042
+the matrix revolutions 2003	67043
+the bourne supremacy 2004	67044
+the bourne ultimatum 2007	67045
+the bourne legacy 2012	67046
+jason bourne 2016	67047
+the fast and the furious tokyo drift 2006	67048
+fast & furious 2009	67049
+fast five 2011	67050
+fast & furious 6 2013	67051
+furious 7 2015	67052
+the fate of the furious 2017	67053
+hobbs & shaw 2019	67054
+john wick 2014	67055
+john wick chapter 2 2017	67056
+taken 2008	67057
+iron man 2 2010	67058
+iron man 3 2013	67059
+the incredible hulk 2008	67060
+thor 2011	67061
+thor the dark world 2013	67062
+captain america the first avenger 2011	67063
+captain america civil war 2016	67064
+avengers age of ultron 2015	67065
+avengers infinity war 2018	67066
+avengers endgame 2019	67067
+ant man 2015	67068
+doctor strange 2016	67069
+black panther 2018	67070
+the amazing spider man 2012	67071
+the amazing spider man 2 2014	67072
+spider man homecoming 2017	67073
+x men 2000	67074
+x2 2003	67075
+x men the last stand 2006	67076
+x men origins wolverine 2009	67077
+x men first class 2011	67078
+the wolverine 2013	67079
+x men days of future past 2014	67080
+deadpool 2016	67081
+deadpool 2 2018	67082
+logan 2017	67083
+x men apocalypse 2016	67084
+blade 1998	67085
+the punisher 2004	67086
+superman 1978	67087
+superman iii 1983	67088
+superman iv the quest for peace 1987	67089
+superman returns 2006	67090
+batman 1989	67091
+batman forever 1995	67092
+the dark knight rises 2012	67093
+man of steel 2013	67094
+aquaman 2018	67095
+suicide squad 2016	67096
+the crow 1994	67097
+hellboy ii the golden army 2008	67098
+dr no 1962	67099
+from russia with love 1963	67100
+goldfinger 1964	67101
+you only live twice 1967	67102
+on her majestys secret service 1969	67103
+diamonds are forever 1971	67104
+live and let die 1973	67105
+the man with the golden gun 1974	67106
+moonraker 1979	67107
+for your eyes only 1981	67108
+octopussy 1983	67109
+a view to a kill 1985	67110
+the living daylights 1987	67111
+licence to kill 1989	67112
+goldeneye 1995	67113
+tomorrow never dies 1997	67114
+the world is not enough 1999	67115
+die another day 2002	67116
+casino royale 2006	67117
+skyfall 2012	67118
+spectre 2015	67119
+fist of fury 1972	67120
+way of the dragon 1972	67121
+police story 2 1988	67122
+drunken master 1978	67123
+rumble in the bronx 1995	67124
+armour of god 1986	67125
+wheels on meals 1984	67126
+first strike 1996	67127
+mr nice guy 1997	67128
+who am i 1998	67129
+shanghai knights 2003	67130
+the medallion 2003	67131
+bloodsport 1988	67132
+kickboxer 1989	67133
+lionheart 1990	67134
+double impact 1991	67135
+universal soldier 1992	67136
+timecop 1994	67137
+street fighter 1994	67138
+knock off 1998	67139
+cyborg 1989	67140
+death warrant 1990	67141
+above the law 1988	67142
+marked for death 1990	67143
+out for justice 1991	67144
+under siege 1992	67145
+on deadly ground 1994	67146
+fire down below 1997	67147
+the glimmer man 1996	67148
+the patriot 1998	67149
+best of the best 1989	67150
+mortal kombat 1995	67151
+the karate kid 1984	67152
+the karate kid part ii 1986	67153
+the karate kid part iii 1989	67154
+ip man 2008	67155
+ip man 2 2010	67156
+ong bak 2003	67157
+the raid 2011	67158
+kill bill vol 1 2003	67159
+kill bill vol 2 2004	67160
+kiss of the dragon 2001	67161
+the last dragon 1985	67162
+missing in action 1984	67163
+missing in action 2 the beginning 1985	67164
+code of silence 1985	67165
+delta force 1986	67166
+transporter 3 2008	67167
+crank 2006	67168
+crank high voltage 2009	67169
+the mechanic 2011	67170
+safe 2012	67171
+the italian job 2003	67172
+snatch 2000	67173
+war 2007	67174
+death race 2008	67175
+cliffhanger 1993	67176
+demolition man 1993	67177
+judge dredd 1995	67178
+the specialist 1994	67179
+assassins 1995	67180
+lock up 1989	67181
+over the top 1987	67182
+nighthawks 1981	67183
+escape plan 2013	67184
+raw deal 1986	67185
+red heat 1988	67186
+the running man 1987	67187
+true lies 1994	67188
+collateral damage 2002	67189
+red sonja 1985	67190
+magnum force 1973	67191
+the enforcer 1976	67192
+sudden impact 1983	67193
+bullitt 1968	67194
+death wish 1974	67195
+death wish 3 1985	67196
+heat 1995	67197
+the long kiss goodnight 1996	67198
+broken arrow 1996	67199
+desperado 1995	67200
+once upon a time in mexico 2003	67201
+man on fire 2004	67202
+gone in 60 seconds 2000	67203
+training day 2001	67204
+the equalizer 2014	67205
+wanted 2008	67206
+shoot em up 2007	67207
+passenger 57 1992	67208
+showdown in little tokyo 1991	67209
+running scared 1986	67210
+walking tall 2004	67211
+faster 2010	67212
+drive 2011	67213
+olympus has fallen 2013	67214
+white house down 2013	67215
+escape from new york 1981	67216
+they live 1988	67217
+air force one 1997	67218
+xxx 2002	67219
+xxx state of the union 2005	67220
+salt 2010	67221
+kingsman the secret service 2014	67222
+mr & mrs smith 2005	67223
+knight and day 2010	67224
+red 2 2013	67225
+charlies angels full throttle 2003	67226
+the a team 2010	67227
+top gun 1986	67228
+navy seals 1990	67229
+black hawk down 2001	67230
+behind enemy lines 2001	67231
+tears of the sun 2003	67232
+lone survivor 2013	67233
+where eagles dare 1968	67234
+the great escape 1963	67235
+the wild geese 1978	67236
+heartbreak ridge 1986	67237
+iron eagle 1986	67238
+firefox 1982	67239
+inglourious basterds 2009	67240
+pearl harbor 2001	67241
+troy 2004	67242
+kingdom of heaven 2005	67243
+the mask of zorro 1998	67244
+the legend of zorro 2005	67245
+the mummy 1999	67246
+the mummy tomb of the dragon emperor 2008	67247
+jurassic world 2015	67248
+deep impact 1998	67249
+the day after tomorrow 2004	67250
+anaconda 1997	67251
+highlander 1986	67252
+masters of the universe 1987	67253
+hudson hawk 1991	67254
+the three musketeers 1993	67255
+cutthroat island 1995	67256
+waterworld 1995	67257
+mad max 1979	67258
+mad max 2 the road warrior 1981	67259
+mad max fury road 2015	67260
+robocop 2 1990	67261
+robocop 3 1993	67262
+starship troopers 1997	67263
+stargate 1994	67264
+universal soldier the return 1999	67265
+equilibrium 2002	67266
+minority report 2002	67267
+district 9 2009	67268
+looper 2012	67269
+pacific rim 2013	67270
+dredd 2012	67271
+elysium 2013	67272
+oblivion 2013	67273
+underworld 2003	67274
+underworld evolution 2006	67275
+aeon flux 2005	67276
+need for speed 2014	67277
