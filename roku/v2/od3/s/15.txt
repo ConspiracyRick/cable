@@ -3715,3 +3715,6 @@ slaughter high 1986	64095
 the slayer 1982	64096
 terrifier 2016	64097
 the boogeyman 1980	64098
+childs play 2019	64099
+seed of chucky 2004	64100
+blood rage 1987	64101
