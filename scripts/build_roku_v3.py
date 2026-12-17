@@ -234,7 +234,7 @@ class V3:
             i = bisect.bisect_right(st, n) - 1
             it = items[i]
             s = t - (n - st[i])
-            e = s + it[2]
+            e = s + it[2] + ((chf.get("ad") or {}).get("secs") or 0)  # unlisted ad rides on the program
             if t < e:
                 sh = it[4] if len(it) > 4 else -1
                 ttl = (sn[sh] + " - " + it[1]) if sh is not None and sh >= 0 and sh < len(sn) else it[1]

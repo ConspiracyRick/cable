@@ -75,6 +75,8 @@ sub playLive()
     c = m.playCh
     if c = invalid then return
     m.liveRetries = 0
+    m.liveAd = false
+    m.liveEnd = 0
     if m.bTimer = invalid
         m.bTimer = CreateObject("roSGNode", "Timer")
         m.bTimer.observeField("fire", "onLiveBoundary")
@@ -125,7 +127,28 @@ sub playLive()
         armBoundary(600)
         return
     end if
-    armBoundary(p.end - t)
+    m.liveAd = false
+    m.liveEnd = p.end
+    ' unlisted ad between programs (feed "ad"): plays from p.pe to p.end; a failed ad shows the Up Next slate
+    adS = cbAdSecs(j)
+    pe = 0
+    if p.pe <> invalid then pe = cbNum(p.pe)
+    if adS > 0 and pe > 0 and pe < p.end and (p.kind = "mp4" or p.kind = "hls" or p.kind = "yt")
+        if t >= pe - 0.5
+            armBoundary(p.end - t)
+            if m.adFail = p.end or p.end - t < 1.5
+                m.video.control = "stop"
+                liveSlate("next", c)
+            else
+                m.liveAd = true
+                liveSlate("tuning", c)
+                playUrl(cbStr(j.ad.url), "mp4", t - pe, false, c.name)
+            end if
+            return
+        end if
+        m.liveEnd = pe
+    end if
+    armBoundary(m.liveEnd - t)
     if p.kind = "slate" or cbTrue(p.fill) and p.src = ""
         m.video.control = "stop"
         liveSlate("next", c)
@@ -191,12 +214,12 @@ sub onVideoState()
         end if
     else if st = "error"
         if m.stallT <> invalid then m.stallT.control = "stop"
-        if m.vmode = "vod" then vodFailed() else liveFailed()
+        if m.vmode = "vod" then vodFailed() else if cbTrue(m.liveAd) then liveAdFailed() else liveFailed()
     else if st = "finished"
         if m.stallT <> invalid then m.stallT.control = "stop"
         if m.vmode = "vod"
             vodFinished()
-        else if m.liveP <> invalid and m.liveP.end - (cbNowSec() - m.tsOff) > 4
+        else if m.liveP <> invalid and liveEdge() - (cbNowSec() - m.tsOff) > 4
             liveSlate("next", m.playCh)
         else
             playLive()
@@ -213,8 +236,23 @@ end sub
 
 sub onLiveStall()
     if m.video.state = "buffering" or m.video.state = "none"
-        if m.vmode = "vod" then vodFailed() else liveFailed()
+        if m.vmode = "vod" then vodFailed() else if cbTrue(m.liveAd) then liveAdFailed() else liveFailed()
     end if
+end sub
+
+' when the video playing now is due to end: the program's own end on ad channels (pe), else the entry's end
+function liveEdge() as Double
+    if m.liveEnd <> invalid and m.liveEnd > 0 then return m.liveEnd
+    if m.liveP <> invalid then return m.liveP.end
+    return cbNowSec()
+end function
+
+' the ad between programs failed: no retries, Up Next slate until the next program (boundary is already armed)
+sub liveAdFailed()
+    m.liveAd = false
+    if m.liveP <> invalid then m.adFail = m.liveP.end
+    m.video.control = "stop"
+    if m.playCh <> invalid then liveSlate("next", m.playCh)
 end sub
 
 ' web: "<CH> isn't responding - retrying" pill, then Technical difficulties; it never skips on its own
@@ -602,7 +640,7 @@ sub livePause()
         m.tsOff = m.tsOff + (cbNowSec() - m.pauseAt)
         m.paused = false
         m.video.control = "resume"
-        armBoundary(m.liveP.end - (cbNowSec() - m.tsOff))
+        armBoundary(liveEdge() - (cbNowSec() - m.tsOff))
         toast(Chr(9654) + " Playing " + Chr(183) + " " + cbL(m.tsOff) + " behind live")
     else
         m.paused = true
@@ -635,9 +673,9 @@ sub liveShift(sec as Integer)
     if n > mx then n = mx
     m.tsOff = n
     t = cbNowSec() - n
-    if m.liveP <> invalid and t >= m.liveP.start and t < m.liveP.end - 2
+    if m.liveP <> invalid and not cbTrue(m.liveAd) and t >= m.liveP.start and t < liveEdge() - 2
         m.video.seek = t - m.liveP.start + m.liveP.so
-        armBoundary(m.liveP.end - t)
+        armBoundary(liveEdge() - t)
     else
         playLive()
     end if

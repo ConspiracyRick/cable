@@ -89,10 +89,20 @@ FILL_BACK = (3, 8, 400)  # reruns from 8-400 programs back, else 3-7 back
 CUT_MAX = 1800
 
 
-def b2b_pre(g, seq):
+def cb_as(c):
+    """app.js cbAS(): seconds of the unlisted ad that follows every loop program (0 = none)."""
+    a = (c or {}).get("ad") or {}
+    try:
+        return float(a["secs"]) if a.get("url") and float(a.get("secs") or 0) > 0 else 0
+    except (TypeError, ValueError):
+        return 0
+
+
+def b2b_pre(g, seq, ad=0):
+    # each loop slot = program + the channel's ad (app.js cbPre(seq, c))
     p = [0]
     for idx in seq:
-        p.append(p[-1] + max(1, g[idx][2] or 0))
+        p.append(p[-1] + max(1, g[idx][2] or 0) + ad)
     return p
 
 
@@ -156,7 +166,8 @@ def b2b_blocks(gen, lo, hi):
 class B2BChannel:
     def __init__(self, g, c, epoch, blocks):
         self.g, self.seq = g, c["seq"]
-        self.pre = pre = b2b_pre(g, self.seq)
+        self.ad = cb_as(c)
+        self.pre = pre = b2b_pre(g, self.seq, self.ad)
         self.T = T = pre[-1]
         L = len(self.seq)
         b2, ep = c.get("b2"), c.get("ep") or 0
@@ -499,9 +510,12 @@ class Gen(V3):
         out = []
         for r in rows:
             meta = ent[r[6]].get("meta")
+            pe = ent[r[6]].get("pe")
             r = r[:6]
             if meta is not None:
                 r.append(meta)
+                if pe is not None:
+                    r.append(pe)
             r[0] = int(math.floor(r[0])); r[1] = int(math.ceil(r[1]))
             r[5] = round(r[5], 2) if isinstance(r[5], float) else r[5]
             out.append(r)
@@ -594,10 +608,16 @@ class Gen(V3):
                             src = v[0]
                             kind = "yt" if YT_RE.match(src) else ("hls" if re.search(r"\.m3u8(\?|$)", src, re.I) else "mp4")
                             so = self.vso.get(src, 0) if src.startswith("https:") else 0
-                            if r["end"] - r["start"] >= 1:
-                                seq_rows.append({"start": r["start"], "end": r["end"], "kind": kind, "src": src, "title": v[1], "so": so, "meta": self.v3_rowmeta(r["i"])})
-                            if r.get("gp") and r["sl"] - r["end"] >= 1:
-                                seq_rows.append({"start": r["end"], "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0, "meta": ["Up Next", "", "", -1]})
+                            # ad channels: the row runs over the unlisted ad after the program;
+                            # "pe" (program end) tells the player when to switch to the ad
+                            re_ = min(r["end"] + S.ad, r["sl"]) if S.ad and r["end"] < r["sl"] else r["end"]
+                            if re_ - r["start"] >= 1:
+                                row = {"start": r["start"], "end": re_, "kind": kind, "src": src, "title": v[1], "so": so, "meta": self.v3_rowmeta(r["i"])}
+                                if re_ > r["end"]:
+                                    row["pe"] = round(r["end"], 2)
+                                seq_rows.append(row)
+                            if r.get("gp") and r["sl"] - re_ >= 1:
+                                seq_rows.append({"start": re_, "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0, "meta": ["Up Next", "", "", -1]})
                             t = max(r["sl"], t) + 0.01
                         ov = self.resolve(rows_in + seq_rows, lo, hi)
                 else:  # movienight: no loop, slate between premieres
@@ -606,6 +626,9 @@ class Gen(V3):
                     any(r[2] in ("mp4", "hls") for r in ov)
                 ent["k"] = "seq" if playable else "yt"
                 chf = {"id": cid, "n": c["n"], "hls": [], "loop": loop, "ov": ov}
+                if c.get("seq") and cb_as(c):
+                    au = c["ad"]["url"]
+                    chf["ad"] = {"url": au if au.startswith("http") else SITE + au, "secs": cb_as(c)}
                 if c.get("seq"):
                     chf["sn"] = sn
                     self.v3_soon(cid, S, lo, hi)

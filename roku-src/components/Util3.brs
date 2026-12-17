@@ -171,6 +171,15 @@ function cbOvIdx(ov as Object, t as Double) as Integer
     return lo
 end function
 
+' seconds of the unlisted ad after every loop program on this channel (feed "ad"), 0 = none
+function cbAdSecs(j as Dynamic) as Double
+    if j = invalid then return 0
+    a = j.ad
+    if type(a) <> "roAssociativeArray" then return 0
+    if cbStr(a.url) = "" then return 0
+    return cbNum(a.secs)
+end function
+
 function cbLoopProg(j as Object, t as Double, cap as Double) as Dynamic
     lp = j.loop
     if type(lp) <> "roAssociativeArray" or type(lp.items) <> "roArray" or lp.items.count() = 0 then return invalid
@@ -182,9 +191,13 @@ function cbLoopProg(j as Object, t as Double, cap as Double) as Dynamic
     it = lp.items[i]
     s = t - (n - cbNum(lp.st[i]))
     dur = cbNum(it[2])
-    p = {start: s, end: s + dur, live: false, fill: false, epg: false, cls: "", ci: -1, so: 0, ex: {}}
+    ' the ad after the program is not listed: the program's entry runs over it, pe = where the program itself ends
+    adS = cbAdSecs(j)
+    p = {start: s, end: s + dur + adS, live: false, fill: false, epg: false, cls: "", ci: -1, so: 0, ex: {}, pe: 0}
+    if adS > 0 then p.pe = s + dur
     if p.end > cap then p.end = cap
-    if t >= s + dur
+    if p.pe > p.end then p.pe = p.end
+    if t >= s + dur + adS
         ' padding after the program (old grid loops): next program start
         ns = 0
         if i + 1 < lp.items.count() then ns = cbNum(lp.st[i + 1]) - n + t else ns = TP - n + t + cbNum(lp.st[0])
@@ -231,6 +244,8 @@ end function
 function cbRowProg(j as Object, r as Object) as Object
     p = {start: cbNum(r[0]), end: cbNum(r[1]), kind: cbStr(r[2]), src: cbStr(r[3]), title: cbStr(r[4]), so: 0, live: false, fill: false, epg: false, cls: "", ci: -1, ex: {}}
     if r.count() >= 6 then p.so = cbNum(r[5])
+    p.pe = 0
+    if r.count() >= 8 then p.pe = cbNum(r[7])
     p.t = p.title
     p.sub = ""
     if r.count() >= 7 and type(r[6]) = "roArray"
