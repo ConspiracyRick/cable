@@ -1129,3 +1129,392 @@ inception 2010	65509
 daredevil 2003	65510
 ghost rider 2007	65511
 galaxy quest 1999	65512
+biography kenny rogers	65513
+biography wernher von braun	65514
+biography fidel castro and the cuban revolution	65515
+biography the duke of windsor 1960s	65516
+biography admiral richard byrd	65517
+biography ho chi minh	65518
+biography lex luger	65519
+biography jackie robinson	65520
+biography crazy horse	65521
+biography lewis & clark	65522
+biography babe ruth	65523
+biography benjamin franklin	65524
+biography edgar allan poe	65525
+biography eleanor roosevelt	65526
+biography fdr the war years	65527
+biography fdr years of crisis	65528
+biography general douglas macarthur	65529
+biography lizzie borden	65530
+biography lucky the story of charles lindbergh	65531
+biography norman rockwell	65532
+biography andrew carnegie	65533
+biography benedict arnold	65534
+biography butch cassidy and the sundance kid	65535
+biography charles dickens	65536
+biography christopher columbus	65537
+biography daniel boone	65538
+biography general george patton	65539
+biography hg wells	65540
+biography jules verne	65541
+biography king arthur	65542
+biography marco polo	65543
+biography mark twain	65544
+biography patrick henry	65545
+biography paul revere	65546
+biography pocahontas	65547
+biography ponce de leon	65548
+biography ronald reagan	65549
+biography rudolph valentino	65550
+biography tokyo rose	65551
+biography yitzhak rabin	65552
+biography abraham lincoln	65553
+biography alexander graham bell	65554
+biography amelia earhart	65555
+biography audie murphy	65556
+biography bonnie and clyde	65557
+biography buffalo bill	65558
+biography confucius	65559
+biography conrad hilton	65560
+biography dwight d eisenhower	65561
+biography frederick douglass	65562
+biography helen gurley brown	65563
+biography jp morgan	65564
+biography jerry lewis	65565
+biography john f kennedy	65566
+biography sigmund freud	65567
+biography st patrick	65568
+biography the astors	65569
+biography the earp brothers	65570
+biography caligula	65571
+biography erwin rommel	65572
+biography gloria vanderbilt	65573
+biography greta garbo	65574
+biography ivan the terrible	65575
+biography joseph kennedy sr	65576
+biography lucrezia borgia	65577
+biography marquis de sade	65578
+biography merv griffin	65579
+biography pancho villa	65580
+biography rasputin	65581
+biography thurgood marshall	65582
+biography vincent van gogh	65583
+biography andre the giant	65584
+biography boris yeltsin	65585
+biography casanova	65586
+biography christa mcauliffe	65587
+biography ed asner	65588
+biography jw marriott	65589
+biography montgomery clift	65590
+biography vladimir lenin	65591
+biography bob fosse	65592
+biography pat nixon	65593
+biography queen noor	65594
+biography richard speck	65595
+biography stonewall jackson	65596
+biography bob marley	65597
+biography carl sagan a cosmic celebrity	65598
+biography cary grant	65599
+biography bette davis	65600
+biography thomas jefferson	65601
+biography dr martin luther king	65602
+biography andrew jackson	65603
+biography jeffrey dahmer	65604
+biography theodore roosevelt	65605
+biography the hunchback of notre dame	65606
+biography fidel castro	65607
+biography evita the woman behind the myth	65608
+biography ayatollah khomeini	65609
+biography edgar cayce	65610
+biography john f kennedy jr	65611
+biography john & abigail adams	65612
+biography the green river killer	65613
+biography bram stoker	65614
+biography james joyce	65615
+biography doc holliday	65616
+biography tchaikovsky	65617
+biography dorothy stratten	65618
+biography frida kahlo	65619
+biography ian fleming	65620
+biography anne rice	65621
+biography anwar sadat	65622
+biography buster keaton	65623
+biography gene autry	65624
+biography steve allen hi ho steverino	65625
+biography loretta lynn true story of a coal miners daughter	65626
+biography howard stern	65627
+biography hank williams the lonesome heart of country	65628
+biography elizabeth montgomery a touch of magic	65629
+biography clint eastwood	65630
+biography colonel sanders americas chicken king	65631
+biography elizabeth i the virgin queen	65632
+biography george custer showdown at little big horn	65633
+biography jane austen	65634
+biography johnny cash	65635
+biography john mccain	65636
+biography max factor	65637
+biography pervez musharraf	65638
+biography the kennedys part 5	65639
+biography the kennedys part 6	65640
+biography david bowie	65641
+biography johnny depp	65642
+biography snl close up	65643
+biography alan alda	65644
+biography billy joel	65645
+biography denzel washington	65646
+biography henry winkler	65647
+biography kris kristofferson	65648
+biography m a s h	65649
+biography michael douglas	65650
+biography mickey rooney	65651
+biography nelson mandela	65652
+biography ron howard	65653
+biography stevie wonder	65654
+biography the munsters	65655
+biography toby keith	65656
+biography tyler perry	65657
+biography willie nelson	65658
+biography bob dylan	65659
+biography abba	65660
+biography james garner	65661
+biography robert kennedy	65662
+biography tina turner	65663
+biography admiral chester nimitz	65664
+biography eva evita peron	65665
+biography george marshall	65666
+biography grace kelly	65667
+biography helen keller	65668
+biography harry truman early years	65669
+biography harry truman presidency	65670
+biography princess margaret	65671
+biography buffalo bob smith	65672
+biography weird al yankovic	65673
+biography meatloaf	65674
+biography david brinkley	65675
+biography admiral william halsey	65676
+biography dag hammarskjold	65677
+biography jack benny	65678
+biography jacqueline kennedy onassis	65679
+biography jim carrey	65680
+biography milton berle	65681
+biography charles lindbergh	65682
+biography francisco franco	65683
+biography j robert oppenheimer the father of the atomic bomb	65684
+biography rommel the last knight	65685
+biography val kilmer	65686
+biography billy mitchell	65687
+biography josef goebbels	65688
+biography wendell willkie	65689
+biography wwe legends the von erich family part 1	65690
+biography wwe legends the von erich family part 2	65691
+biography wwe legends the road warriors	65692
+biography wwe legends stone cold steve austin	65693
+biography wwe legends the bella twins	65694
+biography wwe legends undertaker	65695
+biography wwe legends the four horsemen	65696
+biography amadeus mozart	65697
+biography karl marx	65698
+biography king edward vii part 1	65699
+biography king edward vii part 2	65700
+biography king george v	65701
+biography napoleon part 2 mastering luck	65702
+biography napoleon part 3 summit of greatness	65703
+biography napoleon part 4 the end	65704
+biography napoleon part 1	65705
+biography chiang kai shek and the battle for china	65706
+biography hj heinz	65707
+biography woolworths the five and ten empire	65708
+haym solomon sons of liberty 1939 short	65709
+biography bruce lee	65710
+biography burt bacharach	65711
+biography phil spector	65712
+biography dr seuss	65713
+biography frank sinatra	65714
+biography the gallo brothers	65715
+biography james earl jones	65716
+biography john wayne	65717
+johnny cashs america	65718
+biography joseph stalin red terror	65719
+biography madalyn murray ohair	65720
+biography paul reubens pee wee herman	65721
+biography robert mitchum	65722
+biography shakespeare life of drama	65723
+shatners raw nerve leonard nimoy	65724
+biography steven spielberg	65725
+the bee gees a video music biography 1967 1978	65726
+biography the facts of life	65727
+the hollywood collection alan ladd the true quiet man	65728
+the hollywood collection anthony quinn an original	65729
+the hollywood collection audrey hepburn remembered	65730
+the hollywood collection barbara stanwyck straight down the line	65731
+the hollywood collection burt lancaster daring to reach	65732
+the hollywood collection cary grant the leading man	65733
+the hollywood collection charlton heston for all seasons	65734
+the hollywood collection clint eastwood the man from malpaso	65735
+the hollywood collection fred macmurray the guy next door	65736
+the hollywood collection gary cooper the face of a hero	65737
+the hollywood collection grace kelly the american princess	65738
+the hollywood collection ingrid bergman	65739
+the hollywood collection ingrid bergman remembered	65740
+the hollywood collection jack lemmon americas everyman	65741
+the hollywood collection joan crawford always the star	65742
+the hollywood collection mae west and the men who knew her	65743
+the hollywood collection michael caine breaking the mold	65744
+the hollywood collection robert mitchum the reluctant star	65745
+the hollywood collection roger moore a matter of class	65746
+the hollywood collection shirley maclaine kicking up her heels	65747
+the hollywood collection shirley temple americas little darling	65748
+the hollywood collection steve mcqueen man on the edge	65749
+the hollywood collection marilyn monroe beyond the legend	65750
+the hollywood collection the story of lassie	65751
+the hollywood collection the worlds of harry connick jr	65752
+the hollywood collection walter matthau diamond in the rough	65753
+the hollywood collection william holden the golden boy	65754
+the hollywood collection yul brynner the man who was king	65755
+biography the hustons hollywoods maverick dynasty	65756
+undertaker the legend behind the iconic character	65757
+biography mark goodson	65758
+e true hollywood story gary busey	65759
+e true hollywood story al adamson	65760
+e true hollywood story batman unmasked	65761
+e true hollywood story chuck barris & the gong show	65762
+e true hollywood story courtney love	65763
+e true hollywood story drew barrymore	65764
+e true hollywood story alfred hitchcock	65765
+e true hollywood story andy kaufman	65766
+e true hollywood story arnold schwarzenegger	65767
+e true hollywood story baywatch	65768
+e true hollywood story bettie page from pin up to sex queen	65769
+e true hollywood story bewitched	65770
+e true hollywood story cheech & chong	65771
+e true hollywood story corey haim & feldman	65772
+e true hollywood story the curse of the little rascals	65773
+e true hollywood story divine	65774
+e true hollywood story the price is right	65775
+e true hollywood story the gong show	65776
+e true hollywood story family feud	65777
+e true hollywood story hollywood squares	65778
+e true hollywood story home improvement	65779
+e true hollywood story jerry lewis	65780
+e true hollywood story john belushi	65781
+e true hollywood story linda lovelace	65782
+e true hollywood story nick nolte	65783
+e true hollywood story pee wee herman	65784
+e true hollywood story hr pufnstuf	65785
+e true hollywood story savannah	65786
+e true hollywood story scream queens	65787
+e true hollywood story traci lords	65788
+e true hollywood story the last days of elvis	65789
+e true hollywood story the last days of john f kennedy jr	65790
+e true hollywood story jaws	65791
+e true hollywood story elvis in hollywood	65792
+e true hollywood story ginger lynn	65793
+e true hollywood story dean martin	65794
+e true hollywood story frank sinatra	65795
+e true hollywood story sammy davis jr	65796
+e true hollywood story the rat pack	65797
+e true hollywood story full house	65798
+e true hollywood story i dream of jeannie	65799
+e true hollywood story michael hutchence	65800
+e true hollywood story jack nicholson	65801
+e true hollywood story rod serling beyond the twilight zone	65802
+e true hollywood story the beverly hillbillies	65803
+e true hollywood story the brady bunch	65804
+e true hollywood story the all new mickey mouse club	65805
+e true hollywood story welcome back kotter	65806
+vh1 behind the music s01e15	65807
+vh1 behind the music s01e16	65808
+vh1 behind the music s01e33	65809
+vh1 behind the music s01e37	65810
+vh1 behind the music s02e04	65811
+vh1 behind the music s02e07	65812
+vh1 behind the music s02e18	65813
+vh1 behind the music s02e36	65814
+vh1 behind the music s03e06	65815
+vh1 behind the music s03e16	65816
+vh1 behind the music s03e26	65817
+vh1 behind the music s03e30	65818
+vh1 behind the music s03e35	65819
+vh1 behind the music s04e02	65820
+vh1 behind the music s04e08	65821
+vh1 behind the music s04e10	65822
+vh1 behind the music s04e19	65823
+vh1 behind the music s04e24	65824
+vh1 behind the music s04e28	65825
+vh1 behind the music s04e34	65826
+vh1 behind the music s05e02	65827
+vh1 behind the music s05e03	65828
+vh1 behind the music s05e17	65829
+vh1 behind the music s07e04	65830
+vh1 behind the music s09e02	65831
+behind the music goo goo dolls	65832
+behind the music pantera	65833
+behind the music thin lizzy	65834
+behind the music ac dc	65835
+behind the music the police	65836
+behind the music megadeth	65837
+bet teddy riley the man behind the music	65838
+behind the music styx	65839
+behind the music 1977	65840
+behind the music alice cooper	65841
+behind the music badfinger	65842
+behind the music bob marley	65843
+behind the music chicago	65844
+behind the music elton john	65845
+behind the music genesis	65846
+behind the music heart	65847
+behind the music marianne faithfull	65848
+behind the music milli vanilli	65849
+behind the music sheryl crow	65850
+behind the music the day the music died	65851
+behind the music twisted sister	65852
+behind the music billy joel	65853
+behind the music ozzy osbourne	65854
+behind the music blues traveler	65855
+behind the music creed	65856
+behind the music john denver	65857
+behind the music stevie nicks	65858
+behind the music bon jovi	65859
+behind the music britney spears	65860
+behind the music faith hill	65861
+behind the music jim croce	65862
+behind the music joe cocker	65863
+behind the music john mellencamp	65864
+behind the music julian lennon	65865
+behind the music metallica	65866
+behind the music miranda lambert	65867
+behind the music no doubt	65868
+behind the music rem	65869
+behind the music hair	65870
+behind the music shania twain	65871
+behind the music studio 54	65872
+behind the music carrie underwood	65873
+behind the music michael hutchence	65874
+intimate portrait aretha franklin	65875
+intimate portrait elizabeth taylor	65876
+intimate portrait madeline kahn	65877
+backstreet boys show em what youre made of	65878
+mysteries & scandals alla nazimova	65879
+mysteries & scandals bette davis	65880
+mysteries & scandals beverly hills babylon	65881
+mysteries & scandals bugsy siegel	65882
+mysteries & scandals charlie chaplin	65883
+mysteries & scandals doodles weaver	65884
+mysteries & scandals errol flynn	65885
+mysteries & scandals hollywood ghosts	65886
+mysteries & scandals inger stevens	65887
+mysteries & scandals jayne mansfield	65888
+mysteries & scandals judy holliday	65889
+mysteries & scandals lupe velez	65890
+mysteries & scandals paul lynde	65891
+mysteries & scandals pete duel	65892
+mysteries & scandals the black dahlia	65893
+mysteries & scandals the silent film movie theater lawrence austin j	65894
+mysteries & scandals gloria grahamee	65895
+mysteries & scandals groucho marx	65896
+vh1 legends stevie ray vaughan	65897
+vh1 legends stevie ray vaughan bb king	65898
+e celebrity profile sharon stone	65899
+e celebrity profile selena	65900
+hollywood greats bbc 2002	65901
