@@ -1,3 +1,15 @@
+farscape s4 e17 a constellation of doubt	60369
+farscape s4 e18 prayer	60370
+farscape s4 e19 were so screwed 1 fetal attraction	60371
+farscape s4 e20 were so screwed 2 hot to katratzi	60372
+farscape s4 e21 were so screwed 3 la bomba	60373
+farscape s4 e22 bad timing	60374
+farscape s5 e1 the peacekeeper wars 1	60375
+farscape s5 e2 the peacekeeper wars 2	60376
+sliders s1 e1 pilot	60377
+sliders s1 e2 fever	60378
+sliders s1 e3 last days	60379
+sliders s1 e4 the prince of wails	60380
 sliders s1 e5 summer of love	60381
 sliders s1 e6 eggheads	60382
 sliders s1 e7 the weaker sex	60383
@@ -1422,6 +1434,7 @@ special unit 2 s2 e10 the straw	61801
 special unit 2 s2 e11 the love	61802
 special unit 2 s2 e12 the piper	61803
 special unit 2 s2 e13 the wish	61804
+legend s1 e1 birth of a legend	61805
 legend s1 e2 mr pratt goes to sheridan	61806
 legend s1 e3 legend on his presidents secret service	61807
 legend s1 e4 custers next to last stand	61808
@@ -3985,16 +3998,3 @@ roh death before dishonor 7192003	64365
 xpw baptized in blood my bloody valentine tour 2000 vhs 2252000	64366
 xpw my bloody valentine 2000 vhs rip	64367
 xpw my bloody valentine 2000 day 2 2262000	64368
-roh weekend of champions night 2 4292006	64369
-roh supercard of honor 3312006	64370
-roh tag wars 2006 1272006	64371
-roh how we roll 5122006	64372
-cwa memphis wrestling partial shows 10311981	64373
-roh unscripted ii 2112006	64374
-wrestling tv 1181986	64375
-wrestling tv 11291986	64376
-wrestling tv 12201986	64377
-wrestling tv 9131986	64378
-wrestling tv 12131986	64379
-wrestlefest 85 7281985	64380
-mid south wrestling 3181986	64381

@@ -48,10 +48,6 @@
      1. CLOUD & ARCADE GAMING HUB QUICK-DRAWER
      ======================================================================== */
   var GAMING_ITEMS = [
-    { id: "xboxcloud", n: 601, name: "Xbox Cloud Gaming", sub: "GTA VI, WWE 2K26, Fortnite (Free) & 400+ titles", logo: "logos/xboxcloud.png", col: "#22c55e" },
-    { id: "geforcenow", n: 602, name: "NVIDIA GeForce NOW", sub: "Cyberpunk 2077, Marvel Rivals & 2,000+ PC games", logo: "logos/geforcenow.png", col: "#a3e635" },
-    { id: "amazonluna", n: 603, name: "Amazon Luna", sub: "Fortnite, Fallout 4, Jackbox & Prime Gaming", logo: "logos/amazonluna.png", col: "#c084fc" },
-    { id: "arcade", n: 600, name: "Cable Arcade", sub: "5 Built-In Games: Trivia, Snake, Bricks, Pong, Blackjack", logo: "logos/arcade.png", col: "#ff2a85" },
     { id: "cozy99", n: 599, name: "Cozy Ambient", sub: "Fireplace, Rainy City, Cabin & Soundboard", logo: "logos/cozy99.png", col: "#f59e0b" }
   ];
 
@@ -69,7 +65,7 @@
     ov.setAttribute("aria-modal", "true");
     ov.innerHTML =
       '<div class="cp-box">' +
-        '<div class="cp-hd"><div><h2>🎮 Cloud Gaming &amp; Interactive Hub</h2><p>Jump straight into Cable’s Gaming &amp; Ambient channels (Ch. 599–603)</p></div>' +
+        '<div class="cp-hd"><div><h2>🎮 Ambient Hub</h2><p>Jump straight into Cable’s Ambient channel (Ch. 599)</p></div>' +
         '<button type="button" class="cp-x" id="cg-close" aria-label="Close">✕</button></div>' +
         '<div class="cp-grid">' +
           GAMING_ITEMS.map(function (it) {
