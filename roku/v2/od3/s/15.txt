@@ -2043,3 +2043,298 @@ getting a rise from the dead s5 2 1000 ways to die	62423
 ready or not here death comes s5 3 1000 ways to die	62424
 grave errors s5 4 1000 ways to die	62425
 killing them softly s5 5 1000 ways to die	62426
+chuck s1 e1 chuck versus the intersect	62427
+chuck s1 e2 chuck versus the helicopter	62428
+chuck s1 e3 chuck versus the tango	62429
+chuck s1 e4 chuck versus the wookiee	62430
+chuck s1 e5 chuck versus the sizzling shrimp	62431
+chuck s1 e6 chuck versus the sandworm	62432
+chuck s1 e7 chuck versus the alma mater	62433
+chuck s1 e8 chuck versus the truth	62434
+chuck s1 e11 chuck versus the crown vic	62435
+chuck s1 e12 chuck versus the undercover lover	62436
+chuck s1 e13 chuck versus the marlin	62437
+chuck s2 e1 chuck versus the first date	62438
+chuck s2 e2 chuck versus the seduction	62439
+chuck s2 e3 chuck versus the break up	62440
+chuck s2 e4 chuck versus the cougars	62441
+chuck s2 e5 chuck versus tom sawyer	62442
+chuck s2 e6 chuck versus the ex	62443
+chuck s2 e7 chuck versus the fat lady	62444
+chuck s2 e8 chuck versus the gravitron	62445
+chuck s2 e9 chuck versus the sensei	62446
+chuck s2 e10 chuck versus the delorean	62447
+chuck s2 e11 chuck versus santa claus	62448
+chuck s2 e12 chuck versus the third dimension	62449
+chuck s2 e13 chuck versus the suburbs	62450
+chuck s2 e14 chuck versus the best friend	62451
+chuck s2 e15 chuck versus the beefcake	62452
+chuck s2 e17 chuck versus the predator	62453
+knight rider s1 e3 deadly maneuvers	62454
+knight rider s1 e4 good day at white rock	62455
+knight rider s1 e5 slammin sammys stunt show spectacular	62456
+knight rider s1 e6 just my bill	62457
+knight rider s1 e7 not a drop to drink	62458
+knight rider s1 e9 trust doesnt rust	62459
+knight rider s1 e10 inside out	62460
+knight rider s1 e11 the final verdict	62461
+knight rider s1 e14 hearts of stone	62462
+knight rider s1 e15 give me liberty or give me death	62463
+knight rider s1 e16 the topaz connection	62464
+knight rider s1 e17 a nice indecent little town	62465
+knight rider s1 e18 chariot of gold	62466
+knight rider s1 e19 white bird	62467
+knight rider s1 e20 knight moves	62468
+knight rider s1 e21 nobody does it better	62469
+knight rider s1 e22 short notice	62470
+knight rider s2 e3 brothers keeper	62471
+knight rider s2 e4 merchants of death	62472
+knight rider s2 e5 blind spot	62473
+knight rider s2 e6 return to cadiz	62474
+knight rider s2 e7 k i t t the cat	62475
+knight rider s2 e8 custom k i t t	62476
+knight rider s2 e9 soul survivor	62477
+knight rider s2 e10 ring of fire	62478
+knight rider s2 e11 knightmares	62479
+knight rider s2 e12 silent knight	62480
+miami vice s1 e3 heart of darkness	62481
+miami vice s1 e5 the hit list	62482
+miami vice s1 e6 calderones demise	62483
+miami vice s1 e7 one eyed jack	62484
+miami vice s1 e8 no exit a k a three eyed turtle	62485
+miami vice s1 e9 the great mccarthy	62486
+miami vice s1 e10 glades	62487
+miami vice s1 e11 give a little take a little	62488
+miami vice s1 e12 little prince	62489
+miami vice s1 e13 milk run	62490
+miami vice s1 e14 golden triangle part 1	62491
+miami vice s1 e15 golden triangle part 2	62492
+miami vice s1 e16 smugglers blues	62493
+miami vice s1 e17 rites of passage	62494
+miami vice s1 e18 the maze	62495
+miami vice s1 e19 made for each other	62496
+miami vice s1 e20 the home invaders	62497
+miami vice s1 e21 nobody lives forever	62498
+miami vice s1 e22 evan	62499
+miami vice s1 e23 lombard	62500
+miami vice s2 e3 whatever works	62501
+miami vice s2 e4 out where the buses dont run	62502
+miami vice s2 e5 the dutch oven	62503
+miami vice s2 e6 buddies	62504
+miami vice s2 e7 junk love	62505
+miami vice s2 e8 tale of the goat	62506
+miami vice s2 e9 bushido	62507
+miami vice s2 e10 bought & paid for	62508
+miami vice s2 e11 back in the world	62509
+grimm s1 e1	62510
+grimm s1 e2	62511
+grimm s1 e3	62512
+grimm s1 e4	62513
+grimm s1 e5	62514
+grimm s1 e6	62515
+grimm s1 e7	62516
+grimm s1 e8	62517
+grimm s1 e9	62518
+grimm s1 e10	62519
+grimm s1 e11	62520
+grimm s1 e12	62521
+grimm s1 e13	62522
+grimm s1 e14	62523
+grimm s1 e15	62524
+grimm s1 e16	62525
+grimm s1 e17	62526
+grimm s1 e18	62527
+grimm s1 e19	62528
+grimm s1 e20	62529
+grimm s1 e21	62530
+grimm s1 e22	62531
+the a team s1 e3 children of jamestown	62532
+the a team s1 e4 pros and cons	62533
+the a team s1 e5 a small and deadly war	62534
+the a team s1 e6 black day at bad rock	62535
+the a team s1 e7 the rabbit who ate las vegas	62536
+the a team s1 e8 the out of towners	62537
+the a team s1 e9 holiday in the hills	62538
+the a team s1 e10 west coast turnaround	62539
+the a team s1 e11 one more time	62540
+the a team s1 e12 till death do us part	62541
+the a team s1 e13 the beast from the belly of a boeing	62542
+the a team s1 e14 a nice place to visit	62543
+the a team s2 e1 diamonds n dust	62544
+the a team s2 e2 recipe for heavy bread	62545
+the a team s2 e3 the only church in town	62546
+the a team s2 e4 bad time on the border	62547
+the a team s2 e5 when you comin back range rider pt 1	62548
+the a team s2 e6 when you comin back range rider pt 2	62549
+the a team s2 e7 the taxicab wars	62550
+the a team s2 e8 labor pains	62551
+the a team s2 e9 theres always a catch	62552
+the a team s2 e10 water water everywhere	62553
+the a team s2 e11 steel	62554
+the a team s2 e12 the white ballot	62555
+the a team s2 e13 the maltese cow	62556
+the a team s2 e15 the battle of bel air	62557
+the a team s2 e16 say it with bullets	62558
+the a team s2 e17 pure dee poison	62559
+the a team s2 e18 its a desert out there	62560
+the rockford files s1 e2 the dark bloody ground	62561
+the rockford files s1 e3 the countess	62562
+the rockford files s1 e4 exit prentiss carr	62563
+the rockford files s1 e5 tall woman in red wagon	62564
+the rockford files s1 e6 a this case closed	62565
+the rockford files s1 e7 the big ripoff	62566
+the rockford files s1 e8 find me if you can	62567
+the rockford files s1 e9 in pursuit of carol thorne	62568
+the rockford files s1 e10 the dexter crisis	62569
+the rockford files s1 e11 caledona its worth a fortune	62570
+the rockford files s1 e12 profit & loss part 1	62571
+the rockford files s1 e13 profit & loss part 2	62572
+the rockford files s1 e15 sleight of hand	62573
+the rockford files s1 e16 counter gambit	62574
+the rockford files s1 e17 claire	62575
+the rockford files s1 e18 say goodbye to jennifer	62576
+the rockford files s1 e19 charlie harris at large	62577
+the rockford files s1 e20 the four pound brick	62578
+the rockford files s1 e21 just by accident	62579
+the rockford files s1 e22 round about	62580
+the rockford files s2 e1 the aaron ironwood school of success	62581
+the rockford files s2 e2 the farnsworth stratagem	62582
+the rockford files s2 e3 gearjammers part 1	62583
+the rockford files s2 e4 gearjammers part 2	62584
+the rockford files s2 e5 the deep blue sleep	62585
+the rockford files s2 e6 the great blue lake land & development	62586
+the rockford files s2 e7 the real easy red dog	62587
+the golden girls s1 e1 the engagement	62588
+the golden girls s1 e3 rose the prude	62589
+the golden girls s1 e4 transplant	62590
+the golden girls s1 e5 the triangle	62591
+the golden girls s1 e7 the competition	62592
+the golden girls s1 e8 break in	62593
+the golden girls s1 e9 blanche and the younger man	62594
+the golden girls s1 e10 the heart attack	62595
+saved by the bell s1 e1 dancing to the maxx	62596
+saved by the bell s1 e2 the lisa card	62597
+saved by the bell s1 e3 the gift	62598
+saved by the bell s1 e4 fatal distraction	62599
+saved by the bell s1 e5 screechs woman	62600
+saved by the bell s1 e6 aloha slater	62601
+saved by the bell s1 e7 the substitute	62602
+saved by the bell s1 e8 cream for a day	62603
+saved by the bell s1 e9 pinned to the mat	62604
+saved by the bell s1 e10 beauty and the screech	62605
+mad about you s1 e1 romantic improvisations	62606
+mad about you s1 e2 sofas choice	62607
+mad about you s1 e3 sunday times	62608
+mad about you s1 e4 out of the past	62609
+mad about you s1 e6 im just so happy for you	62610
+mad about you s1 e7 token friends	62611
+mad about you s1 e8 the apartment	62612
+mad about you s1 e9 riding backwards	62613
+mad about you s1 e10 neighbours from hell	62614
+3rd rock from the sun s1 e1 brains and eggs	62615
+3rd rock from the sun s1 e2 post nasal dick	62616
+3rd rock from the sun s1 e3 dicks first birthday	62617
+3rd rock from the sun s1 e4 dick is from mars sally is from venus	62618
+3rd rock from the sun s1 e5 dick smoker	62619
+3rd rock from the sun s1 e6 green eyed dick	62620
+3rd rock from the sun s1 e7 lonely dick	62621
+3rd rock from the sun s1 e9 ab dick ted	62622
+3rd rock from the sun s1 e10 truth or dick	62623
+newsradio s1 e2	62624
+newsradio s1 e3	62625
+newsradio s1 e4	62626
+newsradio s1 e5 1x05 cr luncheon at the waldorf	62627
+newsradio s1 e6	62628
+newsradio s1 e7	62629
+newsradio s2 e1	62630
+newsradio s2 e2	62631
+newsradio s2 e3	62632
+newsradio s2 e4	62633
+punky brewster s1 e1 punky finds a home	62634
+punky brewster s1 e2 punky finds a home	62635
+punky brewster s1 e3 punky finds a home	62636
+punky brewster s1 e4 e05 lost and found punky gets her own room	62637
+punky brewster s1 e6 e07 walk pool gone fishing	62638
+punky brewster s1 e8 take me out to the ballgame	62639
+punky brewster s1 e9 parents night	62640
+punky brewster s1 e10 e11 go to sleep a visit to the doctor	62641
+punky brewster s1 e12 miss adorable	62642
+punky brewster s1 e13 dog dough afternoon	62643
+highway to heaven s1 e1	62644
+highway to heaven s1 e3	62645
+highway to heaven s1 e4	62646
+highway to heaven s1 e5	62647
+highway to heaven s1 e6	62648
+highway to heaven s1 e7	62649
+highway to heaven s1 e8	62650
+highway to heaven s1 e9	62651
+highway to heaven s1 e10	62652
+st elsewhere s1 e1 pilot	62653
+st elsewhere s1 e2 bypass	62654
+st elsewhere s1 e3 downs syndrome	62655
+st elsewhere s1 e4 cora and arnie	62656
+st elsewhere s1 e5 samuels and the kid	62657
+st elsewhere s1 e6 legionnaires part 1	62658
+st elsewhere s1 e7 legionnaires part 2	62659
+st elsewhere s1 e8 tweety and ralph	62660
+st elsewhere s1 e9 rain	62661
+st elsewhere s1 e10 hearts	62662
+30 rock s1 e1 pilot	62663
+30 rock s1 e2 the aftermath	62664
+30 rock s1 e3 blind date	62665
+30 rock s1 e4 jack the writer	62666
+30 rock s1 e5 jack tor	62667
+30 rock s1 e6 jack meets dennis	62668
+30 rock s1 e7 tracy does conan	62669
+30 rock s1 e8 the break up	62670
+30 rock s1 e9 the baby show	62671
+30 rock s1 e10 the rural juror	62672
+undateable s1 e1	62673
+undateable s1 e2	62674
+undateable s1 e3	62675
+undateable s1 e4	62676
+undateable s1 e5	62677
+undateable s1 e6	62678
+undateable s1 e7	62679
+undateable s1 e8	62680
+undateable s1 e9	62681
+undateable s1 e10	62682
+indebted s1 e1	62683
+indebted s1 e2	62684
+indebted s1 e3	62685
+indebted s1 e4	62686
+indebted s1 e5	62687
+indebted s1 e6	62688
+indebted s1 e7	62689
+indebted s1 e8	62690
+indebted s1 e9	62691
+indebted s1 e10	62692
+minute to win it s1 e2	62693
+minute to win it s1 e3	62694
+minute to win it s1 e4	62695
+minute to win it s1 e5	62696
+minute to win it s1 e6	62697
+minute to win it s1 e7	62698
+minute to win it s1 e8	62699
+minute to win it s1 e9	62700
+minute to win it s1 e10 last man standing	62701
+minute to win it s1 e11 celebrity	62702
+fear factor s4 e2	62703
+fear factor s4 e3	62704
+fear factor s4 e4	62705
+fear factor s4 e5	62706
+fear factor s4 e6	62707
+fear factor s4 e7	62708
+fear factor s4 e9	62709
+fear factor s4 e10	62710
+fear factor s4 e12	62711
+fear factor s4 e13	62712
+constantine s1 e1 non est asylum	62713
+constantine s1 e2 the darkness beneath	62714
+constantine s1 e3 the devils vinyl	62715
+constantine s1 e4 a feast of friends	62716
+constantine s1 e5 danse vaudou	62717
+constantine s1 e6 rage of caliban	62718
+constantine s1 e7 blessed are the damned	62719
+constantine s1 e9 the saint of last resorts	62720
+constantine s1 e10 quid pro quo	62721
