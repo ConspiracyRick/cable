@@ -155,46 +155,37 @@
     return m;
   }
 
-  function sync() {
-    if (!chan) return; var st = chan.presenceState(), n = {};
-    Object.keys(st).forEach(function (k) { var m = st[k] && st[k][0]; if (m && m.c) n[m.c] = (n[m.c] || 0) + 1; });
-    N = n; paint();
+  /* 2026-12-16 (Chase): stay on the free plan and stop showing viewer counts to viewers. Screens no longer open a Realtime
+     websocket or join presence (that fanned every screen's update out to every other screen: 21M messages in 2 days, 200+
+     connections). Each screen now POSTs its status to Realtime's HTTP broadcast endpoint: on channel change (at most every
+     20 s), other changes at most once a minute, and a heartbeat every 5 min. Only the private Viewership dashboard listens. */
+  var BURL = SB + "/realtime/v1/api/broadcast", lastTrack = 0, lastKey = null, lastHB = 0, failN = 0, nextTry = 0;
+  function post(ev, p) {
+    if (Date.now() < nextTry) return;
+    try { fetch(BURL, { method: "POST", keepalive: true, headers: { apikey: SBK, "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: [{ topic: "cable-viewers", event: ev, payload: p, private: false }] }) })
+      .then(function (r) { if (r.ok) failN = 0; else if (++failN >= 3) { failN = 0; nextTry = Date.now() + 300000; } })
+      .catch(function () { if (++failN >= 3) { failN = 0; nextTry = Date.now() + 300000; } }); } catch (e) {}
   }
-  var lastTrack = 0, lastKey = null;
-  function push() { // track on change: channel changes go out within ~1 s, other changes at most every 4 s
-    if (!ready) return; var m = payload(), now = Date.now();
-    if (!m) { if (sent !== "") { sent = ""; lastKey = null; try { chan.untrack(); } catch (e) {} } return; }
+  ready = true;
+  chan = { send: function (o) { post(o.event, o.payload); } };
+  function push() {
+    var m = payload(), now = Date.now();
+    if (q.length) while (q.length) post("cv", q.shift());
+    if (!m) { if (sent !== "" && sent !== null) post("bye", { sid: id }); sent = ""; lastKey = null; return; }
     var key = JSON.stringify([m.c, m.od, m.s, m.e, m.ec, m.pg, m.pwa, m.sw, m.m]);
-    if (key === lastKey) return;
     var chChange = sent !== m.c + "|" + (m.od || "");
-    if (!chChange && now - lastTrack < 4000) return;
-    lastKey = key; lastTrack = now; sent = m.c + "|" + (m.od || ""); T.dirty = 0;
-    try { chan.track(m); } catch (e) {}
+    var due = now - lastHB > 300000;
+    if (!due) { if (key === lastKey) return; if (now - lastTrack < (chChange ? 20000 : 60000)) return; }
+    lastKey = key; lastTrack = lastHB = now; sent = m.c + "|" + (m.od || ""); T.dirty = 0;
+    m.sid = id; post("hb", m);
   }
-  // 2026-12-16: free-plan Realtime was full ("Too many connected users", HTTP 429). Free a connection when the screen
-  // is hidden or asleep for 90 s, and back off 2-6 min after repeated join errors instead of retrying every few seconds.
-  var hidAt = 0, errN = 0, nextTry = 0;
-  function stop() {
-    var c = cli; cli = null; chan = null; ready = false;
-    try { if (c) { c.removeAllChannels(); c.realtime && c.realtime.disconnect(); } } catch (e) {}
-  }
-  function idle() { var C = W.CABLE; return document.hidden || !!(C && C.S && C.S.asleep); }
-  function start() {
-    if (chan || idle() || Date.now() < nextTry) return;
-    lib().then(function () {
-      if (chan) return;
-      try { cli = W.supabase.createClient(SB, SBK, { auth: { persistSession: false, autoRefreshToken: false } }); } catch (e) { libFail = 3; return; }
-      chan = cli.channel("cable-viewers", { config: { presence: { key: id }, broadcast: { self: false } } });
-      chan.on("presence", { event: "sync" }, sync).subscribe(function (s, err) {
-        if (s === "SUBSCRIBED") { errN = 0; ready = true; sent = null; lastKey = null; push(); while (q.length) { try { chan.send({ type: "broadcast", event: "cv", payload: q.shift() }); } catch (e) {} } }
-        else if (s === "CLOSED" || s === "CHANNEL_ERROR" || s === "TIMED_OUT") { ready = false;
-          if (s !== "CLOSED" && ++errN >= 2) { errN = 0; nextTry = Date.now() + 120000 + Math.random() * 240000; stop(); } } });
-    }).catch(function () {});
-  }
-  W.__cableViewers = function () { return N; }; // 2026-12-01: Home "Popular now"
+  function start() {}
+  W.__cableViewers = function () { return {}; }; // 2026-12-01: Home "Popular now"
   W.__cableTelemetry = function () { return { dev: DEV, payload: payload(), state: T }; }; // debugging
   function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n); }
   function paint() {
+    return; // 2026-12-16: viewer counts no longer shown to viewers
     var C = W.CABLE; if (!C) return;
     var bt = document.querySelector("#banner .bn-top");
     if (bt) {
@@ -216,10 +207,9 @@
     + ".g-ch .g-vw{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:#aab1c3;white-space:nowrap}";
   document.head.appendChild(css);
   setInterval(function () { if (!W.CABLE || !W.CABLE.S || !W.CABLE.S.started) return;
-    if (idle()) { if (!hidAt) hidAt = Date.now(); else if (chan && Date.now() - hidAt > 90000) stop(); } else hidAt = 0;
     start(); try { tick(); } catch (e) {} push(); paint(); }, 1000);
   document.addEventListener("visibilitychange", function () { try { tick(); } catch (e) {} push(); });
-  W.addEventListener("pagehide", function () { try { if (chan) chan.untrack(); } catch (e) {} });
+  W.addEventListener("pagehide", function () { if (sent) post("bye", { sid: id }); sent = ""; });
   W.__cvDevice = device; // tests
   // Cable Geeks "Report problem": a viewer-sent error on the current channel (shows in the dashboard's error feed / Health tab)
   W.__cvReport = function (det, ty) {

@@ -193,13 +193,17 @@ function boot(){
 function go(p){page=p;document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===p)});document.querySelectorAll(".pg").forEach(function(s){s.classList.toggle("on",s.id==="p-"+p)});window.scrollTo(0,0);dirty=1;render()}
 function setLive(on,t){$("live").className="live"+(on?" on":"");$("live").lastChild.textContent=t;connected=on}
 function connect(){
- rt=cli.channel("cable-viewers",{config:{presence:{key:"ops-"+Math.random().toString(36).slice(2)},broadcast:{self:false}}});
- rt.on("presence",{event:"sync"},onSync).on("broadcast",{event:"cv"},function(x){onEvent(x.payload||{})})
+ rt=cli.channel("cable-viewers",{config:{broadcast:{self:false}}});
+ rt.on("broadcast",{event:"cv"},function(x){onEvent(x.payload||{})})
+  .on("broadcast",{event:"hb"},function(x){var m=x.payload||{};if(m.sid){HB[m.sid]={m:m,t:Date.now()};onSync()}})
+  .on("broadcast",{event:"bye"},function(x){var m=x.payload||{};if(m.sid&&HB[m.sid]){delete HB[m.sid];onSync()}})
   .subscribe(function(s){if(s==="SUBSCRIBED")setLive(1,"Live");else if(s==="CLOSED"||s==="CHANNEL_ERROR"||s==="TIMED_OUT"){setLive(0,"Reconnecting…");try{cli.removeChannel(rt)}catch(e){}rt=null;prevV=null;setTimeout(function(){if(!rt)connect()},4000)}});
  // never calls track(), so this page is not counted as a viewer
 }
+var HB={};setInterval(function(){var now=Date.now(),ch=0;Object.keys(HB).forEach(function(k){if(now-HB[k].t>330000){delete HB[k];ch=1}});if(ch)onSync()},15000);
+// 2026-12-16: screens report by HTTP heartbeat (every 5 min + on change) instead of presence; first counts fill in over ~5 min after this page opens
 function onSync(){
- var st=rt.presenceState(),n={},now=Date.now();
+ var st={},n={},now=Date.now();Object.keys(HB).forEach(function(k){st[k]=[HB[k].m]});
  Object.keys(st).forEach(function(k){if(/^ops-/.test(k))return;var m=st[k]&&st[k][0];if(!m||!m.c&&!m.od)return;n[k]=m});
  if(prevV){
   Object.keys(n).forEach(function(k){var m=n[k],o=prevV[k];
