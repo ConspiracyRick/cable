@@ -51,9 +51,9 @@ NETLOGO = {"AnimalPlanet": "animalplanet", "COPSFE": "code3", "OPLive": "code3",
            "AETV": "ae", "NCIS": "cbs", "CBS": "cbs", "FortyEight": "cbs", "SixtyMin": "cbs",
            "TwoHalfMen": "cbs", "History": "history", "PawnStars": "history", "Lifetime": "lifetime", "TLC": "tlc", "TLCAU": "tlc",
            "TLCUK": "tlc", "Discovery": "discovery", "NatGeo": "natgeo", "COPS": "realcops", "TruBlu": "trublu", "WWF": "wwf", "TheCW": "thecw",
-           "CWSports": "thecw", "GSN": "gsn", "OWN": "own", "PBS": "pbs", "PBSDocs": "pbs", "WEtv": "wetv", "Oxygen": "oxygen",
+           "CWSports": "thecw", "GSN": "gsn", "OWN": "own", "PBS": "pbs", "PBSDocs": "pbs", "Oxygen": "oxygen",
            "BET": "bet", "PokemonTV": "kidswb", "Pokemon": "kidswb", "RegularShow": "cn", "TotalDrama": "cn", "AquaTeen": "cn", "RickMorty": "cn",
-           "PBSKids": "pbskids", "KUWTK": "e", "EEnt": "e", "ENews": "e", "EInsider": "e", "DC": "dc", "Crunchyroll": "anime", "CrunchyrollDubs": "anime",
+           "PBSKids": "pbskids", "DC": "dc", "Crunchyroll": "anime", "CrunchyrollDubs": "anime",
            "AvatarLegends": "anime", "TCM": "tcmplus", "Friends": "friends", "TVGuide": "tvguide"}
 SITE = "https://chasebdillard-ai.github.io/cable/"
 
