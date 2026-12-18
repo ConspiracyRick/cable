@@ -2,7 +2,7 @@
 """Cable Automated Lineup Validator, M3U Generator & Cache-Hash Stamper.
 
 Usage:
-  python3 scripts/sync_lineup.py          # Validate, regenerate cable.m3u, stamp ?v= hashes in index.html
+  python3 scripts/sync_lineup.py          # Validate, rebuild data/ (scripts/build_data.py), regenerate cable.m3u, stamp ?v= hashes in index.html
   python3 scripts/sync_lineup.py --check  # CI mode: fail if validation errors or out-of-sync M3U/hashes
 """
 from __future__ import annotations
@@ -159,6 +159,13 @@ def main() -> int:
     m3u_path = ROOT / "cable.m3u"
     m3u_old = m3u_path.read_text(encoding="utf-8") if m3u_path.exists() else ""
     m3u_dirty = m3u_new != m3u_old
+
+    # split / slim startup data (data/, see scripts/DATA.md): rebuilt from live.json, catalog.json, epg.json
+    import subprocess
+    bd = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_data.py")] + (["--check"] if args.check else []))
+    if bd.returncode != 0:
+        print("data/ build/check failed (scripts/build_data.py)", file=sys.stderr)
+        return 1
 
     idx_path = ROOT / "index.html"
     idx_old = idx_path.read_text(encoding="utf-8")

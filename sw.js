@@ -15,7 +15,7 @@ try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")
    - epg.json: stale-while-revalidate (instant guide + silent background refresh)
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-plus-v53";
+var V = "cable-plus-v54";
 /* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
    so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
    Old ?v= copies of the same file are pruned when a new one is stored. */
@@ -61,6 +61,8 @@ self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("cable-") === 0 && k !== V && k !== S; }).map(function (k) { return caches.delete(k); })); })
     /* drop the per-check page copies (./?u=...) older workers stored */
     .then(function () { return caches.open(V).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var u = new URL(k.url); return u.pathname === base() && u.search; }).map(function (k) { return c.delete(k); })); }); }); }).catch(function () {})
+    /* Dec 18 2026: the page loads data/ (split lineup) now; drop the old whole-file catalog.json / live.json copies (10+ MB on TVs) */
+    .then(function () { return caches.open(S).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var u = new URL(k.url); return /\/(catalog|live)\.json$/.test(u.pathname) && /[?&]v=/.test(u.search); }).map(function (k) { return c.delete(k); })); }); }); }).catch(function () {})
     .then(function () { return self.clients.claim(); }));
 });
 function netFirst(req, ms) {
