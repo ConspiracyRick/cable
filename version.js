@@ -1,19 +1,16 @@
-/* Cable version number + What's New (Update 2.1, Dec 15 2026). Settings row "Cable version". ES5. */
+/* Cable version number + What's New (Update 2.2, Dec 18 2026). Settings row "Cable version". ES5. */
 (function (W, D) {
   "use strict";
-  W.CABLE_VERSION = "2.1";
+  W.CABLE_VERSION = "2.2";
   var NEW = [
-    ["On Demand programs load more reliably", "Programs keep loading instead of being skipped"],
-    ["Brand-new opening", "Logo spins into your profiles, then \u201cWelcome back\u201d"],
-    ["Profiles + Kids profile", "Up to 6 profiles, PIN-protected Kids mode"],
-    ["Your photo on your profile", "Pick any photo from your phone or computer"],
-    ["Profiles that follow you", "Send your profiles to another device with a code"],
-    ["Instant channel flips", "Next and previous channels load ahead of time"],
-    ["Faster opening", "Lineup and guide saved on your device"],
-    ["Self-healing lineup", "Dead videos get skipped before you tune in"],
-    ["Data Saver", "Lighter streams on cellular and slow Wi-Fi"],
-    ["Smarter guide", "Genre filters and a new \u201cStarting Soon\u201d row"],
-    ["Easier to see and use", "Bigger text, high contrast, caption styles"]
+    ["Opens faster", "About a third less to download before the picture starts"],
+    ["Lighter guide", "Guide loads 70 KB at launch instead of 556 KB"],
+    ["On Demand loads when you need it", "Titles load when you open On Demand or Search"],
+    ["Fewer scripts at startup", "22 instead of 49; the rest load after the picture"],
+    ["Smarter channel flips", "Next channels load ahead, skipped on weak devices"],
+    ["Cable Lite", "New Settings toggle for older TVs and phones"],
+    ["Search works with the remote", "Down and OK move into results on TVs"],
+    ["Less background data", "No more full guide re-download every 30 minutes"]
   ];
   function show() {
     var o = D.getElementById("cv-m"); if (o) o.parentNode.removeChild(o);
