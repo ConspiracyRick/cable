@@ -254,7 +254,9 @@
     state.lastUrlIdx = urlIdx || 0;
     syncCastBar();
 
+    clearTimeout(state.loopT);
     if (!info.hls || !info.hls.length) {
+      if (castLoop(session, ch, info)) return;
       toast("YouTube channel — pick any of Cable's 308 live HLS channels to cast directly", 4200);
       return;
     }
@@ -298,6 +300,37 @@
         }
       });
     } catch (e) {}
+  }
+
+  // Dec 18 2026 (Cable News 411): loop channels whose program is a direct archive.org file cast too. The program on now
+  // starts at the right point on the TV; at its listed end the next one is loaded (the unlisted ad break is skipped).
+  function castLoop(session, ch, info) {
+    var cm = W.chrome && W.chrome.cast && W.chrome.cast.media;
+    if (!cm || !ch.seq || !W.__cableProgs) return false;
+    var t = (W.__cableNow ? W.__cableNow() : Date.now()) / 1000, L = null, p = null;
+    try { L = W.__cableProgs(ch.id, t - 60, t + 6 * 3600); } catch (e) { L = null; }
+    if (L) for (var i = 0; i < L.length; i++) if (L[i].end > t && L[i].start <= t + 1) { p = L[i]; break; }
+    if (!p || !p.vid || !/^https:\/\/.+\.mp4(\?|$)/i.test(p.vid)) return false;
+    muteLocalForCast(true);
+    try {
+      var mi = new cm.MediaInfo(p.vid, "video/mp4");
+      mi.streamType = cm.StreamType ? cm.StreamType.BUFFERED : "BUFFERED";
+      var meta = new cm.GenericMediaMetadata();
+      meta.title = p.t || info.name;
+      meta.subtitle = "CH " + info.n + " \u00b7 " + info.name;
+      if (W.chrome.cast.Image) meta.images = [new W.chrome.cast.Image(info.logo)];
+      mi.metadata = meta;
+      mi.customData = { cable: info };
+      var req = new cm.LoadRequest(mi);
+      req.autoplay = true;
+      req.currentTime = Math.max(0, t - p.start);
+      session.loadMedia(req).then(function () { muteLocalForCast(true); }, function () { toast("TV couldn't play " + info.name + " \u2014 try another channel", 3600); });
+    } catch (e) { return false; }
+    state.loopT = setTimeout(function () {
+      var cur = currentChannel();
+      if (state.active && state.mode === "cast" && cur && cur.id === ch.id) loadChannelOnCast(ch, 0);
+    }, Math.max(5, p.end - t) * 1000 + 1500);
+    return true;
   }
 
   function onCastSessionChange(session) {

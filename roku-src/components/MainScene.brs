@@ -172,6 +172,7 @@ sub placeVideo(slot as String)
     pvLayout(r[2], r[3], slot = "full")
     zoomApply()
     cgSync()
+    nwSync()
 end sub
 
 ' ---------- clock / ticks ----------
@@ -186,6 +187,8 @@ sub onTick()
     featuresTick(now)
     cgSync()
     cgTick(now)
+    nwSync()
+    nwTick(now)
 end sub
 
 ' ---------- toast (web #toast) ----------

@@ -75,6 +75,7 @@ sub playLive()
     c = m.playCh
     if c = invalid then return
     cgSync()
+    nwSync()
     m.liveRetries = 0
     m.liveAd = false
     m.liveEnd = 0
@@ -383,6 +384,7 @@ end sub
 ' corner bug (web #bug): white logo, 42% opacity, top-left or bottom-right
 sub bugDraw()
     if m.cgOn = true then return
+    if m.nwOn = true then return
     c = m.playCh
     if c = invalid or c.bug = "" or (c.lock and not perksOn()) then return
     x = 1686
@@ -414,7 +416,7 @@ end sub
 ' Picture size (web #pz): Normal / Zoom / Stretch, done by scaling the picture layer
 sub zoomApply()
     z = m.pset.pz
-    if m.slot <> "full" or z = "normal" or m.cgOn = true
+    if m.slot <> "full" or z = "normal" or m.cgOn = true or m.nwOn = true
         m.vlayer.scale = [1.0, 1.0]
         return
     end if

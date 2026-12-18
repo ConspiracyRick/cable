@@ -102,7 +102,7 @@
   function size() {
     var sc = D.getElementById("screen"); if (!sc || !el) return;
     var sw = sc.clientWidth, sh = sc.clientHeight; if (!sw || !sh) return;
-    var guide = sc.classList.contains("cg-on"), ah = guide ? sh * 0.56 : sh;
+    var guide = sc.classList.contains("cg-on") || sc.classList.contains("cn-on"), ah = guide ? sh * 0.56 : sh;
     var vw = Math.min(sw, ah * 16 / 9), vh = vw * 9 / 16, fr = num(cfg && cfg.w, 0.3);
     if (vw < 700) fr = Math.min(0.46, fr * 1.4);           // phones: a bit bigger so it stays readable
     var w = vw * fr; if (w * 0.6 > vh * 0.8) w = vh * 0.8 / 0.6;
