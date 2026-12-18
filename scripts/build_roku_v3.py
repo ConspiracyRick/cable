@@ -32,7 +32,6 @@ CATS = [
     {"k": "music", "l": "Music", "g": ["Music", "Concerts", "Music Videos"], "rx": r"stingray|\bmtv\b|\bvh1\b|music|veeps|karaoke"},
     {"k": "radio", "l": "Radio", "g": ["Radio"]},
     {"k": "gaming", "l": "Gaming", "g": ["Gaming", "Interactive", "Arcade"], "rx": r"arcade|xbox|geforce|amazon luna"},
-    {"k": "ppv", "l": "PPV", "g": ["PPV"], "rx": r"\bppv\b|pay-per-view"},
     {"k": "reality", "l": "Reality", "g": ["Reality", "Celebrity", "Competition", "Game Show", "Lifestyle", "Food", "Shopping"]},
     {"k": "crime", "l": "True Crime", "g": ["True Crime", "Crime", "Mystery"]},
     {"k": "docs", "l": "Docs & Science", "g": ["Documentary", "History", "Science & Space", "Nature & Wildlife", "Nature", "Tech", "Travel", "Society & People", "Paranormal & Mysteries", "Outdoors", "Culture"]},
