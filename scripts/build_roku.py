@@ -656,7 +656,7 @@ class Gen(V3):
                 if pop.get(k) is not None:
                     popf[k] = pop[k]
         with open(os.path.join(OUT, "guide.json"), "w", encoding="utf-8") as f:
-            json.dump({"gen": self.now, "popup": popf, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
+            json.dump({"gen": self.now, "popup": popf, "alias": self.live.get("alias") or {}, "renum": self.live.get("renum") or {}, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
                       f, separators=(",", ":"), ensure_ascii=False)
         self.build_od()
         self.v3_finish(guide)

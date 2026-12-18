@@ -317,7 +317,7 @@ sub searchLocal()
             if isNum
                 hit = (Left(c.n, Len(q)) = q)
             else
-                if c.nn = invalid then c.nn = cbNorm(c.name + " " + c.call)
+                if c.nn = invalid then c.nn = cbNorm(c.name + " " + c.call + " " + cbStr(c.aka))
                 hit = Instr(1, c.nn, q) > 0
             end if
             if hit and (not pfIsKids() or c.kids)

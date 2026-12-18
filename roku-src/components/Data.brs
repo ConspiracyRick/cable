@@ -2,6 +2,8 @@
 sub dataInit()
     m.CH = invalid
     m.chIdx = {}
+    m.chAlias = {}
+    m.chRenum = {}
     m.chCache = {}
     m.chOrder = []
     m.chInflight = {}
@@ -32,7 +34,7 @@ sub onGuideLoaded(ev as Object)
     m.chIdx = {}
     for each c in t.obj.ch
         if type(c) = "roAssociativeArray" and c.id <> invalid
-            ch = {n: cbStr(c.n), id: cbStr(c.id), name: cbStr(c.name), logo: cbStr(c.logo), k: cbStr(c.k), lock: (cbNum(c.lock) = 1), bug: cbStr(c.bug), bp: cbStr(c.bp), call: cbStr(c.call), tag: cbStr(c.tag), g: c.g, cat: c.cat, kids: (cbNum(c.kids) = 1), sty: c.sty, web: cbStr(c.web), radio: (cbNum(c.radio) = 1), freq: cbStr(c.freq), live: (cbNum(c.hls1) = 1)}
+            ch = {n: cbStr(c.n), id: cbStr(c.id), name: cbStr(c.name), logo: cbStr(c.logo), k: cbStr(c.k), lock: (cbNum(c.lock) = 1), bug: cbStr(c.bug), bp: cbStr(c.bp), call: cbStr(c.call), tag: cbStr(c.tag), g: c.g, cat: c.cat, kids: (cbNum(c.kids) = 1), sty: c.sty, web: cbStr(c.web), radio: (cbNum(c.radio) = 1), freq: cbStr(c.freq), live: (cbNum(c.hls1) = 1), aka: cbStr(c.aka)}
             if type(ch.g) <> "roArray" then ch.g = []
             if type(ch.cat) <> "roArray" then ch.cat = []
             if ch.radio then ch.k = "radio"
@@ -45,6 +47,12 @@ sub onGuideLoaded(ev as Object)
     end for
     m.popup = invalid
     if type(t.obj.popup) = "roAssociativeArray" then m.popup = t.obj.popup
+    ' retired channel ids / numbers that now redirect (live.json alias / renum, e.g. TNN 75 -> Spike)
+    m.chAlias = {}
+    if type(t.obj.alias) = "roAssociativeArray" then m.chAlias = t.obj.alias
+    m.chRenum = {}
+    if type(t.obj.renum) = "roAssociativeArray" then m.chRenum = t.obj.renum
+    favAliasFix()
     perksAddOwn()
     introLineup(true)
 end sub
@@ -52,9 +60,29 @@ end sub
 function chById(id as String) as Dynamic
     if m.CH = invalid then return invalid
     i = m.chIdx[id]
+    if i = invalid and m.chAlias <> invalid and m.chAlias[id] <> invalid then i = m.chIdx[cbStr(m.chAlias[id])]
     if i = invalid then return invalid
     return m.CH[i]
 end function
+
+' favorites saved under a retired channel id move to the channel that replaced it (TNN -> Spike)
+sub favAliasFix()
+    if m.pd = invalid or type(m.pd.fav) <> "roArray" or m.chAlias = invalid then return
+    out = []
+    ch = false
+    for each f in m.pd.fav
+        id = cbStr(f)
+        if m.chAlias[id] <> invalid
+            id = cbStr(m.chAlias[id])
+            ch = true
+        end if
+        if cbIdxOf(out, id) < 0 then out.push(id)
+    end for
+    if ch
+        m.pd.fav = out
+        pdSave()
+    end if
+end sub
 
 function chByNum(n as String) as Dynamic
     if m.CH = invalid then return invalid
@@ -65,6 +93,7 @@ function chByNum(n as String) as Dynamic
     for each c in m.CH
         if c.n = n then return c
     end for
+    if m.chRenum <> invalid and m.chRenum[n] <> invalid then return chById(cbStr(m.chRenum[n]))
     return invalid
 end function
 

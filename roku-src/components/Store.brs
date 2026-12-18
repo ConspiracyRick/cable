@@ -85,6 +85,7 @@ sub pdLoad()
         d.migrated = true
         pdSave()
     end if
+    favAliasFix()
 end sub
 
 sub pdSave()

@@ -1,16 +1,10 @@
 #EXTM3U url-tvg="https://chasebdillard-ai.github.io/cable/epg.xml" x-tvg-url="https://chasebdillard-ai.github.io/cable/epg.xml"
-#EXTINF:-1 tvg-id="fubosn" tvg-chno="4" channel-number="4" tvg-name="Fubo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fubosn.png" group-title="Sports",Fubo Sports Network
-https://playout.fubo.tv/plex/3.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
-#EXTINF:-1 tvg-id="tpir" tvg-chno="8" channel-number="8" tvg-name="The Price Is Right" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tpir.png" group-title="Game Show",The Price Is Right
-https://aka-live1050.delivery.roku.com/55a81417-dfad-49bc-9944-4279034c3b82/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="dturbo" tvg-chno="9" channel-number="9" tvg-name="Discovery Turbo TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dturbo.png" group-title="Reality",Discovery Turbo TV
 https://amg00136-wbd-amg00136c57-vizio-us-8927.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="thenest" tvg-chno="10" channel-number="10" tvg-name="The Nest" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/thenest.png" group-title="Reality",The Nest
 https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
-#EXTINF:-1 tvg-id="dickvandyke" tvg-chno="11" channel-number="11" tvg-name="The Dick Van Dyke Show Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dickvandyke.png" group-title="Comedy",The Dick Van Dyke Show Channel
-https://aka-live1050.delivery.roku.com/53742513-8206-4028-a9f9-f4fdcdd3a9cc/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="afv" tvg-chno="15" channel-number="15" tvg-name="America's Funniest Videos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/afv.png" group-title="Comedy",America's Funniest Videos
 https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="bloomorig" tvg-chno="16" channel-number="16" tvg-name="Bloomberg Originals" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bloomorig.png" group-title="Documentary",Bloomberg Originals
@@ -41,8 +35,6 @@ https://d2txch11vtz7ov.cloudfront.net/playlist.m3u8
 https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="madtv" tvg-chno="34" channel-number="34" tvg-name="MADtv by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/madtv.png" group-title="Comedy",MADtv by WBTV
 https://amg00136-amg00136c177-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c177-amgplt0022/playlist.m3u8
-#EXTINF:-1 tvg-id="yh" tvg-chno="35" channel-number="35" tvg-name="Young Hollywood TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yh.png" group-title="Entertainment",Young Hollywood TV
-https://younghollywood-vizio.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="comet" tvg-chno="43" channel-number="43" tvg-name="COMET" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/comet.png" group-title="Sci-Fi",COMET
 https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
 #EXTINF:-1 tvg-id="littlehouse" tvg-chno="44" channel-number="44" tvg-name="Little House on the Prairie" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/littlehouse.png" group-title="Drama",Little House on the Prairie
@@ -351,6 +343,8 @@ https://d265y4sk8257lt.cloudfront.net/nh.m3u8
 https://d6b383jzkrtyn.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992286&ads.xumo_streamId=99992286&ads.channelId=99992286&ads.csid=lgchannels_us_xumofreeactionmovies_ssai&ads.caid=XumoFreeActionMovies&ads.channelName=xumofreeactionmovies_us&ads._fw_coppa=0&ads.xumo_contentName=XumoAggregate&ads.xumo_contentId=5&ads._fw_content_rating=tv-14&ads.xumo_providerName=XumoAggregate&ads.xumo_providerId=5&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Movies&ads._fw_content_language=en&ads.xumo_imdb_genre=Action&ads.amznappId=51a04667c92e45fd94bae191cb9c6e16&ads.amznslotId=b187c68c-9a6f-4d25-9a9c-b95b42d440af&includeAssetTags=true&ads.lat=&ads.lon=&ads.osv=&ads.os=webOS&ads.xumo_platform=lg&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads._fw_is_lat=&ads._fw_us_privacy=&ads._fw_did=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_gdpr=&ads._fw_gdpr_consent=&ads._fw_h_x_country=&ads.appName=&ads.fck=&ads.viewsize=&ads.givn=&ads._fw_app_store_url=&ads._fw_app_bundle=&ads.appVersion=
 #EXTINF:-1 tvg-id="speedsport1" tvg-chno="240" channel-number="240" tvg-name="Speed Sport 1" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/speedsport1.png" group-title="Motorsports",Speed Sport 1
 https://linear-599.frequency.stream/dist/stirr/599/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-id="dickvandyke" tvg-chno="241" channel-number="241" tvg-name="The Dick Van Dyke Show Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dickvandyke.png" group-title="Comedy",The Dick Van Dyke Show Channel
+https://aka-live1050.delivery.roku.com/53742513-8206-4028-a9f9-f4fdcdd3a9cc/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="livingwithevil" tvg-chno="242" channel-number="242" tvg-name="Living With Evil by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/livingwithevil.png" group-title="True Crime",Living With Evil by WBTV
 https://amg00136-wbd-amg00136c25-vizio-us-1807.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvlivingwithevil-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="coldcasefiles" tvg-chno="243" channel-number="243" tvg-name="Cold Case Files by A&E" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/coldcasefiles.png" group-title="True Crime",Cold Case Files by A&E
@@ -605,6 +599,10 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_c
 https://dbrb49pjoymg4.cloudfront.net/10001/99951406/hls/playlist.m3u8?ads.xumo_channelId=99951406
 #EXTINF:-1 tvg-id="pokemon" tvg-chno="386" channel-number="386" tvg-name="Pokémon" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/pokemon.png" group-title="Kids",Pokémon
 https://pb-xs4ais85724vy.akamaized.net/Pokeman.m3u8
+#EXTINF:-1 tvg-id="fubosn" tvg-chno="391" channel-number="391" tvg-name="Fubo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fubosn.png" group-title="Sports",Fubo Sports Network
+https://playout.fubo.tv/plex/3.m3u8
+#EXTINF:-1 tvg-id="tpir" tvg-chno="394" channel-number="394" tvg-name="The Price Is Right" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tpir.png" group-title="Game Show",The Price Is Right
+https://aka-live1050.delivery.roku.com/55a81417-dfad-49bc-9944-4279034c3b82/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="ionplus" tvg-chno="399" channel-number="399" tvg-name="ION Plus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ionplus.png" group-title="Drama",ION Plus
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionplus-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC

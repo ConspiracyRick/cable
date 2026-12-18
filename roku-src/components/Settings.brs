@@ -27,7 +27,7 @@ function setItems() as Object
     l.push({k: "cb", l: "Caption background", v: optLabel("cb", s.cb)})
     l.push({k: "rm", l: "Reduce motion", v: optLabel("rm", s.rm)})
     l.push({k: "lite", l: "Cable Lite (faster on older Rokus)", v: optLabel("lite", liteVal())})
-    l.push({k: "ver", l: "Cable version", v: "3.0.5 " + Chr(183) + " What" + Chr(8217) + "s new"})
+    l.push({k: "ver", l: "Cable version", v: "3.0.6 " + Chr(183) + " What" + Chr(8217) + "s new"})
     l.push({k: "prof", l: "Profiles " + Chr(183) + " Who's watching", v: pfCur().name + " " + Chr(183) + " Add more"})
     l.push({k: "sync", l: "Sync profiles to another device", v: "Code or backup"})
     l.push({k: "wrapped", l: "Cable Wrapped " + Chr(183) + " so far", v: perksTag("")})

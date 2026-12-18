@@ -100,7 +100,7 @@
   $$("[data-c]").forEach(function (b) { bindPress(b, function () { send(b.dataset.c); }, !!b.dataset.rep); });
   // keypad: digits collect, then one "num:NN" command (1.6 s after the last digit, or ENTER)
   var kv = "", kT = 0;
-  function kshow() { $("#kval").innerHTML = kv ? esc(kv) + "<span style='opacity:.4'>_</span>" : "&nbsp;"; var c = kv && LIVE ? LIVE.ch.filter(function (x) { return String(x.n) === String(parseInt(kv, 10)); })[0] : null; $("#kname").textContent = kv ? (c ? c.name : LIVE ? "No channel " + parseInt(kv, 10) : "") : "Type a channel number"; }
+  function kshow() { $("#kval").innerHTML = kv ? esc(kv) + "<span style='opacity:.4'>_</span>" : "&nbsp;"; var c = kv && LIVE ? LIVE.ch.filter(function (x) { return String(x.n) === String(parseInt(kv, 10)); })[0] : null; if (!c && kv && LIVE && LIVE.renum && LIVE.renum[String(parseInt(kv, 10))]) { var rid = LIVE.renum[String(parseInt(kv, 10))]; c = LIVE.ch.filter(function (x) { return x.id === rid; })[0] || null; } $("#kname").textContent = kv ? (c ? c.name : LIVE ? "No channel " + parseInt(kv, 10) : "") : "Type a channel number"; }
   function kgo() { clearTimeout(kT); if (!kv) return; send("num:" + parseInt(kv, 10)); toast("Channel " + parseInt(kv, 10)); kv = ""; setTimeout(kshow, 500); }
   $$("[data-k]").forEach(function (b) { bindPress(b, function () { var k = b.dataset.k; clearTimeout(kT);
     if (k === "del") kv = kv.slice(0, -1); else if (k === "go") return kgo(); else kv = (kv + k).slice(-4);

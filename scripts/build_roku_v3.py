@@ -124,7 +124,8 @@ class V3:
 
     def v3_guide(self, c):
         return {"call": c.get("call", ""), "tag": c.get("tag", ""), "g": c.get("g") or [], "cat": self.v3_cats(c),
-                "kids": 1 if self.v3_kidch(c) else 0, "sty": c.get("sty") or [], "hls1": 1 if c.get("hls") else 0}
+                "kids": 1 if self.v3_kidch(c) else 0, "sty": c.get("sty") or [], "hls1": 1 if c.get("hls") else 0,
+                "aka": c.get("aka", "")}
 
     # ------------------------------------------------------------ ch feeds
     def v3_epg(self, c, lo, hi):

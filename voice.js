@@ -59,6 +59,8 @@
       for (var i = 0; i < C.CH.length; i++) {
         if (C.CH[i].n === num) return C.CH[i];
       }
+      // a retired channel number that now redirects (live.json renum, e.g. 75 -> Spike after the TNN/Spike merger)
+      if (C.RN) { var rn = C.RN(num); if (rn) return rn; }
     }
     if (NUM_WORDS[q] != null) {
       var nw = NUM_WORDS[q];
@@ -74,8 +76,10 @@
       var name = norm(ch.name);
       var call = norm(ch.call || "");
       var id = norm(ch.id);
+      var aka = ch.aka ? norm(ch.aka).split(" ") : [];
+      var akaFull = ch.aka ? String(ch.aka).split(",").map(function (x) { return norm(x); }) : [];
       var score = 0;
-      if (name === q || call === q || id === q) {
+      if (name === q || call === q || id === q || akaFull.indexOf(q) >= 0) {
         score = 100;
       } else if (name.indexOf(q) === 0) {
         score = 88;
@@ -85,7 +89,7 @@
         score = 72;
       } else {
         var hits = 0;
-        var hay = name + " " + call + " " + norm(ch.freq || "");
+        var hay = name + " " + call + " " + norm(ch.freq || "") + (aka.length ? " " + aka.join(" ") : "");
         for (var t = 0; t < qTokens.length; t++) {
           if (qTokens[t].length >= 2 && hay.indexOf(qTokens[t]) >= 0) hits++;
         }
