@@ -1,5 +1,3 @@
-bed of lies 1992	56362
-bird on a wire 1990	56363
 curly sue 1991	56364
 dance with me 1998	56365
 dave 1993	56366
@@ -3998,3 +3996,5 @@ farscape s4 e11 unrealized reality 1	60363
 farscape s4 e12 kansas 2	60364
 farscape s4 e13 terra firma 3	60365
 farscape s4 e14 twice shy	60366
+farscape s4 e15 mental as anything	60367
+farscape s4 e16 bringing home the beacon	60368

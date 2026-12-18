@@ -47,11 +47,11 @@ V_BAD = ["Horror", "Crime", "True Crime", "Thriller", "War", "MMA", "Combat", "W
 V_IN = ["Kids", "Family", "Animation"]
 # app.js N: catalog network -> channel logo
 NETLOGO = {"AnimalPlanet": "animalplanet", "COPSFE": "code3", "OPLive": "code3", "Crime360": "ae", "Revolver": "wrestlingnet", "Psychopathic": "wrestlingnet",
-           "UWN": "wrestlingnet", "MapleLeafPro": "wrestlingnet", "DEFY": "wrestlingnet", "ROH": "wrestlingnet", "OVW": "wrestlingnet", "CrimeTown": "monarch",
-           "FoxholeFeatures": "monarch", "BoomerChannel": "monarch", "AETV": "ae", "NCIS": "cbs", "CBS": "cbs", "FortyEight": "cbs", "SixtyMin": "cbs",
-           "TwoHalfMen": "cbs", "Showtime": "showtime", "History": "history", "PawnStars": "history", "Lifetime": "lifetime", "TLC": "tlc", "TLCAU": "tlc",
+           "UWN": "wrestlingnet", "MapleLeafPro": "wrestlingnet", "DEFY": "wrestlingnet", "ROH": "wrestlingnet", "OVW": "wrestlingnet", 
+           "AETV": "ae", "NCIS": "cbs", "CBS": "cbs", "FortyEight": "cbs", "SixtyMin": "cbs",
+           "TwoHalfMen": "cbs", "History": "history", "PawnStars": "history", "Lifetime": "lifetime", "TLC": "tlc", "TLCAU": "tlc",
            "TLCUK": "tlc", "Discovery": "discovery", "NatGeo": "natgeo", "COPS": "realcops", "TruBlu": "trublu", "WWF": "wwf", "TheCW": "thecw",
-           "CWSports": "thecw", "GSN": "gsn", "OWN": "own", "PBS": "pbs", "PBSDocs": "pbs", "Starz": "starz", "WEtv": "wetv", "Oxygen": "oxygen",
+           "CWSports": "thecw", "GSN": "gsn", "OWN": "own", "PBS": "pbs", "PBSDocs": "pbs", "WEtv": "wetv", "Oxygen": "oxygen",
            "BET": "bet", "PokemonTV": "kidswb", "Pokemon": "kidswb", "RegularShow": "cn", "TotalDrama": "cn", "AquaTeen": "cn", "RickMorty": "cn",
            "PBSKids": "pbskids", "KUWTK": "e", "EEnt": "e", "ENews": "e", "EInsider": "e", "DC": "dc", "Crunchyroll": "anime", "CrunchyrollDubs": "anime",
            "AvatarLegends": "anime", "TCM": "tcmplus", "Friends": "friends", "TVGuide": "tvguide"}

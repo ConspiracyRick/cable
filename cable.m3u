@@ -83,6 +83,8 @@ https://amg00353-lionsgatestudios-amg00353c12-vizio-us-1086.playouts.now.amagi.t
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2246
 #EXTINF:-1 tvg-id="racer" tvg-chno="77" channel-number="77" tvg-name="Racer Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/racer.png" group-title="Sports",Racer Network
 https://amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-rakutenus/playlist.m3u8
+#EXTINF:-1 tvg-id="rightnowtv" tvg-chno="78" channel-number="78" tvg-name="Right Now TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/rightnowtv.png" group-title="Sports",Right Now TV
+https://c.streamhoster.com/link/hls/W5s34R/iy5W5v6sHOT/i2TGEWs0VKK_5/playlist.m3u8
 #EXTINF:-1 tvg-id="whiplash" tvg-chno="82" channel-number="82" tvg-name="Whiplash Cinema" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/whiplash.png" group-title="Movie",Whiplash Cinema
 https://cdn.whiplash.cc/whiplash-cinema/index.m3u8
 #EXTINF:-1 tvg-id="miramax" tvg-chno="83" channel-number="83" tvg-name="Miramax Movie Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/miramax.png" group-title="Movie",Miramax Movie Channel

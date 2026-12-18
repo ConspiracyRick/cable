@@ -1,5 +1,3 @@
-wwf sunday night heat pre ppv special december 2005	32358
-wwf sunday night heat december 30 2005	32359
 wwf sunday night heat january 6 2006	32360
 boys on the hide weird science	32361
 wwf sunday night heat pre ppv special january 2006	32362
@@ -3998,3 +3996,5 @@ memphis championship wrestling 3 25 00 the blue meanie vs steven regal	36355
 memphis championship wrestling 4 1 00 steven regal vs bull pain reckless youth lawler hughes	36356
 memphis championship wrestling 4 8 00 jerry lawler and bill dundee vs bull pain and todd morton	36357
 memphis championship wrestling 4 15 00 reckless youth vs steven regal blue meanie vs bull pain	36358
+memphis championship wrestling 4 22 00 mcw southern title match jerry lawler vs k krush r truth	36359
+memphis championship wrestling 4 29 00 the blue meanie w jasmin st claire vs jim neidhart	36360
