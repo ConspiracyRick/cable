@@ -1981,6 +1981,8 @@ celebrity deathmatch s6 e7	58341
 celebrity deathmatch s6 e8	58342
 road rules episode 1 semester at sea	58343
 road rules episode 2 all aboard	58344
+road rules episode 3 running off with the circus	58345
+road rules episode 4 answering the school bell	58346
 road rules episode 5 a coming home	58347
 road rules episode 6 a coming home	58348
 road rules episode 7 pawels kenyan experience	58349
@@ -3996,5 +3998,3 @@ farscape s4 e11 unrealized reality 1	60363
 farscape s4 e12 kansas 2	60364
 farscape s4 e13 terra firma 3	60365
 farscape s4 e14 twice shy	60366
-farscape s4 e15 mental as anything	60367
-farscape s4 e16 bringing home the beacon	60368
