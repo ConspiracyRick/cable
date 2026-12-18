@@ -56,6 +56,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git commit -m "Roku v2 + web data/: rebuild guide, loops, overrides and On Demand"
+          # builders also touch tracked files outside the commit (scripts/__pycache__); drop them so pull --rebase can run
+          git checkout -- .
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             sleep 5
