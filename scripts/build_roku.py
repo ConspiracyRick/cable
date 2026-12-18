@@ -163,6 +163,16 @@ def b2b_blocks(gen, lo, hi):
     return {k: _merge(v) for k, v in m.items()}
 
 
+
+def _lv(f):
+    """Cache-bust a logo URL with its content hash so Roku devices drop stale logo art."""
+    try:
+        import hashlib
+        with open(os.path.join(ROOT, "logos", f), "rb") as fh:
+            return "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
+    except OSError:
+        return ""
+
 class B2BChannel:
     def __init__(self, g, c, epoch, blocks):
         self.g, self.seq = g, c["seq"]
@@ -532,7 +542,7 @@ class Gen(V3):
         cands.append(cid + ".png")
         for f in cands:
             if os.path.exists(os.path.join(ROOT, "logos", f)):
-                return SITE + "logos/" + f
+                return SITE + "logos/" + f + _lv(f)
         return ""
 
     def bug(self, c):
@@ -543,7 +553,7 @@ class Gen(V3):
         f = cid + ".png" if col else cid + "-w.png"
         if not os.path.exists(os.path.join(ROOT, "logos", f)):
             return ""
-        return SITE + "logos/" + f
+        return SITE + "logos/" + f + _lv(f)
 
     def build(self):
         os.makedirs(os.path.join(OUT, "ch"), exist_ok=True)
