@@ -1,5 +1,5 @@
 /* Cable Plus Engine (2026-12-08):
-   1. Cloud & Arcade Gaming Hub Quick-Drawer (declutters remote bar)
+   1. Gaming / Ambient Hub drawer (Cozy Ambient 599; the cloud-gaming channels 600-603 were removed Dec 17 2026)
    2. Dead-Stream Watchdog & Auto-Recovery Fallback Card (retries once, then offers 3 live alternatives)
    3. Mobile Vertical Swipe-to-Surf & Pinch / Key-Z Video Fit<->Fill Zoom
    4. 1-Tap Bedtime Sleep Timer (15/30/45/60/90 min with gentle 10s audio fade-out) */
@@ -45,7 +45,7 @@
   }
 
   /* ========================================================================
-     1. CLOUD & ARCADE GAMING HUB QUICK-DRAWER
+     1. GAMING / AMBIENT HUB DRAWER (Cozy Ambient 599)
      ======================================================================== */
   var GAMING_ITEMS = [
     { id: "cozy99", n: 599, name: "Cozy Ambient", sub: "Fireplace, Rainy City, Cabin & Soundboard", logo: "logos/cozy99.png", col: "#f59e0b" }

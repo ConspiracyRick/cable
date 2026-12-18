@@ -1,5 +1,5 @@
 /* Cable Cross-Device Profile Sync (2026-12-08):
-   Syncs Favorites, Recent Channels, Era Theme, Local Weather City, Ambilight & Arcade High Scores
+   Syncs Favorites, Recent Channels, Era Theme, Local Weather City & Ambilight
    between Phone, TV, and Laptop using a 6-character code + WebCrypto AES-256-GCM over ntfy.sh (zero server storage).
    Also includes 1-tap Export / Import JSON backup for instant offline transfer.
    2026-12-15: the code / backup also carries every profile (list, Kids flag, hashed parent PIN and each profile's favorites,
@@ -139,7 +139,7 @@
     ov.innerHTML =
       '<div class="cp-box">' +
         '<div class="cp-hd"><div><h2>☁️ Cross-Device Profile Sync</h2>' +
-        '<p>Sync your profiles (each with its favorites, DVR, Continue Watching, reminders &amp; settings), Theme, Weather City &amp; Arcade High Scores across Phone, TV &amp; Laptop (End-to-End Encrypted). Send from the device you changed last; both sides keep everything (newest change wins).</p></div>' +
+        '<p>Sync your profiles (each with its favorites, DVR, Continue Watching, reminders &amp; settings), Theme &amp; Weather City across Phone, TV &amp; Laptop (End-to-End Encrypted). Send from the device you changed last; both sides keep everything (newest change wins).</p></div>' +
         '<button type="button" class="cp-x" id="csy-close" aria-label="Close">✕</button></div>' +
         '<div class="csy-cols">' +
           '<div class="csy-pane">' +

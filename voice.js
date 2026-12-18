@@ -146,7 +146,7 @@
       if (W.CABLE_THEME && W.CABLE_THEME.set) { W.CABLE_THEME.set("modern"); toast("Switched to Modern theme"); return true; }
     }
 
-    // 2. Special Features (Ambilight, Bg Audio, PiP, Mixer, Arcade, Ticker, Local Smart Dial)
+    // 2. Special Features (Ambilight, Bg Audio, PiP, Mixer, Ticker, Local Smart Dial)
     if (/mixer|simulcast|radio overlay|radio mix/.test(q)) {
       if (W.CableMixer) {
         if (/stop|off|close/.test(q)) W.CableMixer.stop();
@@ -180,22 +180,6 @@
         else W.CablePlus.toggleZoom();
         return true;
       }
-    }
-    if (/geforce|nvidia|rtx cloud|marvel rivals|cyberpunk 2077/.test(q)) {
-      var gf = findBestChannel("geforce now");
-      if (gf) { if (C.goLive) C.goLive(); C.tune(gf.idx); toast("Opening NVIDIA GeForce NOW Hub (Ch. 602)"); return true; }
-    }
-    if (/amazon luna|\bluna\b|jackbox/.test(q)) {
-      var lu = findBestChannel("amazon luna");
-      if (lu) { if (C.goLive) C.goLive(); C.tune(lu.idx); toast("Opening Amazon Luna Hub (Ch. 603)"); return true; }
-    }
-    if (/xbox|cloud gaming|game pass|fortnite|gta\s*(6|vi)|grand theft auto\s*(6|vi)|wwe\s*2k26/.test(q)) {
-      var xb = findBestChannel("xbox cloud hub");
-      if (xb) { if (C.goLive) C.goLive(); C.tune(xb.idx); toast("Opening Xbox Cloud Gaming Hub (Ch. 601)"); return true; }
-    }
-    if (/arcade|play game|games|trivia|snake|blackjack|pong/.test(q)) {
-      var arc = findBestChannel("cable arcade");
-      if (arc) { if (C.goLive) C.goLive(); C.tune(arc.idx); toast("Opening Cable Arcade (Ch. 600)"); return true; }
     }
     if (/ambilight|ambient|backlight|glow/.test(q)) {
       if (W.CableAmbilight) {

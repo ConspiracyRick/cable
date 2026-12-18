@@ -6,6 +6,8 @@
 
 <meta charset="utf-8">
 <script>
+/* Cable Lite (clite.js / clite.css): set before the first paint */
+try { if (localStorage.getItem("cable_clite") === "1") { window.__clite = true; document.documentElement.classList.add("clite"); document.documentElement.classList.add("lite"); } } catch (e) {}
 try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker && navigator.serviceWorker.controller) document.documentElement.classList.add("wf"); var _ct = localStorage.getItem("cable_theme"); if (_ct && _ct !== "modern") document.documentElement.setAttribute("data-theme", _ct); } catch (e) {} /* fonts & theme ready from the first frame */
 /* Boot guard (2026-11-21, Fire TV blue-screen work): any script error / failed script or stylesheet load before Cable has
    started shows as readable text (with the device + WebView version) instead of an empty screen; a 30 s watchdog says so if the
@@ -55,7 +57,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 })();
 </script>
 <script src="gate.js?v=e1e000ba"></script>
-<script src="donate.js?v=f14540f9"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="cable-cat" content="catalog.json?v=54f9d417"><meta name="cable-live" content="live.json?v=0140d757"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
 <link rel="preload" href="live.json?v=0140d757" as="fetch" crossorigin="anonymous">
@@ -93,6 +94,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="stylesheet" href="features.css?v=048d6a75">
 <link rel="stylesheet" href="cx.css?v=ac6af4f7">
 <link rel="stylesheet" href="a11y.css?v=ee947bfc">
+<link rel="stylesheet" href="clite.css?v=b51fd02d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -312,7 +314,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <button type="button" data-r="voice" aria-label="Voice Remote"><svg><use href="#i-mic"/></svg><span>Voice</span></button>
     <button type="button" data-r="ambi" aria-label="Cinema Ambilight Glow"><svg><use href="#i-ambi"/></svg><span>Ambilight</span></button>
     <button type="button" data-r="mixer" aria-label="TV + Radio Simulcast Mixer"><svg><use href="#i-mixer"/></svg><span>Mixer</span></button>
-    <button type="button" data-r="gaming" aria-label="Cloud Gaming &amp; Arcade Hub"><svg><use href="#i-game"/></svg><span>Gaming</span></button>
+    <button type="button" data-r="gaming" aria-label="Gaming &amp; Ambient Hub"><svg><use href="#i-game"/></svg><span>Gaming</span></button>
     <button type="button" data-r="sleep" aria-label="Bedtime Sleep Timer"><svg><use href="#i-moon"/></svg><span>Sleep</span></button>
     <button type="button" data-r="zoom" aria-label="Toggle Video Fit or Fill Zoom"><svg><use href="#i-zoom"/></svg><span>Zoom</span></button>
     <button type="button" data-r="sync" aria-label="Cross-Device Profile Sync"><svg><use href="#i-cloud"/></svg><span>Sync</span></button>
@@ -342,54 +344,34 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="perks.js?v=79750213"></script>
 <script src="ext.js?v=22e7d2f4"></script>
 <script src="a11y.js?v=892bacbd"></script>
+<script src="clite.js?v=f43fe0fa"></script>
 <script src="version.js?v=f51b6ab3"></script>
 <script src="intro.js?v=2830f280"></script>
 <script src="profiles.js?v=656debb7"></script>
 <script src="kids.js?v=b4c435c4"></script>
-<script src="pfsync.js?v=2afdd01f"></script>
-<script src="push.js?v=2" defer></script><script src="notify.js?v=db7af896" defer></script><script src="app.js?v=8e23a9e9" defer></script><script src="tvsearch.js?v=d3f09e3a" defer></script>
+<script src="pfsync.js?v=e1d0a512"></script>
+<!-- Dec 18 2026 faster start: only what the first picture needs loads up front (deferred, in order). -->
+<script src="app.js?v=17653743" defer></script>
+<script src="tvsearch.js?v=d3f09e3a" defer></script>
 <script src="gamepad.js?v=b29169bc" defer></script>
-<script src="cast.js?v=d8140533" defer></script>
 <script src="themes.js?v=4951e156" defer></script>
-<script src="smartdial.js?v=6b3cc251" defer></script>
-<script src="pip.js?v=5ded701d" defer></script>
 <script src="radio.js?v=76447d49" defer></script>
 <script src="bgplay.js?v=ccbe522e" defer></script>
-<script src="voice.js?v=59f47916" defer></script>
-<script src="ambilight.js?v=08823a92" defer></script>
-<script src="mixer.js?v=f99f7585" defer></script>
-<script src="plus.js?v=f2670b7a" defer></script>
-<script src="sync.js?v=2afdd01f" defer></script>
-<script src="ticker.js?v=bbcab662" defer></script>
-<script src="rlink.js?v=0dca2f68" defer></script>
-<script src="remote-tv.js?v=f8c49766" defer></script>
-<script src="tvlogin.js?v=a71b6150" defer></script>
-<script src="viewers.js?v=555129c6" defer></script>
-<script src="timeshift.js?v=d64a2593" defer></script>
-<script src="catchup.js?v=a8c31533" defer></script>
-<script src="party.js?v=1e0e8286" defer></script>
-<script src="wrapped.js?v=c26be353" defer></script>
 <script src="movienight.js?v=810f73e6" defer></script>
-<script src="geeks.js?v=34ee7682" defer></script>
-<script src="guideplus.js?v=f2670b7a" defer></script>
 <script src="cableguide.js?v=2d7e1265" defer></script>
-<script src="popup.js?v=78924fe4" defer></script>
 <script src="datasaver.js?v=66703362" defer></script>
-<script src="flip.js?v=88dbefb2" defer></script>
-<script src="promo-ps28.js?v=1" defer></script>
-<script src="promo-me.js?v=1" defer></script>
-<script src="promo-ssm.js?v=b1800ca6" defer></script>
-<script src="aaa-bug.js?v=acf18883" defer></script>
 <script src="wbal-slate.js?v=296ad476" defer></script>
 <script src="heal.js?v=0daa1e11" defer></script>
-<script src="nightwatch.js?v=05ce0708" defer></script>
+<script src="later.js?v=46d05d27" defer></script>
+<!-- loaded by later.js, in this order, once the first picture is up (or 3 s after Cable starts); ?later=0 loads them at once -->
+<div id="cable-later" hidden><script type="text/x-cable-later" data-src="push.js?v=9bac701d"></script><script type="text/x-cable-later" data-src="notify.js?v=db7af896"></script><script type="text/x-cable-later" data-src="donate.js?v=f14540f9"></script><script type="text/x-cable-later" data-src="cast.js?v=d8140533"></script><script type="text/x-cable-later" data-src="smartdial.js?v=6b3cc251"></script><script type="text/x-cable-later" data-src="pip.js?v=5ded701d"></script><script type="text/x-cable-later" data-src="voice.js?v=1aa0794e"></script><script type="text/x-cable-later" data-src="ambilight.js?v=08823a92"></script><script type="text/x-cable-later" data-src="mixer.js?v=f99f7585"></script><script type="text/x-cable-later" data-src="plus.js?v=aa325696"></script><script type="text/x-cable-later" data-src="sync.js?v=06b01b3c"></script><script type="text/x-cable-later" data-src="ticker.js?v=bbcab662"></script><script type="text/x-cable-later" data-src="rlink.js?v=0dca2f68"></script><script type="text/x-cable-later" data-src="remote-tv.js?v=f8c49766"></script><script type="text/x-cable-later" data-src="tvlogin.js?v=a71b6150"></script><script type="text/x-cable-later" data-src="viewers.js?v=555129c6"></script><script type="text/x-cable-later" data-src="timeshift.js?v=d64a2593"></script><script type="text/x-cable-later" data-src="catchup.js?v=a8c31533"></script><script type="text/x-cable-later" data-src="party.js?v=1e0e8286"></script><script type="text/x-cable-later" data-src="wrapped.js?v=c26be353"></script><script type="text/x-cable-later" data-src="geeks.js?v=34ee7682"></script><script type="text/x-cable-later" data-src="guideplus.js?v=35ed22da"></script><script type="text/x-cable-later" data-src="popup.js?v=78924fe4"></script><script type="text/x-cable-later" data-src="flip.js?v=644789df"></script><script type="text/x-cable-later" data-src="promo-ps28.js?v=8d4c398a"></script><script type="text/x-cable-later" data-src="promo-me.js?v=870bfb53"></script><script type="text/x-cable-later" data-src="promo-ssm.js?v=b1800ca6"></script><script type="text/x-cable-later" data-src="aaa-bug.js?v=acf18883"></script><script type="text/x-cable-later" data-src="nightwatch.js?v=05ce0708"></script></div>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=e8782f52").catch(function () {}); });</script>
 <script>/* auto-update: Fire TV / TV apps keep the page open for days; check for a new build and reload */
 (function(){function cur(){var m=document.querySelector('meta[name="cable-live"]');return m&&m.content}
 var busy=0,pend=null;/* fast opening: fetch the new build's ?v= files into the service-worker cache first, so the reload opens instantly */
 function warm(t){try{var sw=navigator.serviceWorker;if(!sw||!sw.controller||!window.Promise)return Promise.resolve();var re=/(?:src|href|content)="([\w.\/-]+\?v=[0-9a-f]{6,})"/g,x,l=[],sn={};while((x=re.exec(t))){if(!/^sw\.js/.test(x[1])&&!sn[x[1]]){sn[x[1]]=1;l.push(x[1])}}var i=0;function nx(){if(i>=l.length)return Promise.resolve();return fetch(l[i++]).then(function(){},function(){}).then(nx)}return Promise.race([Promise.all([nx(),nx(),nx(),nx()]),new Promise(function(r){setTimeout(r,45000)})])}catch(e){return Promise.resolve()}}
 /* Dec 17 2026: a new build is any new ?v= file (app.js-only changes used to go unnoticed); on coming back from the background, or on TVs at a program boundary, it reloads right away */
-var VRE=/(?:src|href|content)="([\w.\/-]+\?v=[0-9a-f]{6,})"/g,HAVE={};(function(){var l=document.querySelectorAll('script[src],link[href],meta[content]'),i,a;for(i=0;i<l.length;i++){a=l[i].getAttribute('src')||l[i].getAttribute('href')||l[i].getAttribute('content')||'';if(/\?v=[0-9a-f]{6,}$/.test(a))HAVE[a]=1}})();
+var VRE=/(?:src|href|content)="([\w.\/-]+\?v=[0-9a-f]{6,})"/g,HAVE={};(function(){var l=document.querySelectorAll('script[src],script[data-src],link[href],meta[content]'),i,a;for(i=0;i<l.length;i++){a=l[i].getAttribute('src')||l[i].getAttribute('data-src')||l[i].getAttribute('href')||l[i].getAttribute('content')||'';if(/\?v=[0-9a-f]{6,}$/.test(a))HAVE[a]=1}})();
 function newer(t){var m,n=0;VRE.lastIndex=0;while((m=VRE.exec(t))){if(/^sw\.js/.test(m[1]))continue;n++;if(!HAVE[m[1]])return true}return false}
 var resAt=0,hidAt=0,bndAt=0;function soon(a){return a&&Date.now()-a<20000}
 function chk(){try{fetch('./?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="cable-live" content="([^"]+)"/);if(m&&cur()&&(m[1]!==cur()||newer(t))){pend=t;if(soon(resAt)||soon(bndAt)){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&navigator.serviceWorker.getRegistration().then(function(g){g&&g.update()})}catch(e){}location.reload();return}go()}}).catch(function(){})}catch(e){}}

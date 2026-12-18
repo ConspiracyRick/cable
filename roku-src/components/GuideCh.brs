@@ -228,7 +228,11 @@ sub cgStep()
     m.cgRows.push(r)
     cgFill(r, cgNextCh(), now)
     cgLayoutRows()
-    m.cgAnim.control = "start"
+    if liteOn()
+        m.cgTrack.translation = [0, -m.cgRowH]
+    else
+        m.cgAnim.control = "start"
+    end if
 end sub
 
 sub cgHeader(now as Double)

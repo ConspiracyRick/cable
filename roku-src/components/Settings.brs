@@ -26,7 +26,8 @@ function setItems() as Object
     l.push({k: "cs", l: "Caption size", v: optLabel("cs", s.cs)})
     l.push({k: "cb", l: "Caption background", v: optLabel("cb", s.cb)})
     l.push({k: "rm", l: "Reduce motion", v: optLabel("rm", s.rm)})
-    l.push({k: "ver", l: "Cable version", v: "3.0.1 " + Chr(183) + " What" + Chr(8217) + "s new"})
+    l.push({k: "lite", l: "Cable Lite (faster on older Rokus)", v: optLabel("lite", liteVal())})
+    l.push({k: "ver", l: "Cable version", v: "3.0.5 " + Chr(183) + " What" + Chr(8217) + "s new"})
     l.push({k: "prof", l: "Profiles " + Chr(183) + " Who's watching", v: pfCur().name + " " + Chr(183) + " Add more"})
     l.push({k: "sync", l: "Sync profiles to another device", v: "Code or backup"})
     l.push({k: "wrapped", l: "Cable Wrapped " + Chr(183) + " so far", v: perksTag("")})
@@ -72,6 +73,7 @@ function setOpts(k as String) as Object
     if k = "rm" then return [["auto", "Follow device"], ["on", "On"], ["off", "Off"]]
     if k = "ds" then return [["auto", "Auto"], ["on", "On (lower quality)"], ["off", "Off"]]
     if k = "flip" then return [[0, "Off"], [1, "On"]]
+    if k = "lite" then return [[0, "Off"], [1, "On (no animations)"]]
     if k = "geeks" then return [[0, "Off"], [1, "On"]]
     if k = "logo" then return [["auto", "Match theme"], ["new", "Cable (Porcelain)"], ["original", "Modern (Original)"], ["rust", "Rusted Steel"]]
     if k = "ctype" then return [["all", "All channels"], ["yt", "YouTube channels"], ["live", "Live networks"]]
@@ -83,6 +85,11 @@ function optLabel(k as String, v as Dynamic) as String
         if cbStr(o[0]) = cbStr(v) then return o[1]
     end for
     return cbStr(v)
+end function
+
+function liteVal() as Integer
+    if liteOn() then return 1
+    return 0
 end function
 
 function logoLabel() as String
@@ -179,6 +186,7 @@ sub settingsOpen(k as String)
     if o.count() > 0 and k <> "geeks" and k <> "ctype" and k <> "showhid"
         cur = invalid
         if k = "logo" then cur = m.devset.logo else cur = m.pset[k]
+        if k = "lite" then cur = liteVal()
         items = []
         for each x in o
             items.push({l: x[1], v: invalid, on: cbStr(x[0]) = cbStr(cur), val: x[0]})
@@ -187,6 +195,7 @@ sub settingsOpen(k as String)
         if k = "bgaudio" then sub1 = "Audio only covers the picture and keeps the sound going (Roku can't play in the background after Cable closes)."
         if k = "ts" then sub1 = "Makes the text in Cable bigger."
         if k = "hc" then sub1 = "Brighter text on darker surfaces."
+        if k = "lite" then sub1 = "Turns off the animations (intro, pop-ups, the Cable Guide scroll and the ticker crawl) so Cable runs lighter on older Rokus."
         if k = "cs" or k = "cb" then sub1 = "Applies to programs that carry captions. Your Roku's own caption settings (Settings > Accessibility) can override these."
         modalList(setItems()[m.stSel].l, sub1, items, "set")
         return
@@ -264,6 +273,11 @@ sub settingsModalDone(action as String, choice as Integer, value as Dynamic)
             m.devset.logo = v
             devSave()
             restyle()
+        else if k = "lite"
+            m.devset.lite = cbStr(v)
+            devSave()
+            tickerSync()
+            if v = 1 then toast("Cable Lite on: no animations") else toast("Cable Lite off")
         else
             m.pset[k] = v
             pdSave()

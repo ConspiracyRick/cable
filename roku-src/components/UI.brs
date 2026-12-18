@@ -236,6 +236,13 @@ end function
 
 ' simple tween helper: animates node.field from a to b over dur seconds
 function tween(node as Object, field as String, a as Dynamic, b as Dynamic, dur as Double, ease = "outCubic" as String, delay = 0 as Double) as Object
+    ' Cable Lite: no animation, jump straight to the end value
+    if liteOn()
+        fv = {}
+        fv[field] = b
+        node.setFields(fv)
+        return invalid
+    end if
     par = node.getParent()
     if par = invalid then par = m.top
     an = par.createChild("Animation")
@@ -259,6 +266,12 @@ function tween(node as Object, field as String, a as Dynamic, b as Dynamic, dur 
     an.observeField("state", "onTweenState")
     an.control = "start"
     return an
+end function
+
+' Cable Lite (Settings > Cable Lite, saved on this Roku): no animations
+function liteOn() as Boolean
+    if m.devset = invalid then return false
+    return cbStr(m.devset.lite) = "1"
 end function
 
 sub onTweenState(ev as Object)

@@ -754,7 +754,7 @@ function remoteBtns() as Object
     cc = "CC OFF"
     if m.pset.cc = 1 then cc = "CC ON"
     r1 = [["home", "Home"], ["guide", "Guide"], ["list", "Channels"], ["last", "Last"], ["info", "Details"], ["restart", "Start over"], ["mine", "Favorite"], ["rec", "Record"], ["od", "On Demand"], ["rec", "My DVR"], ["cc", cc], ["pip", "PiP"], ["headphone", "Bg Audio"], ["mic", "Voice"], ["ambi", "Ambilight"], ["mixer", "Mixer"]]
-    r2 = [["game", "Gaming"], ["moon", "Sleep"], ["zoom", "Zoom"], ["cloud", "Sync"], ["ticker", "Ticker"], ["mv", "Multiview"], ["play", pz], ["rw", "Catch Up"], ["party", "Watch Party"], ["nerd", "Geeks"], ["set", "Settings"], ["phone", "Phone Remote"]]
+    r2 = [["moon", "Sleep"], ["zoom", "Zoom"], ["cloud", "Sync"], ["ticker", "Ticker"], ["mv", "Multiview"], ["play", pz], ["rw", "Catch Up"], ["party", "Watch Party"], ["nerd", "Geeks"], ["set", "Settings"], ["phone", "Phone Remote"]]
     if m.tsOff > 0 then r2.push(["live", "Back to Live"])
     return [r1, r2]
 end function

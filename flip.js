@@ -10,7 +10,8 @@
    flip quickly), cancels everything the moment the channel changes. Off with Data Saver, on cellular / 2G, when the page
    is hidden, and outside the full-screen live TV view. Settings > "Instant channel flips" (On / Off). ?flip=0 turns it off.
    Measuring: CABLE_FLIP.stats() -> tunes with/without warm-up and the time to picture for each.
-   Data Saver (datasaver.js, window.CABLE_DS) active also pauses it.
+   Data Saver (datasaver.js, window.CABLE_DS) active also pauses it; so do Cable Lite (clite.js), a metered connection
+   and devices reporting 2 GB of memory or less (Dec 18 2026).
    Plain ES5 (old Fire TV / TV WebViews). */
 (function (W, D) {
   "use strict";
@@ -24,8 +25,10 @@
   function conn() { return navigator.connection || navigator.mozConnection || navigator.webkitConnection || null; }
   function why() {
     if (off || !setOn()) return "off";
+    if (W.__clite) return "lite";   /* Cable Lite (clite.js): never warm neighbours */
+    if (navigator.deviceMemory && navigator.deviceMemory <= 2) return "lowmem";
     var c = conn();
-    if (c && (c.saveData || c.type === "cellular" || /(^|-)2g$/.test(c.effectiveType || ""))) return "saver";
+    if (c && (c.saveData || c.metered === true || c.type === "cellular" || /(^|-)2g$/.test(c.effectiveType || ""))) return "saver";
     /* Cable Data Saver (datasaver.js): Auto/On follows its own rules (cellular, Save-Data, slow links) */
     var ds = W.CABLE_DS || W.CABLE_DATASAVER;
     try { if (ds && typeof ds.active === "function" && ds.active()) return "saver"; } catch (e) {}
@@ -296,7 +299,7 @@
   if (W.CX && CX.row) {
     CX.row(function () {
       var s = setOn() && !off, r = why();
-      return ["flip", "Instant channel flips", !s ? "Off" : r === "saver" ? "On \u00b7 paused (Data Saver)" : "On"];
+      return ["flip", "Instant channel flips", !s ? "Off" : r === "saver" ? "On \u00b7 paused (Data Saver)" : r === "lite" ? "On \u00b7 paused (Cable Lite)" : r === "lowmem" ? "On \u00b7 paused (low memory)" : "On"];
     });
     CX.act("flip", function () {
       var s = !setOn();

@@ -146,9 +146,13 @@ sub popupShow(v as Boolean)
     m.popG.translation = [1920 - 576 - 46, y]
     if not cbTrue(m.popOn)
         m.popOn = true
-        m.popG.opacity = 0
         m.popG.visible = true
-        m.popA.control = "start"
+        if liteOn()
+            m.popG.opacity = 1
+        else
+            m.popG.opacity = 0
+            m.popA.control = "start"
+        end if
     end if
 end sub
 
@@ -520,7 +524,7 @@ sub tickerBuild()
     mkLbl(g, Chr(9679) + " BOTTOMLINE", 24, 1027, 200, 53, "b", 900, 15, "0xFFFFFFFF", "left", "center")
     m.tickClock = mkLbl(g, cbS(cbNowSec()), 196, 1027, 90, 53, "b", 800, 15, "0xFFFFFFFF", "center", "center")
     mkLbl(g, Chr(215), 1872, 1027, 40, 53, "b", 600, 22, tc("txt2"), "center", "center")
-    if m.pset.rm <> "on" and m.tickW > 0
+    if m.pset.rm <> "on" and not liteOn() and m.tickW > 0
         an = g.createChild("Animation")
         an.duration = (m.tickW + 1560) / 90
         an.repeat = true
@@ -632,7 +636,6 @@ sub notOnRoku(a as String)
     if a = "Ambilight" or Left(a, 6) = "Cinema" then why = "The Ambilight glow is drawn from the picture's colors, which Roku doesn't let apps read."
     if a = "Watch Party" or a = "Sync" then why = "Watch Party and Sync need the Cable web app (chat and synced playback). Start one on your phone and tune this Roku to the same channel."
     if a = "Voice" then why = "Use your Roku remote's voice button in Search (press the mic there), or type with the Roku mobile app's keyboard."
-    if a = "Gaming" then why = "The gaming channels are web pages, which Roku can't show."
     modalInfo(a, why)
 end sub
 
