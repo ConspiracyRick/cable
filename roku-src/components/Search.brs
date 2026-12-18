@@ -53,7 +53,12 @@ sub searchRender()
     ic = tc("btn")
     if foc then ic = tc("focus")
     mkIcon(g, "mic", 1394, 240, 26, ic)
-    if resMode then return
+    if resMode
+        ' results take the keyboard's place: redraw them (with the focused card) on every move.
+        ' (3.0.3 returned here without redrawing, so Down from the keyboard never showed a focused result.)
+        searchResDraw()
+        return
+    end if
     rows = searchKeys()
     for r = 0 to rows.count() - 1
         for c = 0 to rows[r].count() - 1
@@ -196,10 +201,21 @@ sub searchKey(k as String)
 end sub
 
 sub searchResKey(k as String)
+    if m.sRes.count() = 0
+        ' results went away (query changed): back to the keyboard
+        m.sZone = "kbd"
+        searchRender()
+        return
+    end if
+    if m.sResRow >= m.sRes.count() then m.sResRow = m.sRes.count() - 1
+    if m.sResRow < 0 then m.sResRow = 0
     row = m.sRes[m.sResRow]
     key = m.sResRow.toStr()
     col = 0
     if m.sResCol[key] <> invalid then col = m.sResCol[key]
+    if col > row.items.count() - 1 then col = row.items.count() - 1
+    if col < 0 then col = 0
+    m.sResCol[key] = col
     if k = "up"
         if m.sResRow = 0
             m.sZone = "kbd"
@@ -216,7 +232,11 @@ sub searchResKey(k as String)
     else if k = "right"
         if col < row.items.count() - 1 then m.sResCol[key] = col + 1
     else if k = "ok"
-        searchOpen(row.items[col])
+        if col < row.items.count() then searchOpen(row.items[col])
+        return
+    else if k = "rw"
+        if Len(m.sQ) > 0 then m.sQ = Left(m.sQ, Len(m.sQ) - 1)
+        searchArm()
         return
     else
         return
