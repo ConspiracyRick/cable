@@ -237,3 +237,56 @@ spider man 1967 s2 e5 menace from the bottom of the world	81800
 spider man 1967 s3 e1 a the winged thing	81801
 spider man 1967 s3 e1 b conners reptiles	81802
 spider man 1967 s3 e6 a knight must fall	81803
+superman 1978	81804
+superman ii the richard donner cut 1980	81805
+superman ii 1980	81806
+superman iii 1983	81807
+superman iv the quest for peace 1987	81808
+supergirl 1984	81809
+batman the movie 1966	81810
+the return of swamp thing 1989	81811
+v for vendetta 2005	81812
+batman begins 2005	81813
+the dark knight rises 2012	81814
+superman returns 2006	81815
+batman mask of the phantasm 1993	81816
+batman & mr freeze subzero 1998	81817
+batman under the red hood 2010	81818
+superman doomsday 2007	81819
+wonder woman 2017	81820
+wonder woman 1984 2020	81821
+batman mystery of the batwoman 2003	81822
+superman batman public enemies 2009	81823
+howard the duck 1986	81824
+the punisher 1989	81825
+the punisher 2004	81826
+blade 1998	81827
+blade ii 2002	81828
+blade trinity 2004	81829
+spider man 2002	81830
+spider man 2 2004	81831
+x men the last stand 2006	81832
+daredevil 2003	81833
+iron man 2 2010	81834
+thor 2011	81835
+captain america the first avenger 2011	81836
+the avengers 2012	81837
+dr strange 1978	81838
+captain america 1979	81839
+captain america ii death too soon 1979	81840
+the amazing spider man 1977 1x00 pilot	81841
+the amazing spider man 1977 1x01 1x02 the deadly dust	81842
+the amazing spider man 1977 2x03 the con caper	81843
+the amazing spider man 1977 2x07 2x08 the chinese web	81844
+nick fury agent of shield 1998	81845
+man thing 2005	81846
+ultimate avengers 2006	81847
+ultimate avengers 2 2006	81848
+next avengers heroes of tomorrow 2008	81849
+the incredible hulk returns 1988	81850
+the trial of the incredible hulk 1989	81851
+the death of the incredible hulk 1990	81852
+spider man into the spider verse 2018	81853
+deadpool 2016	81854
+logan 2017	81855
+the fantastic four 1994	81856
