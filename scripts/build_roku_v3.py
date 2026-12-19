@@ -263,10 +263,14 @@ class V3:
         def bad(i):
             vid = g[i][0]
             return (not vid) or vid in dead
+
+        def nood(i):  # no YouTube in On Demand (Chase, 2026-12-18); live channels still play their seq
+            vid = g[i][0] or ""
+            return bad(i) or not vid.startswith("http") or bool(re.search(r"youtube|youtu\.be", vid, re.I))
         # ---- indexes (app.js CABLE_IDX), dead titles hidden like heal.js
         byShow, byPerson, byGenre, byDec, byType, bySrc = {}, {}, {}, {}, {}, {}
         for i, v in enumerate(g):
-            if bad(i):
+            if nood(i):
                 continue
             byShow.setdefault(v[4], []).append(i)
             bySrc.setdefault(v[3], []).append(i)
@@ -498,7 +502,7 @@ class V3:
         mv.append({"hd": "Feature documentaries"})
         mv.append({"l": "Documentaries (%d)" % len(D_), "ic": "\u25b6", "k": "docs"})
         menus["movies"] = {"title": "Movies", "items": mv}
-        rec = sorted([i for i in range(len(g)) if g[i][9] and not bad(i)], key=lambda i: g[i][9], reverse=True)
+        rec = sorted([i for i in range(len(g)) if g[i][9] and not nood(i)], key=lambda i: g[i][9], reverse=True)
         menus["recent"] = mi("Recently Added", rec[:200], withShow=True)
         menus["nets"] = {"title": "Networks", "items": [{"l": src[e][1], "c": len(bySrc[e]), "ic": "" if W(e) else "\u25ba", "logo": W(e), "k": "net_%d" % e,
                                                          "info": "%s|%s|%s|%d" % (src[e][1], src[e][2], src[e][4] if len(src[e]) > 4 else "", len(bySrc[e]))}
@@ -657,7 +661,7 @@ class V3:
         # ---- search text
         lines = []
         for i, v in enumerate(g):
-            if bad(i):
+            if nood(i):
                 continue
             sh = v[4] if isinstance(v[4], int) and v[4] >= 0 else -1
             lines.append("%s\t%d" % (norm(v[1] + " " + (shows[sh]["n"] if sh >= 0 else "")), i))

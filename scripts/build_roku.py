@@ -692,9 +692,9 @@ class Gen(V3):
                 continue
             if vid.startswith("https://"):
                 kind = "hls" if re.search(r"\.m3u8(\?|$)", vid, re.I) else "mp4"
-            elif YT_RE.match(vid):
-                kind = "yt"
             else:
+                continue  # no YouTube in On Demand (Chase, 2026-12-18)
+            if re.search(r"youtube|youtu\.be", vid, re.I):
                 continue
             by.setdefault(v[4], []).append((i, v, kind))
         index, used, written = [], set(), set()
