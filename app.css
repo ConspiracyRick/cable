@@ -1026,3 +1026,5 @@ html:has(#ovslate.sls-dew:not([hidden])) #bug{z-index:3;opacity:.85}
 .sls-wgna .sl-t{font:800 15cqh/1 var(--ui);margin:1.6cqh 0 1.8cqh;color:#f2f0f4}
 .sls-wgna .sl-lb{font:600 3.2cqh/1.2 var(--ui);letter-spacing:.16em;color:#d9d3e0;border-top:.25cqh solid rgba(63,182,208,.6);padding-top:1.6cqh}
 .cds-wgna{background:#14061acc;border-left:.5em solid #3fb6d0}
+
+#bug.cb[data-id="chase"]{opacity:.9;width:16%;height:10%}
