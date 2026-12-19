@@ -1,8 +1,6 @@
 #EXTM3U url-tvg="https://chasebdillard-ai.github.io/cable/epg.xml" x-tvg-url="https://chasebdillard-ai.github.io/cable/epg.xml"
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
-#EXTINF:-1 tvg-id="dturbo" tvg-chno="9" channel-number="9" tvg-name="Discovery Turbo TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dturbo.png" group-title="Reality",Discovery Turbo TV
-https://amg00136-wbd-amg00136c57-vizio-us-8927.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="thenest" tvg-chno="10" channel-number="10" tvg-name="The Nest" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/thenest.png" group-title="Reality",The Nest
 https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
 #EXTINF:-1 tvg-id="afv" tvg-chno="15" channel-number="15" tvg-name="America's Funniest Videos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/afv.png" group-title="Comedy",America's Funniest Videos
@@ -23,8 +21,6 @@ https://d1rqk90j7lor6l.cloudfront.net/bbb/swacbbb/swacbbb.m3u8
 https://d1sknsnbkyvie.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="bobbyflay" tvg-chno="28" channel-number="28" tvg-name="Best of Bobby Flay" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bobbyflay.png" group-title="Food",Best of Bobby Flay
 https://amg00136-wbd-amg00136c81-vizio-us-9385.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="pin" tvg-chno="29" channel-number="29" tvg-name="Pacific Island Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/pin.png" group-title="Lifestyle",Pacific Island Network
-https://cdn.vegasplus.us/vegas/mpin/playlist.m3u8
 #EXTINF:-1 tvg-id="ionmystery" tvg-chno="30" channel-number="30" tvg-name="ION Mystery" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ionmystery.png" group-title="Mystery",ION Mystery
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="travelesc" tvg-chno="31" channel-number="31" tvg-name="Travel Escapes" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/travelesc.png" group-title="Travel",Travel Escapes
@@ -33,8 +29,6 @@ https://videoelephantlimited-travelescapes-1-us.ohlscdn.wurl.tv/playlist.m3u8
 https://d2txch11vtz7ov.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="amcthrillers" tvg-chno="33" channel-number="33" tvg-name="AMC Thrillers" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amcthrillers.png" group-title="Drama",AMC Thrillers
 https://amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="madtv" tvg-chno="34" channel-number="34" tvg-name="MADtv by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/madtv.png" group-title="Comedy",MADtv by WBTV
-https://amg00136-amg00136c177-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c177-amgplt0022/playlist.m3u8
 #EXTINF:-1 tvg-id="comet" tvg-chno="43" channel-number="43" tvg-name="COMET" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/comet.png" group-title="Sci-Fi",COMET
 https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
 #EXTINF:-1 tvg-id="littlehouse" tvg-chno="44" channel-number="44" tvg-name="Little House on the Prairie" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/littlehouse.png" group-title="Drama",Little House on the Prairie
@@ -209,6 +203,8 @@ https://na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-45
 https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8
 #EXTINF:-1 tvg-id="snlvault" tvg-chno="149" channel-number="149" tvg-name="SNL Vault" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/snlvault.png" group-title="Comedy",SNL Vault
 https://d4whmvwm0rdvi.cloudfront.net/10007/99993017/hls/master.m3u8?ads.xumo_channelId=99993017
+#EXTINF:-1 tvg-id="madtv" tvg-chno="154" channel-number="154" tvg-name="MADtv by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/madtv.png" group-title="Comedy",MADtv by WBTV
+https://amg00136-amg00136c177-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c177-amgplt0022/playlist.m3u8
 #EXTINF:-1 tvg-id="truecrimenet" tvg-chno="155" channel-number="155" tvg-name="True Crime Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/truecrimenet.png" group-title="True Crime",True Crime Network
 https://amg00979-amg00979c1-firetv-us-3622.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="retrotv" tvg-chno="156" channel-number="156" tvg-name="Retro TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/retrotv.png" group-title="Classic",Retro TV
@@ -601,6 +597,8 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_c
 https://dbrb49pjoymg4.cloudfront.net/10001/99951406/hls/playlist.m3u8?ads.xumo_channelId=99951406
 #EXTINF:-1 tvg-id="pokemon" tvg-chno="386" channel-number="386" tvg-name="Pokémon" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/pokemon.png" group-title="Kids",Pokémon
 https://pb-xs4ais85724vy.akamaized.net/Pokeman.m3u8
+#EXTINF:-1 tvg-id="dturbo" tvg-chno="387" channel-number="387" tvg-name="Discovery Turbo TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dturbo.png" group-title="Reality",Discovery Turbo TV
+https://amg00136-wbd-amg00136c57-vizio-us-8927.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="fubosn" tvg-chno="391" channel-number="391" tvg-name="Fubo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fubosn.png" group-title="Sports",Fubo Sports Network
 https://playout.fubo.tv/plex/3.m3u8
 #EXTINF:-1 tvg-id="tpir" tvg-chno="394" channel-number="394" tvg-name="The Price Is Right" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tpir.png" group-title="Game Show",The Price Is Right
