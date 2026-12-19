@@ -185,7 +185,7 @@
   W.__cableTelemetry = function () { return { dev: DEV, payload: payload(), state: T }; }; // debugging
   function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n); }
   function paint() {
-    return; // 2026-12-16: viewer counts no longer shown to viewers
+    // 2026-12-18 (Chase): viewer counts shown again on every channel (banner + guide)
     var C = W.CABLE; if (!C) return;
     var bt = document.querySelector("#banner .bn-top");
     if (bt) {
