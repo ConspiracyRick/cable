@@ -1,0 +1,167 @@
+try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); } catch (e) {}
+/* Cable service worker (2026-12-15 v7): fast opening + instant updates on first reload + cached assets.
+   v7 (fast opening):
+   - install precaches the core shell: the page plus every ?v=<hash> file it names (app.js, css, live.json, catalog.json ...)
+     and the app icons, so the next open needs no network at all for them.
+   - the page: served from cache instantly when it was checked in the last 10 min; otherwise the network gets 1.5 s
+     (cached copy younger than 6 h) or 8 s (older: the schedule must be fresh) before the cached copy is used.
+     Every open re-checks the page in the background; when a newer build is found its ?v= files are fetched into the
+     cache right away, so the next open (or the update reload) starts with the newest schedule and no big downloads.
+     The page is stored under one key (the old code kept a copy per ?u= check, and its fallback returned the oldest).
+   - the update checker's request (./?u=...) always goes to the network and is stored before it answers.
+   - perks.json / notify.json: cached copy instantly when < 5 min old (refreshed in the background), else 1.5 s network.
+   v6:
+   - the page itself: fast network-first (2 s timeout) so updates take effect immediately on refresh
+   - epg.json: stale-while-revalidate (instant guide + silent background refresh)
+   - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
+   - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
+var V = "cable-plus-v54";
+/* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
+   so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
+   Old ?v= copies of the same file are pruned when a new one is stored. */
+var S = "cable-static-38";
+var FRESH = 6 * 36e5, INSTANT = 10 * 6e4, RACE = 1500, SLOW = 8000;
+function base() { return location.pathname.replace(/sw\.js$/, ""); }
+function pageKey() { return location.origin + base(); }
+function age(r) { return r ? Date.now() - (Date.parse(r.headers.get("date") || "") || 0) : 1e15; }
+function liveOf(t) { var m = /name="cable-live" content="([^"]+)"/.exec(t || ""); return m ? m[1] : ""; }
+/* every ?v=<hash> file the page names (scripts, styles, live.json / catalog.json meta + preload) */
+function assetsOf(t) {
+  var out = [], seen = {}, re = /(?:src|href|content)="([\w.\/-]+\?v=[0-9a-f]{6,})"/g, m;
+  while ((m = re.exec(t || ""))) { if (/^sw\.js/.test(m[1]) || seen[m[1]]) continue; seen[m[1]] = 1; out.push(location.origin + base() + m[1]); }
+  return out;
+}
+/* fetch the given versioned files into the static cache (skips the ones already there), a few at a time */
+function warmAssets(list) {
+  return caches.open(S).then(function (c) {
+    var i = 0;
+    function next() {
+      if (i >= list.length) return Promise.resolve();
+      var u = list[i++];
+      return c.match(u).then(function (hit) { return hit || cacheFirst(new Request(u)); }).catch(function () {}).then(next);
+    }
+    return Promise.all([next(), next(), next(), next()]);
+  });
+}
+function core() { return ["manifest.json", "icon-192.png", "icon-512.png", "favicon-32.png", "cable-logo.png"].map(function (f) { return location.origin + base() + f; }); }
+function precache() {
+  return fetch(pageKey(), { cache: "no-cache" }).then(function (r) {
+    if (!r || !r.ok) return;
+    return caches.open(V).then(function (c) { return c.put(pageKey(), r.clone()); }).then(function () { return r.text(); }).then(function (t) {
+      return Promise.all([warmAssets(assetsOf(t)), caches.open(S).then(function (c) { return Promise.all(core().map(function (u) { return c.match(u).then(function (h) { return h || fetch(u).then(function (x) { if (x.ok) return c.put(u, x); }); }).catch(function () {}); })); })]);
+    });
+  }).catch(function () {});
+}
+self.addEventListener("install", function (e) {
+  self.skipWaiting();
+  /* never let a slow precache hold the new worker back for long */
+  e.waitUntil(Promise.race([precache(), new Promise(function (r) { setTimeout(r, 25000); })]));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("cable-") === 0 && k !== V && k !== S; }).map(function (k) { return caches.delete(k); })); })
+    /* drop the per-check page copies (./?u=...) older workers stored */
+    .then(function () { return caches.open(V).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var u = new URL(k.url); return u.pathname === base() && u.search; }).map(function (k) { return c.delete(k); })); }); }); }).catch(function () {})
+    /* Dec 18 2026: the page loads data/ (split lineup) now; drop the old whole-file catalog.json / live.json copies (10+ MB on TVs) */
+    .then(function () { return caches.open(S).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { var u = new URL(k.url); return /\/(catalog|live)\.json$/.test(u.pathname) && /[?&]v=/.test(u.search); }).map(function (k) { return c.delete(k); })); }); }); }).catch(function () {})
+    .then(function () { return self.clients.claim(); }));
+});
+function netFirst(req, ms) {
+  return caches.open(V).then(function (c) {
+    return new Promise(function (res) {
+      var done = false, t = setTimeout(function () { c.match(req, { ignoreSearch: true }).then(function (r) { if (r && !done) { done = true; res(r); } }); }, ms);
+      fetch(req, { cache: "no-cache" }).then(function (r) { if (r && r.ok) c.put(req, r.clone()); if (!done) { done = true; clearTimeout(t); res(r); } })
+        .catch(function () { c.match(req, { ignoreSearch: true }).then(function (r) { if (!done) { done = true; clearTimeout(t); res(r || Response.error()); } }); });
+    });
+  });
+}
+/* the page (index.html) */
+function page(req, e) {
+  var key = pageKey(), check = /[?&]u=\d/.test(new URL(req.url).search);
+  return caches.open(V).then(function (c) {
+    return c.match(key).then(function (hit) {
+      var oldLive = "";
+      var net = fetch(key, { cache: check ? "no-store" : "no-cache", credentials: "same-origin" }).then(function (r) {
+        if (!r || !r.ok) return r;
+        var keep = r.clone();
+        return c.put(key, r.clone()).then(function () {
+          /* background check found a newer build: get its files now so the next open is fresh and instant */
+          if (!check && hit) keep.text().then(function (t) { var nl = liveOf(t); if (nl && nl !== oldLive) return warmAssets(assetsOf(t)); }).catch(function () {});
+          return r;
+        }, function () { return r; });
+      });
+      if (!hit) return net.catch(function () { return Response.error(); });
+      var a = age(hit);
+      var bg = hit.clone().text().then(function (t) { oldLive = liveOf(t); }).catch(function () {}).then(function () { return net; }).catch(function () {});
+      if (e && e.waitUntil) e.waitUntil(bg);
+      if (check) return net.then(function (r) { return r && r.ok ? r : hit; }, function () { return hit; });
+      if (a < INSTANT) return hit;
+      return new Promise(function (res) {
+        var done = false;
+        var t = setTimeout(function () { if (!done) { done = true; res(hit); } }, a < FRESH ? RACE : SLOW);
+        net.then(function (r) { if (!done) { done = true; clearTimeout(t); res(r && r.ok ? r : hit); } }, function () { if (!done) { done = true; clearTimeout(t); res(hit); } });
+      });
+    });
+  });
+}
+/* small JSON configs (perks.json, notify.json): cached copy instantly when fresh, else a short network race */
+function cfg(req, e) {
+  var u = new URL(req.url), key = location.origin + u.pathname;
+  return caches.open(V).then(function (c) {
+    return c.match(key).then(function (hit) {
+      var net = fetch(req).then(function (r) { if (r && r.ok) return c.put(key, r.clone()).then(function () { return r; }, function () { return r; }); return r; });
+      if (!hit) return net.catch(function () { return Response.error(); });
+      if (e && e.waitUntil) e.waitUntil(net.catch(function () {}));
+      if (age(hit) < 5 * 6e4) return hit;
+      return new Promise(function (res) {
+        var done = false, t = setTimeout(function () { if (!done) { done = true; res(hit); } }, RACE);
+        net.then(function (r) { if (!done) { done = true; clearTimeout(t); res(r && r.ok ? r : hit); } }, function () { if (!done) { done = true; clearTimeout(t); res(hit); } });
+      });
+    });
+  });
+}
+function swr(req, e, cn) {
+  return caches.open(cn || V).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      var net = (hit && cn === S && Date.now() - (Date.parse(hit.headers.get("date") || "") || 0) < 864e5) ? null : fetch(req).then(function (r) {
+        if (r && r.ok) c.put(req, r.clone());
+        return r;
+      }).catch(function () { return hit || Response.error(); });
+      if (hit) {
+        var age = Date.now() - (Date.parse(hit.headers.get("date") || "") || 0);
+        if (cn === S && age < 864e5) return hit; /* logos/images: re-check at most once a day */
+        if (e && e.waitUntil) e.waitUntil(net);
+        return hit;
+      }
+      return net;
+    });
+  });
+}
+function cacheFirst(req) {
+  return caches.open(S).then(function (c) {
+    return c.match(req).then(function (hit) {
+      return hit || fetch(req).then(function (r) {
+        if (r && r.ok) {
+          var cl = r.clone(), u = new URL(req.url);
+          if (/[?&]v=/.test(u.search)) {
+            c.keys().then(function (ks) { ks.forEach(function (k) { var ku = new URL(k.url); if (ku.pathname === u.pathname && ku.search !== u.search) c.delete(k); }); }).catch(function () {});
+          }
+          c.put(req, cl).catch(function () {});
+        }
+        return r;
+      });
+    });
+  });
+}
+self.addEventListener("fetch", function (e) {
+  var r = e.request; if (r.method !== "GET") return;
+  var u = new URL(r.url); if (u.origin !== location.origin) return;
+  var p = u.pathname, base = location.pathname.replace(/sw\.js$/, "");
+  if (p.indexOf(base) !== 0) return; var rel = p.slice(base.length);
+  if (/^(remote|link|roku|roku-app|webos|tizen|pi|cast|appletv)\//.test(rel) || /\.(apk|zip|ipk|wgt|sh)$/.test(rel)) return;
+  if (rel === "" || rel === "index.html") return e.respondWith(page(r, e));
+  if (r.mode === "navigate") return e.respondWith(netFirst(r, 8000));
+  if (/^(perks|notify)\.json$/.test(rel)) return e.respondWith(cfg(r, e));
+  if (/^epg\.json/.test(rel)) return e.respondWith(swr(r, e));
+  if (/[?&]v=[0-9a-f]{6,}/.test(u.search)) return e.respondWith(cacheFirst(r));
+  if (/^(logos|fonts|splash|mem|promo)\//.test(rel) || /\.(png|webp|svg|woff2|jpg)$/.test(rel)) return e.respondWith(swr(r, e, S));
+});
